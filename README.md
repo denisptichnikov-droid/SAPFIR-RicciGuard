@@ -1,5 +1,11 @@
 # RicciGuard · SAPFIR v0.4.0
 
+> **Исследовательская ветка · Энтропия запутанности на графах**
+>
+> [Математическая модель](ENTANGLEMENT.md) · [Результаты и воспроизведение](results/entropy/README.md) · [Прототип](entanglement.py) · [Пилот](entropy_pilot.py)
+>
+> В пилоте на графе Microsoft GraphRAG доля потери взаимной информации помогла выбрать связи для проверки, когда вставки заведомо не могли быть мостами. При том же числе сообществ, что у Leiden, устойчивого выигрыша по совместному успеху не получили. Качество ответов LLM не проверялось.
+
 [Статья в PDF](paper/RicciGuard_SAPFIR.pdf) · [Исходники статьи](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
 
 [Ревью и выводы после v0.4.0](review_v04/README.md) · [Таблицы ревью](results/review_v04/) · [Слайды защиты и LaTeX](presentation/) · [Обсуждение v0.5.0](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/pull/1)
