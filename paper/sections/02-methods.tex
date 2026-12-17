@@ -1,37 +1,37 @@
 \section{Methodology}
 \subsection{Proposed approach}
 
-We collapse the directed, typed facts into a simple undirected graph $G=(V,E)$ for partitioning. On each nontrivial connected component, let $A$ be its adjacency matrix, $D$ the degree matrix and $d_G$ the shortest-path distance in hops. For an edge $xy$, define
+\point{Ranking.}For partitioning, we project typed, directed facts onto a simple undirected graph $G=(V,E)$ with unit edge lengths. On each nontrivial component let $A$ be the adjacency matrix, $D$ the degree matrix and $d_G$ the shortest-path distance in hops. For adjacent vertices $x,y$ we use the multistep curvature of Paulin~\cite{paulin},
 \begin{equation}
-  P=\tfrac12(I+D^{-1}A),\qquad
-  \kappa_t(x,y)=1-\frac{W_1(\delta_xP^t,\delta_yP^t)}{d_G(x,y)} .
+ P=\tfrac12(I+D^{-1}A),\qquad \mu_x^t=\delta_x P^t,\qquad
+ \kappa_t(x,y)=1-\frac{W_1(\mu_x^t,\mu_y^t)}{d_G(x,y)} .
 \end{equation}
-Here $\delta_x$ is a unit mass at $x$ and $W_1$ is the minimum transport cost under $d_G$. We accumulate the absolute mass imbalance on each leaf edge, transfer that imbalance to its neighbor and remove the leaf. On the cyclic remainder we solve the dual transport problem with constraints $|f(u)-f(v)|\leq 1$ for every edge. Tests compare this calculation with a direct transport linear program.
+The walker stays put with probability $1/2$. Here $\delta_x$ is a unit mass at $x$. To compute the minimum transport cost $W_1$, we move the mass imbalance at each leaf to its neighbor and charge its absolute value. On the cyclic remainder we solve the dual transport problem with constraints $|f(u)-f(v)|\leq 1$ on every edge.
 
-We cut edges in increasing order of $\kappa_t$ until $K$ components remain. Scores are computed once. Reverse Kruskal merging recovers the same components efficiently. Scores tie at 12 decimal places and ties are resolved by vertex IDs after relabeling. We restore every original typed fact internal to a group, including any edge whose deletion did not separate its endpoints.
+\point{Distance control.}We also rank edges by decreasing $\mathrm{TV}_{16}(x,y)=\tfrac12\|\mu_x^{16}-\mu_y^{16}\|_1$. Both scores use exactly the same random walk. Total variation measures how much mass must move. Wasserstein distance also charges for how far it travels. Each unit of unmatched mass travels at least one hop and at most the component diameter, giving $\mathrm{TV}\leq W_1\leq\operatorname{diam}(G_{\rm comp})\,\mathrm{TV}$.
 
-\point{A bound on separations.}Let $n=|V|$ and $m=|E|$ after insertion. A connected group of size $v_i$ needs at least $v_i-1$ internal edges. Summing over the groups gives at least $n-K$ internal edges. For $a$ inserted edges,
+\point{Partitioning.}We score edges once, then cut in increasing order of $\kappa_t$ until $K$ components remain. Reverse Kruskal merging recovers the same groups. We round scores to 12 decimal places and break ties by relabeled vertex IDs. All typed facts with endpoints in the same group remain available, even if a redundant edge was cut.
+
+\point{How many insertions can a cut separate?}Write $n=|V|$, $m=|E|$ after adding $a$ edges. Each connected group of size $v_i$ needs $v_i-1$ internal edges. At least $n-K$ edges are therefore internal. If $b$ original edges cross groups and $r$ counts internal edges in excess of $n-K$, the number of internal insertions satisfies
 \begin{equation}
-   \#\{\text{insertions within groups}\}\ \geq\ \max\{0,\ a-(m-n+K)\}.
-   \label{eq:budget}
+ a_{\rm in}=a-(m-n+K)+b+r \ \geq\ \max\{0,\,a-(m-n+K)\}.
+ \label{eq:budget}
 \end{equation}
-This holds for any connected partition with all internal facts retained. Removing individual internal facts would change the problem.
+Every separated original edge consumes one of the available cuts. The bound applies to connected partitions retaining all internal facts. A correct answer may still emerge if a cut blocks the competing second step.
 
 \subsection{Use of AI}
 
-\point{Method.}The experiment uses graph algorithms and exact two-relation joins. No language model infers facts, answers questions or judges correctness.
-
-\point{Research assistance.}A generative AI assistant helped prepare data projections, implement algorithms, analyze results and draft this text. Verification included independent transport tests, comparison to saved baseline outcomes and a second run under Linux. Both runs share the same source projections.
+AI assistants helped prepare data projections, implement algorithms, analyze results and draft the manuscript. We checked transport against a direct linear program and compared paired outcomes with stored baselines. A Linux run independently reproduced the main tables from the same projections. Exact two-relation joins determine answers. No language model predicts answers or scores correctness.
 
 \section{Experimental Setup}
 \subsection{Baselines and comparisons}
 
-We use unweighted Leiden with modularity, resolution 1 and $\theta=0.01$. Its clean and edited partitions set separate group counts for all competitors. We compare ten iterations of metric-updating Ricci flow, $\kappa_t$ at $t\in\{1,4,8,16,24\}$, eight non-lazy steps, edge betweenness, Jaccard similarity and common-neighbor counts. High flow length, high betweenness and low similarity are cut first.
+We use unweighted Leiden with modularity, resolution 1 and $\theta=0.01$. It sets separate group counts on the clean and edited graphs. We compare ten iterations of metric-updating Ricci flow, $\kappa_t$ for $t\in\{1,4,8,16,24\}$, eight ordinary steps, edge betweenness, Jaccard similarity and common neighbors. We added total variation and random rankings as exploratory controls.
 
 \subsection{Metrics and evaluation criteria}
 
-A fact query succeeds only when its answer set equals the singleton gold object. We measure clean accuracy, edited target accuracy and loss among targets initially correct for both methods. HotpotQA success means both supporting documents share a group. We compute ROC AUC against all original edges and separately against distinct supporting edges, awarding half credit for ties.
+We compute ROC AUC against distinct supporting edges of the targeted queries and against all original edges, giving ties half credit. A fact answer is correct if its only reachable object is the gold answer. Joint success requires both original steps to remain internal and the inserted edge to cross groups. For HotpotQA we test co-location of the two documents and, separately, co-location with the insertion cut.
 
 \subsection{Experimental or analysis protocol}
 
-For each fact graph, 16 runs (seeds 501--516) each add a competing first step to 48 distinct eligible targets, using a different intermediate with the same relation pattern and a different final answer. Each document graph receives one missing support-to-distractor edge (seed $8000+j$, with $j$ starting at zero). We resample whole paired runs or questions 10,000 times (seed 41312) for percentile intervals. The 768 edits per graph can revisit queries. Intervals describe variation conditional on these graphs. We selected 16 steps before running the scale comparison. Other scales are exploratory, with no adjustment for multiple comparisons.
+In each of 16 runs per fact graph (seeds 501--516), we insert one competing first step for each of 48 distinct targets. It leads through a different intermediate to a different answer. Targets may recur across runs. Each document graph receives one missing support-to-distractor edge. Paired 95\% percentile intervals use 10,000 resamples of whole runs or questions (seed 41312), conditional on these graphs. Exploratory contrasts have no multiplicity correction.

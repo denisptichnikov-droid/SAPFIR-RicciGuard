@@ -1,14 +1,16 @@
 \section{Introduction}
 
-Consider a query asking for the region of a country through its subregion. A competing membership can create a second valid path to a different region. If an index only retains facts within communities, it must separate the competing path while keeping both original steps. This makes the choice of which edges to cut consequential even when two methods produce the same number of groups.
+Which region contains a given country? A two-hop query follows the country to its subregion and then to its region. An inserted link to another subregion can introduce a second answer. Cutting the original path removes the ambiguity but may leave only the wrong answer.
 
-\point{Question.}At the group count chosen by Leiden, can a longer random walk preserve more correct answers after insertion without sacrificing clean performance? Our primary candidate uses 16 lazy steps. We also test whether it leaves fewer insertions inside groups than edge betweenness when both methods break the same fraction of supporting edges.
+\point{Research question.}Can multistep Ollivier--Ricci curvature isolate inserted edges more often than edge betweenness at equal loss of evidence? Does it also preserve more correct answers than Leiden at the same number of groups, without lowering clean accuracy? We specified the 16-step walk before comparing scales.
 
-\point{Contribution.}We connect three measurements on the same edits. They are the rank of the inserted edge, the partition at a specified group count, and the answer obtainable from its internal facts. A bound on the number of separating edges helps explain why these measurements can disagree.
+\point{Contribution.}Our paired comparison identifies where a ranking gain fails to carry over to answers. At equal evidence loss, the effect of longer walks reverses between the two graphs. Holding the walk fixed isolates the role of transport distance. At equal group counts, we quantify how many insertions even a perfect ranking must leave inside connected groups.
 
 \section{Related Work}
 
-Leiden optimizes a community quality function with a refinement step that promotes connected groups~\cite{leiden}. Ni et al.~\cite{ni} detect communities by evolving graph distances under Ricci flow. Paulin~\cite{paulin} defines coarse curvature over multiple steps of a Markov chain. Gosztolai and Arnaudon~\cite{dynamical} use continuous diffusion to probe community structure across scales. We evaluate a discrete walk on a fixed metric. We track the survival of specific evidence paths after edits. A community boundary by itself provides no test of factual truth.
+Leiden constructs communities by optimizing a quality function~\cite{leiden}. Ricci flow updates graph distances iteratively~\cite{ni}. Multistep coarse curvature~\cite{paulin} and diffusion at different time scales~\cite{dynamical} already provide ways to inspect graph structure. ORC-ManL uses curvature and metric distortion to prune shortcuts in nearest-neighbor graphs~\cite{orcmanl}.
+
+In graph retrieval-augmented generation (GraphRAG), BadGraph shows that small corpus edits can reduce access to evidence~\cite{badgraph}. HoG-GRAG repairs a retrieved subgraph before generation~\cite{hog}. We isolate partitioning at indexing time and ask which evidence paths remain usable after an edit.
 
 \section{Data / Research Materials}
 

@@ -22,7 +22,7 @@
 \definecolor{grid}{HTML}{D6DFE4}
 \definecolor{muted}{HTML}{455E70}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
- pdftitle={RicciGuard | Can graph cuts isolate inserted edges and preserve two-hop evidence?},
+ pdftitle={RicciGuard and the limits of graph cuts for protecting two-hop evidence},
  pdfauthor={RicciGuard project}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
@@ -30,27 +30,24 @@
 \renewcommand{\arraystretch}{1.13}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{muted}SAPFIR \enspace / \enspace RicciGuard}
-\fancyhead[R]{\small\sffamily\color{muted}Research draft \quad v0.4.0}
+\fancyhead[R]{\small\sffamily\color{muted}Evidence study \quad v0.4.0}
 \fancyfoot[R]{\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard}
-\newcommand{\snapshot}{\repo/tree/57e2e832b114b6e90957f68c87e120e287c3b919}
+\newcommand{\snapshot}{\repo/tree/0fcc8599c025805e674d84bdaf5db2fb694b237e}
 \newcommand{\kmain}{\ensuremath{\kappa_{16}}}
 \newcommand{\point}[1]{\textbf{\color{ink}#1}\enspace}
-\title{\vspace{-1.2cm}\color{ink}\bfseries Can graph cuts isolate inserted edges\\and preserve two-hop evidence?}
+\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard and the limits of graph cuts\\for protecting two-hop evidence}
 % Insert agreed author names and affiliations here before submission.
 \author{RicciGuard project\\\small Graph-based retrieval and community detection}
-\date{\small SAPFIR AI Intensive \quad Research paper draft \quad v0.4.0}
+\date{\small SAPFIR AI Intensive \quad Research paper \quad 17 December 2026}
 \begin{document}
 \maketitle\vspace{-6mm}
 \begin{abstract}
-A graph partition can suppress a competing fact by separating its endpoints, yet the same cut can destroy evidence for a correct answer.
-We evaluate multistep Ollivier--Ricci curvature on two fact graphs, an expanded graph and 106 document sets.
-We compare partitions at the number of groups returned by Leiden and separately measure how many insertions survive a fixed loss of supporting edges.
-At the Leiden group count, 16-step curvature yields 120 correct answers out of 768 edited geography queries, compared with 249 for Leiden.
-At 40\% support loss, it retains 10.75\% of inserted geography edges, compared with 54.41\% for edge betweenness.
-On the 2Wiki graph, a counting argument forces at least 80.34\% of insertions to survive at the observed group counts.
-These results identify when improved edge ranking can translate into a useful partition and where the number of allowed cuts limits that gain.
+A graph cut can isolate a misleading link and destroy the evidence needed for an answer.
+We study two fact graphs and a document benchmark, matching either the number of groups or the loss of supporting edges. At 40\% support loss, extending a lazy walk from one to sixteen steps reduces the share of insertions left inside groups from 43.11\% to 10.75\% on geography but raises it from 5.47\% to 37.34\% on 2Wiki.
+At sixteen steps, curvature leaves fewer insertions than edge betweenness on both graphs, but total variation on the same walks is competitive with Wasserstein transport.
+At Leiden's group counts, connected partitions must retain at least 617 of 768 insertions on 2Wiki. At these group counts, sixteen-step curvature yields fewer correct target answers than Leiden on both fact graphs.
 \end{abstract}
 
 \input{sections/01-context}

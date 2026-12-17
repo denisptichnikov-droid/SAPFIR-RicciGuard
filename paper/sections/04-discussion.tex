@@ -1,24 +1,53 @@
 \section{Discussion}
 
-\point{The comparison set matters.}On 2Wiki, \kmain{} attains an AUC of 0.916 against all original edges and 0.640 against supporting edges. Classical flow scores 0.727 and 0.839 respectively. The ordering reverses when the comparison is restricted to edges the query needs. In the edited geography graph, \kmain{} leaves 81.12\% of insertions inside groups at the Leiden count despite its favorable curve at 40\% support loss.
+\point{Which part of the score matters?}Increasing the walk length from one to sixteen steps has opposite effects on the two graphs. Table~\ref{tab:scale} pairs the same edits at both scales. The last column gives the interval for the change in the share of surviving insertions. A negative change favors the longer walk.
 
-\point{Walk length depends on topology.}All original 2Wiki edges are bridges. Jost and Liu~\cite{jost} analyze the tree case without idleness. The short-cycle formula of Lin et al.~\cite{lin} and the idleness relation of Bourne et al.~\cite{bourne} give $\kappa_1(x,y)=1/d_x+1/d_y-1$ on a bridge at idleness $1/2$, where $d_x,d_y$ are degrees. This known identity explains the local signal in the first step. Later flow iterations change lengths. Sixteen lazy steps mix different walk lengths, whereas eight ordinary steps preserve parity on bipartite components. At 40\% support loss, the eight ordinary steps leave 47.66\% of 2Wiki insertions inside groups, versus 37.34\% for \kmain{} and 5.47\% for $\kappa_1$.
+\begin{center}
+\refstepcounter{table}\label{tab:scale}
+{\small\textbf{Table \thetable.} AUC of \kmain{} and insertion survival at 40\% support loss. The contrast is $\kappa_{16}-\kappa_1$ in pp.}\\[4pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Graph & AUC vs.\ supports & AUC vs.\ all & $\kappa_1$ (\%) & \kmain{} (\%) & Change & Paired 95\% interval\\
+\midrule
+\inputrows generated/scale.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+Replacing $W_1$ with total variation at 16 steps leaves 8.0\% of insertions internal on geography and 35.4\% on 2Wiki. Relative to \kmain{}, the paired differences are $-2.758$ pp $[-6.085,+0.306]$ and $-1.901$ pp $[-3.542,-0.026]$. Random rankings averaged over 32 permutations per run leave 53.83\% and 59.75\%, with AUC 0.501 against supports on both graphs. Walk length matters here. We find no consistent advantage from charging for transport distance. The geography interval also leaves the direction of the TV effect uncertain.
+
+\point{The role of bridges.}All 1,150 original 2Wiki edges are bridges. Jost and Liu~\cite{jost} analyze non-lazy walks on trees. The short-cycle formula of Lin et al.~\cite{lin} and the idleness relation of Bourne et al.~\cite{bourne} yield the known identity $\kappa_1(x,y)=1/d_x+1/d_y-1$ on a unit bridge at idleness $1/2$. Thus the first step of classical flow sees only endpoint degrees on bridges. This identity alone cannot predict later metric updates or imply that more steps will help.
+
+\point{A ceiling on 2Wiki.}In every edited run $m=1{,}198$, $n=1{,}552$ and $a=48$. Leiden returns 360 to 368 groups. Summing $m-n+K$ over the 16 runs allows at most 151 separated edges. Equation~\eqref{eq:budget} forces at least $768-151=617$ insertions (80.34\%) to remain internal even with perfect ranking. In fact, \kmain{} keeps 754 inside groups. The bound explains part of the failure and leaves room to improve the ranking.
+
+\point{Keeping evidence together can be misleading.}On HotpotQA, random cuts at Leiden's group counts keep 63.87\% of document pairs together on average over 512 repeats. Only 14.23\% also exclude the inserted link. Joint success is 30/106 for \kmain{} and 27/106 for Leiden, a paired difference of $+2.83$ pp $[-3.77,+10.38]$. We cannot infer a gain in generated answer quality from co-location.
 
 \section{Limitations and Ethics}
 
-Public viewer truncation may favor short examples. Entity matching can merge namesakes. The fact graphs already contain gold evidence and the added conflicts are synthetic. We have yet to test genuine cross-topic links, extraction errors, full-corpus retrieval and generated answers. A system that removes unusual links may suppress rare true claims. The released projections omit article text and include attribution and usage terms in the data directories.
+\point{Truth and topology.}Public viewer truncation may favor short examples. Entity matching can merge namesakes. The fact graphs already contain gold evidence and the competing links are synthetic. In a separate control on 20 model graphs with ten valid cross-topic links each, \kmain{} scores just 0.520 AUC against those links $[0.466,0.578]$. Removing unusual connections can suppress rare true claims. We have yet to test full-corpus retrieval and generation.
+
+\point{Choosing $K$.}Prefiltering before Leiden changes both group counts and membership. On 2Wiki a 5\% flow filter gives 462/768 correct targets versus 465 for a direct flow cut at the hybrid's $K$. Compared with a cut at the clean graph's $K$, it gains 78 correct targets but loses 69 other correct answers. The net change is $+0.25$ pp $[-0.47,+0.91]$ over 3,632 queries. On geography a 2\% \kmain{} filter raises joint success from 5.73\% to 36.98\% versus a direct cut at matched $K$, yet overall accuracy falls from 73.56\% to 42.23\%. Both settings were selected after inspection.
 
 \section{Conclusion and Future Work}
 
-Longer walks can separate inserted edges at a specified support cost. At the observed group counts they fail to improve fact answers consistently over Leiden. A next test should freeze a rule for choosing walk length and group count from unlabeled graph statistics, then evaluate it on a new graph with verified cross-topic evidence.
+The diagnostic advantage over betweenness survives two ways of matching support loss. It does not consistently translate into better answers at Leiden's group counts. The choice of walk length can reverse the result across graphs. The next practical question is how to select a cut without seeing the supporting edges.
+
+\clearpage
+\subsection*{Proposed v0.5.0 protocol}
+
+\point{Calibration without target labels.}Temporarily add random links between communities as probes. Compare candidate filter fractions $q$ by the share of probes separated and the adjusted Rand index between the original and filtered Leiden partitions. Fix the trade-off on development graphs. Remove the probes and apply the chosen $q$ to the observed graph. Compare with $q=0$, a fixed filter and a rule based on the fraction of bridges. Reject the rule if it fails to improve on $q=0$ under the held-out criteria below. Random probes simulate untargeted insertions only.
+
+\point{Evaluation.}Test verified hard negatives from CoDEx-M~\cite{codex}, multihop questions from MuSiQue~\cite{musique} and an entity graph built by GraphRAG from held-out HotpotQA documents. For a useful rule, require the lower paired 95\% bound relative to Leiden to exceed zero on edited targets, reach at least $-1$ pp on all edited queries and at least $-5$ pp on clean queries both overall and for each source. Report $U=N_{\rm correct}-\lambda N_{\rm wrong}$ for $\lambda\in\{1,2,5\}$, assigning zero to abstentions. These are proposed criteria. No v0.5.0 evaluation has been run.
 
 \section{References and Reproducibility}
-\subsection*{Reproducibility materials}
 
-The \href{\snapshot}{frozen repository} contains the inputs, 17 tests, \href{\snapshot/results/multiscale}{per-run outcomes}, \href{\repo/blob/57e2e832b114b6e90957f68c87e120e287c3b919/MULTISCALE_PROTOCOL.md}{protocol} and \href{\repo/blob/57e2e832b114b6e90957f68c87e120e287c3b919/REPORT_v0.4.0.md}{complete tables}. Under Python 3.14 install \texttt{requirements.txt}, run \texttt{python reproduce\_v4.py --part partition}, then \texttt{python check\_snapshot.py}. The \href{\repo/actions/runs/50013860879}{Linux comparison} reproduced 44 rounded rows and 20 paired intervals.
+\point{Materials.}The \href{\snapshot}{frozen repository} contains the \href{\snapshot/data}{input projections}, \href{\snapshot/results/multiscale}{per-run outcomes}, \href{\snapshot/ablation_real}{TV and random controls} and \href{\snapshot/review_v04}{paired follow-up analyses}. The \href{\repo/pull/1}{proposed protocol} is open for discussion. The source projections omit article text and include attribution and usage terms.
+
+\point{Reproduction.}With Python 3.14 and the pinned dependencies, run \texttt{python reproduce\_v4.py -{}-part partition} and \texttt{python check\_snapshot.py}. The \href{\repo/actions/runs/50013860879}{Linux check} reproduced 44 rounded rows and 20 paired intervals. For the distance control, run \texttt{python ablation\_real/ablation\_ci.py geo twowiki}. For the scale contrast in Table~\ref{tab:scale}, run \texttt{python paper\_results.py -{}-check} in the manuscript revision.
 
 \begingroup
 \small
+\renewcommand{\refname}{References}
 \bibliographystyle{unsrt}
 \bibliography{references}
 \endgroup

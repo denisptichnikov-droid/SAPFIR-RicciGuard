@@ -1,24 +1,8 @@
 \section{Results}
 
-\point{Matched group counts.}Table~\ref{tab:target} reports success on edited targets. The paired intervals for the two 2Wiki graphs include zero. On geography, \kmain{} loses 16.80 percentage points (pp) against Leiden. Classical flow gets 435 of 768 geography targets right, the highest count across the tested methods.
+\point{Edge ranking.}An insertion is a positive example. The comparison edges matter. On 2Wiki the AUC of \kmain{} drops from 0.916 against all original edges to 0.640 against just the supporting edges. On geography the corresponding values are 0.968 and 0.859. The latter comparison measures how well we can distinguish an insertion from the very links an answer needs.
 
-\begin{center}
-\refstepcounter{table}\label{tab:target}
-{\small\textbf{Table \thetable.} Edited successes. The last two columns compare \kmain{} with Leiden in pp.}\\[4pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-Graph & Targets & Leiden & Flow & \kmain & Difference & Paired 95\% interval\\
-\midrule
-\inputrows generated/targets.tex
-\bottomrule
-\end{tabular*}
-\end{center}
-
-On clean geography queries, \kmain{} scores 89.32\% and Leiden 48.46\%. Among the 299 edited targets initially correct for \emph{both}, they lose 251 and 103 respectively. On 2Wiki both start at 100\% and lose 734 and 726 of 768. HotpotQA counts document pairs. Common neighbors preserve 71 of 106 pairs but also keep 65.09\% of the inserted edges inside communities, compared with 46.23\% for \kmain.
-
-\point{A hard limit on 2Wiki.}In every edited run $m=1{,}198$, $n=1{,}552$ and $a=48$. Leiden returns 360 to 368 groups. Summing $m-n+K$ over the 16 runs allows at most 151 separated edges. Equation~\eqref{eq:budget} therefore leaves at least $768-151=617$ insertions inside groups, even with perfect information.
-
-\point{Matched support loss.}We sweep all attainable group counts per graph. At each fraction of broken supports, we keep the smallest fraction of surviving insertions and interpolate linearly between adjacent points. The resulting comparison uses known support labels to select the cut. It describes a diagnostic trade-off that an unlabeled system cannot directly implement.
+\point{Equal loss of evidence.}For each run we sweep all attainable group counts. At each fraction of broken supporting edges, we retain the smallest fraction of internal insertions, then interpolate linearly between adjacent points. This comparison uses support labels to select the cut. It measures the attainable trade-off, while deployment requires a separate rule for choosing $K$.
 
 \begin{center}
 \refstepcounter{table}\label{tab:cost}
@@ -35,8 +19,24 @@ Graph & $\kappa_1$ & Flow & \kmain & Betweenness & Diff. (pp) & Paired 95\% inte
 \begin{center}
 \input{figures/comparison}\\[4pt]
 \begin{minipage}{0.98\linewidth}\small
-\refstepcounter{figure}\textbf{Figure \thefigure.} Lower curves leave fewer insertions inside groups. Dots mark the 40\% comparison. The preferred walk length changes across graphs. On HotpotQA only 65 questions have a direct support edge, so per-question interpolation mixes the two possible outcomes for a single edge.
+\refstepcounter{figure}\textbf{Figure \thefigure.} Lower curves indicate fewer retained insertions. Dots mark 40\% loss. At that point a single step works better on 2Wiki, while sixteen steps work better on geography. For HotpotQA, Table~\ref{tab:cost} uses only the 65 direct support edges and interpolates between the two possible states of each edge.
 \end{minipage}
 \end{center}
 
-\point{Hypothesis assessment.}The results do not support a consistent improvement over Leiden in fact answering. At equal support loss, \kmain{} improves on betweenness on both fact graphs. This second finding persists with attainable cuts capped at 40\% loss, leaving 38.02\% versus 52.21\% on 2Wiki and 12.63\% versus 56.25\% on geography.
+At 40\% support loss, \kmain{} leaves 43.66 percentage points (pp) fewer insertions inside groups than betweenness on geography, and 13.93 pp fewer on 2Wiki. Restricting the comparison to attainable cuts with at most 40\% loss gives the same ordering, with 12.63\% versus 56.25\% on geography and 38.02\% versus 52.21\% on 2Wiki.
+
+\point{Equal group counts.}At the group count chosen by Leiden, the answer comparison changes. On geography \kmain{} keeps 623 of 768 inserted edges internal and loses 16.80 pp in target accuracy relative to Leiden. Classical flow answers 435 of 768 targets correctly. Both 2Wiki intervals for \kmain{} versus Leiden include zero.
+
+\begin{center}
+\refstepcounter{table}\label{tab:target}
+{\small\textbf{Table \thetable.} Correct targets after edits. HotpotQA counts pairs kept together. Differences are \kmain{} minus Leiden.}\\[4pt]
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Graph & Targets & Leiden & Flow & \kmain & Difference & Paired 95\% interval\\
+\midrule
+\inputrows generated/targets.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\point{Clean queries.}On geography, \kmain{} answers 89.32\% of clean queries correctly and Leiden 48.46\%. Among 299 targets that both initially answered correctly, they lose 251 and 103 answers respectively after insertion. On 2Wiki both start at 100\% and lose 734 and 726 of 768. These comparisons do not support a consistent gain over Leiden.
