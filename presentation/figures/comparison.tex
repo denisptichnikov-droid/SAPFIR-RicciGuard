@@ -1,0 +1,24 @@
+% Координаты этих кривых совпадают с таблицей статьи.
+\begin{tikzpicture}[x=1.89bp,y=1.45bp,font=\Size{12}{14},
+  between/.style={color=muted,densely dashed,line width=1.8bp},
+  shortwalk/.style={color=rust,dash pattern=on 7bp off 3bp,line width=2bp},
+  longwalk/.style={color=teal,line width=2.3bp}]
+  \newcommand{\axes}[1]{%
+    \def\panelname{#1}\def\geoname{Geography}
+    \node[anchor=west,inner sep=0pt,text=ink,font=\Size{16}{19}\bfseries]
+       at (0,113) {\ifx\panelname\geoname Geo\else #1\fi};
+    \foreach \y in {0,25,...,100} {
+      \draw[gridline] (0,\y) -- (100,\y);
+      \node[left,text=muted] at (0,\y) {\y};
+    }
+    \foreach \x in {0,20,...,100} {\node[below,text=muted] at (\x,0) {\x};}
+    \draw[muted,densely dotted,line width=0.8bp] (40,0) -- (40,100);
+    \draw[muted,thin] (0,100) -- (0,0) -- (100,0);
+  }
+  \input{figures/curves}
+  \node[rotate=90,text=ink,font=\Size{13}{15}] at (-22,50) {Вставок внутри, \%};
+  \node[text=ink,font=\Size{13}{15}] at (109,-21) {Разорвано опорных рёбер, \%};
+  \draw[shortwalk] (3,-41) -- (17,-41) node[right,text=ink] {1 шаг};
+  \draw[longwalk] (54,-41) -- (68,-41) node[right,text=ink] {16 шагов};
+  \draw[between] (120,-41) -- (134,-41) node[right,text=ink] {Посредничество рёбер};
+\end{tikzpicture}%
