@@ -2,6 +2,8 @@
 
 [Статья в PDF](paper/RicciGuard_SAPFIR.pdf) · [Исходники статьи](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
 
+[Ревью и выводы после v0.4.0](review_v04/README.md) · [Таблицы ревью](results/review_v04/) · [Слайды защиты и LaTeX](presentation/) · [Обсуждение v0.5.0](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/pulls)
+
 Можно ли разрезать подброшенную связь в графе фактов и сохранить оба шага, нужных для ответа?
 
 [Отчёт с интервалами](REPORT_v0.4.0.md) · [Протокол](MULTISCALE_PROTOCOL.md) · [Математика и литература](MULTISCALE_SOURCES.md) · [Анализ конфликтов внутри Leiden](HYBRID4_RESULTS.md)
@@ -26,7 +28,7 @@
 
 ## Воспроизведение
 
-В [папке tests](tests/) собраны 20 автоматических тестов. К 17 проверкам v0.4.0 добавлены три проверки расчётов ревью. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
+В [папке tests](tests/) собраны 24 автоматических теста. К 17 проверкам v0.4.0 добавлены семь проверок расчётов ревью. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
 
 Проверено на Python 3.14 под Windows и Linux. В чистом виртуальном окружении из корня репозитория запустите
 

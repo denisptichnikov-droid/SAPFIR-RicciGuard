@@ -1,6 +1,6 @@
 # Тесты RicciGuard
 
-Здесь собраны 17 исходных проверок v0.4.0 и 3 дополнительные проверки ревью. Они проверяют расчёты и работу программы. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
+Здесь собраны 17 исходных проверок v0.4.0 и 7 дополнительных проверок ревью. Они проверяют расчёты и работу программы. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
 
 ## Быстрый запуск
 
@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -t . -v
 ```
 
-В полной публичной копии ожидаются `Ran 20 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
+В полной публичной копии ожидаются `Ran 24 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
 
 | Что запустить | Число тестов | Команда из корня |
 |---|---:|---|
@@ -19,6 +19,9 @@ python -m unittest discover -s tests -t . -v
 | [Разрезы и ROC AUC](test_multi_metrics.py) | 5 | `python -m unittest -v tests.test_multi_metrics` |
 | [Гибрид и сохранённые результаты](test_hybrid4.py) | 6 | `python -m unittest -v tests.test_hybrid4` |
 | [Проверка результатов ревью](test_review_v04.py) | 3 | `python -m unittest -v tests.test_review_v04` |
+| [Цепочки и ответы после вставок](test_review_joint.py) | 2 | `python -m unittest -v tests.test_review_joint` |
+| [Случайный порядок на 2Wiki](test_random_k.py) | 1 | `python -m unittest -v tests.test_random_k` |
+| [Случайный порядок на HotpotQA](test_hotpot_random.py) | 1 | `python -m unittest -v tests.test_hotpot_random` |
 
 Ниже у каждой проверки есть отдельная команда. Результат `ok` означает, что все условия этой проверки выполнены.
 
@@ -205,9 +208,41 @@ python -m unittest -v tests.test_review_v04.ReviewTests.test_paired_prefilter_su
 python -m unittest -v tests.test_review_v04.ReviewTests.test_outcome_totals_and_joint_event
 ```
 
+### Верный ответ при сохранённой ложной связи
+
+Строит две двухшаговые цепочки с разными ответами. Если разрез отделяет только второй шаг конкурирующей цепочки, ответ верный, но совместного успеха нет. Проверяет изменение показателя после отсечения вставки и отказ при несоответствии правки цели.
+
+```bash
+python -m unittest -v tests.test_review_joint.JointTests.test_correct_with_inserted_edge_retained
+```
+
+### Парные сравнения после вставок
+
+Восстанавливает все 44 строки [сводки](../results/review_v04/joint_summary.csv) по [704 наблюдениям](../results/review_v04/joint_runs.csv). Проверяет равенство K в контроле, знаменатели, разбиение на цели и остальные вопросы, попарные расхождения и интервалы.
+
+```bash
+python -m unittest -v tests.test_review_joint.JointTests.test_reconstruct_paired_summary
+```
+
+### Влияние числа групп и порядка рёбер на 2Wiki
+
+Проверяет 16 серий по 32 перестановки. Повторяет первый случайный разрез при обоих значениях K и сверяет восемь [парных сравнений](../results/review_v04/random_k_summary.csv) с сохранёнными наблюдениями.
+
+```bash
+python -m unittest -v tests.test_random_k.RandomKTest.test_paired_orders_and_seed_summary
+```
+
+### Случайный разрез на HotpotQA
+
+Проверяет три конфигурации опор и вставки, знаменатели и числа успешных вопросов для κ₁₆ и Leiden. Сверяет разности с [таблицей по 512 повторам](../results/review_v04/hotpot_random.csv). Для полного пересчёта используйте `python -m review_v04.hotpot_random`.
+
+```bash
+python -m unittest -v tests.test_hotpot_random.HotpotRandomTest.test_support_is_not_joint_success
+```
+
 ## Отдельная сверка отчёта и статьи
 
-Из корня проекта можно дополнительно проверить 44 строки и 20 парных интервалов по [эталонным таблицам](../snapshot/), а также сверить [сгенерированные таблицы и координаты рисунка](../paper/generated/) с CSV. Эти команды не входят в 20 тестов.
+Из корня проекта можно дополнительно проверить 44 строки и 20 парных интервалов по [эталонным таблицам](../snapshot/), а также сверить [сгенерированные таблицы и координаты рисунка](../paper/generated/) с CSV. Эти команды не входят в 24 теста.
 
 ```bash
 python check_snapshot.py
