@@ -1,0 +1,9 @@
+scope,seeds,permutations,n,left,right,left_pct,right_pct,delta_pp,lo_pp,hi_pp
+targets,16,32,768,random_hybrid,random_leiden,8.093262,0.90332,7.189941,6.774902,7.576497
+targets,16,32,768,flow_hybrid,flow_leiden,60.546875,4.036458,56.510417,53.776042,59.375
+targets,16,32,768,flow_leiden,random_leiden,4.036458,0.90332,3.133138,1.883952,4.467773
+targets,16,32,768,flow_hybrid,random_hybrid,60.546875,8.093262,52.453613,49.666239,55.110677
+all,16,32,3632,random_hybrid,random_leiden,72.86791,78.283315,-5.415405,-5.597811,-5.226115
+all,16,32,3632,flow_hybrid,flow_leiden,84.223568,78.689427,5.534141,4.460352,6.552863
+all,16,32,3632,flow_leiden,random_leiden,78.689427,78.283315,0.406112,0.101528,0.739972
+all,16,32,3632,flow_hybrid,random_hybrid,84.223568,72.86791,11.355658,10.312844,12.346847
