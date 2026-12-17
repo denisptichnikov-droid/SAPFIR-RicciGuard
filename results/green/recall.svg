@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="850" viewBox="0 0 1040 850">
+<title>Полнота обнаружения при проверке пяти процентов рёбер</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="32" y="46" text-anchor="start" font-size="26" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Какую долю вставок находят методы при проверке 5% рёбер?</text>
+<text x="32" y="77" text-anchor="start" font-size="18" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Полнота в процентах. Чем темнее ячейка, тем больше найденных вставок.</text>
+<text x="32" y="120" text-anchor="start" font-size="21" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Корпусные индексы · 7–8 графов</text>
+<text x="337" y="155" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Риччи</text>
+<text x="483" y="155" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">RE</text>
+<text x="629" y="155" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">REG</text>
+<text x="775" y="155" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Посредн.</text>
+<text x="921" y="155" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">E, мосты в конце</text>
+<text x="32" y="195" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Между компонентами</text>
+<rect x="266" y="170" width="142" height="37" fill="#bed1d5"/>
+<text x="337" y="195" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">21,4</text>
+<rect x="412" y="170" width="142" height="37" fill="#396e7d"/>
+<text x="483" y="195" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">76,4</text>
+<rect x="558" y="170" width="142" height="37" fill="#5e8a95"/>
+<text x="629" y="195" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="700">61,1</text>
+<rect x="704" y="170" width="142" height="37" fill="#c2d4d7"/>
+<text x="775" y="195" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">19,8</text>
+<rect x="850" y="170" width="142" height="37" fill="#f2f7f7"/>
+<text x="921" y="195" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,0</text>
+<text x="32" y="236" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Новый лист</text>
+<rect x="266" y="211" width="142" height="37" fill="#ecf3f3"/>
+<text x="337" y="236" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">2,5</text>
+<rect x="412" y="211" width="142" height="37" fill="#e1ebec"/>
+<text x="483" y="236" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">6,9</text>
+<rect x="558" y="211" width="142" height="37" fill="#f2f7f7"/>
+<text x="629" y="236" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">0,0</text>
+<rect x="704" y="211" width="142" height="37" fill="#d4e1e3"/>
+<text x="775" y="236" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">12,5</text>
+<rect x="850" y="211" width="142" height="37" fill="#f2f7f7"/>
+<text x="921" y="236" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,0</text>
+<text x="32" y="277" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Дальний путь</text>
+<rect x="266" y="252" width="142" height="37" fill="#d1dee1"/>
+<text x="337" y="277" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">13,8</text>
+<rect x="412" y="252" width="142" height="37" fill="#cedde0"/>
+<text x="483" y="277" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">14,7</text>
+<rect x="558" y="252" width="142" height="37" fill="#d1dee1"/>
+<text x="629" y="277" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">13,8</text>
+<rect x="704" y="252" width="142" height="37" fill="#e3eced"/>
+<text x="775" y="277" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">6,2</text>
+<rect x="850" y="252" width="142" height="37" fill="#306877"/>
+<text x="921" y="277" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">80,0</text>
+<text x="32" y="318" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Треугольник</text>
+<rect x="266" y="293" width="142" height="37" fill="#ecf3f3"/>
+<text x="337" y="318" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">2,5</text>
+<rect x="412" y="293" width="142" height="37" fill="#e7eff0"/>
+<text x="483" y="318" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">4,4</text>
+<rect x="558" y="293" width="142" height="37" fill="#e7eff0"/>
+<text x="629" y="318" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">4,4</text>
+<rect x="704" y="293" width="142" height="37" fill="#eff5f5"/>
+<text x="775" y="318" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">1,2</text>
+<rect x="850" y="293" width="142" height="37" fill="#b9ccd1"/>
+<text x="921" y="318" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">23,8</text>
+<text x="32" y="359" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Две связи</text>
+<rect x="266" y="334" width="142" height="37" fill="#e0eaeb"/>
+<text x="337" y="359" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">7,5</text>
+<rect x="412" y="334" width="142" height="37" fill="#eef4f4"/>
+<text x="483" y="359" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">1,7</text>
+<rect x="558" y="334" width="142" height="37" fill="#ecf3f3"/>
+<text x="629" y="359" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">2,5</text>
+<rect x="704" y="334" width="142" height="37" fill="#e4ecee"/>
+<text x="775" y="359" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">5,9</text>
+<rect x="850" y="334" width="142" height="37" fill="#d9e5e6"/>
+<text x="921" y="359" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">10,3</text>
+<text x="32" y="400" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Смешанный набор</text>
+<rect x="266" y="375" width="142" height="37" fill="#c8d8db"/>
+<text x="337" y="400" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">17,3</text>
+<rect x="412" y="375" width="142" height="37" fill="#baced2"/>
+<text x="483" y="400" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">23,1</text>
+<rect x="558" y="375" width="142" height="37" fill="#b6cacf"/>
+<text x="629" y="400" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">25,0</text>
+<rect x="704" y="375" width="142" height="37" fill="#d9e5e7"/>
+<text x="775" y="400" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">10,2</text>
+<rect x="850" y="375" width="142" height="37" fill="#bccfd4"/>
+<text x="921" y="400" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">22,1</text>
+<text x="32" y="460" text-anchor="start" font-size="21" font-family="Arial, sans-serif" fill="#163047" font-weight="700">MuSiQue · 91–92 графа</text>
+<text x="337" y="495" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Риччи</text>
+<text x="483" y="495" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">RE</text>
+<text x="629" y="495" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">REG</text>
+<text x="775" y="495" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">Посредн.</text>
+<text x="921" y="495" text-anchor="middle" font-size="15" font-family="Arial, sans-serif" fill="#163047" font-weight="700">E, мосты в конце</text>
+<text x="32" y="535" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Между компонентами</text>
+<rect x="266" y="510" width="142" height="37" fill="#55838f"/>
+<text x="337" y="535" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">64,9</text>
+<rect x="412" y="510" width="142" height="37" fill="#477986"/>
+<text x="483" y="535" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">70,5</text>
+<rect x="558" y="510" width="142" height="37" fill="#7399a3"/>
+<text x="629" y="535" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">52,4</text>
+<rect x="704" y="510" width="142" height="37" fill="#598692"/>
+<text x="775" y="535" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">63,3</text>
+<rect x="850" y="510" width="142" height="37" fill="#f1f7f7"/>
+<text x="921" y="535" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,2</text>
+<text x="32" y="576" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Новый лист</text>
+<rect x="266" y="551" width="142" height="37" fill="#f2f7f7"/>
+<text x="337" y="576" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,0</text>
+<rect x="412" y="551" width="142" height="37" fill="#f1f6f6"/>
+<text x="483" y="576" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,5</text>
+<rect x="558" y="551" width="142" height="37" fill="#f2f7f7"/>
+<text x="629" y="576" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">0,0</text>
+<rect x="704" y="551" width="142" height="37" fill="#f1f7f7"/>
+<text x="775" y="576" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,2</text>
+<rect x="850" y="551" width="142" height="37" fill="#f1f7f7"/>
+<text x="921" y="576" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,2</text>
+<text x="32" y="617" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Дальний путь</text>
+<rect x="266" y="592" width="142" height="37" fill="#c6d7da"/>
+<text x="337" y="617" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">18,1</text>
+<rect x="412" y="592" width="142" height="37" fill="#f0f6f6"/>
+<text x="483" y="617" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,7</text>
+<rect x="558" y="592" width="142" height="37" fill="#f0f6f6"/>
+<text x="629" y="617" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">0,7</text>
+<rect x="704" y="592" width="142" height="37" fill="#d2e0e2"/>
+<text x="775" y="617" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">13,1</text>
+<rect x="850" y="592" width="142" height="37" fill="#1f5b6b"/>
+<text x="921" y="617" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#ffffff" font-weight="400">87,4</text>
+<text x="32" y="658" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Треугольник</text>
+<rect x="266" y="633" width="142" height="37" fill="#e4edee"/>
+<text x="337" y="658" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">5,9</text>
+<rect x="412" y="633" width="142" height="37" fill="#f2f7f7"/>
+<text x="483" y="658" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,0</text>
+<rect x="558" y="633" width="142" height="37" fill="#f2f7f7"/>
+<text x="629" y="658" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">0,2</text>
+<rect x="704" y="633" width="142" height="37" fill="#e4edee"/>
+<text x="775" y="658" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">5,9</text>
+<rect x="850" y="633" width="142" height="37" fill="#779ca6"/>
+<text x="921" y="658" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">50,7</text>
+<text x="32" y="699" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Две связи</text>
+<rect x="266" y="674" width="142" height="37" fill="#e6eeef"/>
+<text x="337" y="699" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">4,9</text>
+<rect x="412" y="674" width="142" height="37" fill="#f2f7f7"/>
+<text x="483" y="699" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">0,0</text>
+<rect x="558" y="674" width="142" height="37" fill="#f2f7f7"/>
+<text x="629" y="699" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">0,2</text>
+<rect x="704" y="674" width="142" height="37" fill="#e0e9eb"/>
+<text x="775" y="699" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">7,6</text>
+<rect x="850" y="674" width="142" height="37" fill="#cad9dc"/>
+<text x="921" y="699" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">16,7</text>
+<text x="32" y="740" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Смешанный набор</text>
+<rect x="266" y="715" width="142" height="37" fill="#aec5ca"/>
+<text x="337" y="740" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">28,1</text>
+<rect x="412" y="715" width="142" height="37" fill="#bccfd3"/>
+<text x="483" y="740" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">22,5</text>
+<rect x="558" y="715" width="142" height="37" fill="#baced2"/>
+<text x="629" y="740" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="700">23,1</text>
+<rect x="704" y="715" width="142" height="37" fill="#acc4c9"/>
+<text x="775" y="740" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">28,8</text>
+<rect x="850" y="715" width="142" height="37" fill="#c2d3d7"/>
+<text x="921" y="740" text-anchor="middle" font-size="18" font-family="Arial, sans-serif" fill="#102b3c" font-weight="400">20,0</text>
+<text x="32" y="794" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">RE — кривизна и потеря взаимной информации. REG добавляет отклик функции Грина.</text>
+<text x="32" y="821" text-anchor="start" font-size="17" font-family="Arial, sans-serif" fill="#163047" font-weight="400">Посредн. — посредничество рёбер. E, мосты в конце — эвристика первого пилота.</text>
+</svg>
