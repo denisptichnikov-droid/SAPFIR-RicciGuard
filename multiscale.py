@@ -54,7 +54,7 @@ class Lipschitz:
         return val
 
 
-def component(h):
+def component(h, times=TIMES, *, nonlazy=True):
     nodes=sorted(h)
     n=len(nodes)
     pos={v:i for i,v in enumerate(nodes)}
@@ -97,13 +97,13 @@ def component(h):
 
     lazy=simple=np.eye(n)
     out={}
-    for step in range(1,25):
+    for step in range(1, max((*times, 8 if nonlazy else 0)) + 1):
         lazy=(lazy+p@lazy)*.5
-        if step<=8:
+        if nonlazy and step<=8:
             simple=p@simple
-        if step in TIMES:
+        if step in times:
             out["t"+str(step)]=cost(lazy)
-        if step==8:
+        if nonlazy and step==8:
             out["nonlazy8"]=cost(simple)
     return out
 
