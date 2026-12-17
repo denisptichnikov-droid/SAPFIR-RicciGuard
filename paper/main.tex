@@ -22,7 +22,7 @@
 \definecolor{grid}{HTML}{D6DFE4}
 \definecolor{muted}{HTML}{455E70}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
- pdftitle={RicciGuard: a query-time Ricci threshold against knowledge poisoning in GraphRAG},
+ pdftitle={RicciGuard: a query-time Ricci threshold for poisoned two-hop retrieval in GraphRAG-style knowledge graphs},
  pdfauthor={RicciGuard project}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
@@ -30,21 +30,21 @@
 \renewcommand{\arraystretch}{1.13}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{muted}SAPFIR \enspace / \enspace RicciGuard}
-\fancyhead[R]{\small\sffamily\color{muted}Threshold hybrid \quad v0.5 draft}
+\fancyhead[R]{\small\sffamily\color{muted}Query-time Ricci threshold}
 \fancyfoot[R]{\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard}
 \newcommand{\snapshot}{\repo/tree/paper/threshold-hybrid}
 \newcommand{\kmain}{\ensuremath{\kappa_{16}}}
 \newcommand{\point}[1]{\textbf{\color{ink}#1}\enspace}
-\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard: a query-time Ricci threshold\\against knowledge poisoning in GraphRAG}
+\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard: a query-time Ricci threshold for poisoned\\two-hop retrieval in GraphRAG-style knowledge graphs}
 % Insert agreed author names and affiliations here before submission.
 \author{Denis Shirokov, Wang Siren, Denis Ptichnikov, Ivan Dorofeev, Anton Gaivoronskii\\\small Team 8, SAPFIR AI Intensive}
 \date{\small Research paper \quad 17 December 2026}
 \begin{document}
 \maketitle\vspace{-6mm}
 \begin{abstract}
-A single inserted fact can give a two-hop question in a knowledge graph a second, wrong answer. GraphRAG indexes such graphs with Leiden communities, and cutting the graph does not remove the conflict without also cutting evidence. We keep the Leiden index unchanged and store a Ricci-flow length next to every fact. At query time we raise a threshold on path length until the first answer becomes reachable and abstain on ties. On six graphs with 12--16 poisoning runs each, unfiltered retrieval reaches two answers for every attacked question. The threshold answers 56--85\% of them correctly on five graphs, against 5--45\% for retrieval restricted to Leiden communities. On all questions of these five poisoned graphs it reaches 93--98\% against 75--85\% without the filter, and clean single-answer queries are unaffected by construction. No single edge score wins everywhere: the 16-step multiscale curvature leads on geography, the first-edge flow length on the other graphs, and a simple degree rule matches the flow on 2Wiki with higher utility. The rule applies to single-answer questions only and fails on a held-out 2Wiki sample.
+A single inserted fact can give a two-hop question in a knowledge graph a second, wrong answer. GraphRAG indexes such graphs with Leiden communities, and cutting the graph does not remove the conflict without also cutting evidence. We keep the Leiden index unchanged and store a Ricci-flow edge length next to every fact. At query time we raise a threshold on path length until the first answer becomes reachable and abstain on ties. We test six graphs with 12--16 poisoning runs each. With no filter every attacked question has two answers, so a system must abstain or guess (50\% correct, utility $U_1=0$). The threshold answers 56--85\% of attacked questions correctly on five graphs, with $U_1$ between $+11$ and $+69$ points, against 5--45\% correct for retrieval restricted to Leiden communities. By construction it cannot change answers to clean single-answer questions. On Nobel it is close to guessing, and on the only held-out sample (HeldWiki) it gives no gain. No single edge score wins everywhere: 16-step curvature leads on geography, a secondary first-edge flow score elsewhere, and a degree rule matches the flow on 2Wiki. The rule applies to single-answer questions only.
 \end{abstract}
 
 \input{sections/01-context}

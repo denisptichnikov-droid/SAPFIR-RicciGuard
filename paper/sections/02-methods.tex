@@ -1,39 +1,39 @@
 \section{Methodology}
 \subsection{Proposed approach}
 
-\point{Indexing.}The graph is indexed as usual: Leiden communities and their summaries are not changed. Once per graph we compute a suspicion score $s_e$ for every edge of the undirected projection $G=(V,E)$ and store it next to the facts that produce the edge. The main score is the edge length after ten iterations of discrete Ricci flow~\cite{ni}, computed without any cut. As variants we use the multistep curvature of Paulin~\cite{paulin},
+\point{Indexing.}The graph is indexed as usual. Leiden communities and their summaries are not changed. Once per graph we compute a suspicion score $s_e$ for every edge of the undirected projection $G=(V,E)$ and store it next to the facts that produce the edge. The main score is the edge length after ten iterations of discrete Ollivier--Ricci flow~\cite{ni}, computed without any cut. Lengths start at one. In each iteration the measure of a vertex keeps mass $1/2$ at the vertex and spreads $1/2$ over its neighbors with weights proportional to $\exp(-\ell^2)$, each length is multiplied by $W_1(m_x,m_y)/d(x,y)$, and lengths are rescaled to mean one in each component. Here $W_1$ is the Wasserstein-1 (earth mover's) distance and $d$ the shortest-path distance. As variants we use the 16-step and one-step curvature of Paulin~\cite{paulin},
 \begin{equation}
  P=\tfrac12(I+D^{-1}A),\qquad \mu_x^t=\delta_x P^t,\qquad
- \kappa_t(x,y)=1-\frac{W_1(\mu_x^t,\mu_y^t)}{d_G(x,y)},\qquad s_e=-\kappa_t(x,y),
+ \kappa_t(x,y)=1-\frac{W_1(\mu_x^t,\mu_y^t)}{d(x,y)},\qquad s_e=-\kappa_t(x,y),
 \end{equation}
-for $t\in\{1,16\}$, the total variation $\mathrm{TV}_{16}=\tfrac12\|\mu_x^{16}-\mu_y^{16}\|_1$ on the same walks and edge betweenness. Here $A$ and $D$ are the adjacency and degree matrices and $W_1$ is the transport distance in hops.
+with adjacency and degree matrices $A$ and $D$, the total variation $\mathrm{TV}_{16}=\tfrac12\|\mu_x^{16}-\mu_y^{16}\|_1$ on the same walks, edge betweenness and Jaccard similarity.
 
 \point{Query-time threshold.}A two-hop query names a subject and two relations. Let $\mathcal P_a$ be the typed paths from the subject to answer $a$. A path survives threshold $\tau$ if all its edges have $s_e\le\tau$, so answer $a$ becomes reachable at
 \begin{equation}
  b_a(s)=\min_{p\in\mathcal P_a}\max_{e\in p}s_e .
  \label{eq:minimax}
 \end{equation}
-We return the answer with the smallest $b_a$ and abstain if two different answers share it (scores rounded to 12 decimals). The knowledge base is never edited; the mask exists only within the query. The first-flow variant orders candidate paths by the flow length of the first edge only.
+We return the answer with the smallest $b_a$ and abstain if two different answers share it, after rounding scores to 12 decimals. The knowledge base is never edited. The mask exists only within the query. The first-flow variant orders candidate paths by the flow length of the first edge only. It was a secondary comparator, and it uses the fact that every insertion in our data is a first step.
 
-\point{Stability.}Let every score lie in an interval $l_e\le s_e\le u_e$, with all combinations allowed. Answer $a$ stays strictly first for every admissible score vector if and only if $b_a(u)<\min_{c\ne a}b_c(l)$. Sufficiency follows from monotonicity of min and max; for necessity, clipping all scores to the competitor's level $t=b_c(l)$ produces a tie. For symmetric errors $\pm\varepsilon$ the exact radius is $r=(b_{(2)}-b_{(1)})/2$, half the gap between the two smallest thresholds of different answers. The guarantee covers errors in scores for a fixed set of paths, not new paths.
+\point{Robustness certificate.}Let every score lie in an interval $l_e\le s_e\le u_e$, with all combinations allowed. Answer $a$ stays strictly first for every admissible score vector if and only if $b_a(u)<\min_{c\ne a}b_c(l)$. Sufficiency follows from monotonicity of min and max. For necessity, clipping all scores to the competitor's level $t=b_c(l)$ produces a tie. For symmetric errors $\pm\varepsilon$ the exact radius is $r=(b_{(2)}-b_{(1)})/2$, half the gap between the two smallest thresholds of different answers. This is an elementary property of minimax paths. It covers errors in scores for a fixed set of paths, not new paths added by an attacker.
 
 \subsection{Use of AI}
 
-AI assistants helped search the literature and datasets, implement the algorithms and tests, analyse results and draft the text. All answers in the evaluation come from exact typed joins; no language model predicts or grades answers. Unit tests include an exhaustive check of the stability criterion on all 1,296 interval boxes of a small example.
+AI assistants helped search the literature and datasets, implement the algorithms and tests, analyze results and draft the text. All answers in the evaluation come from exact typed joins. No language model predicts or grades answers. Unit tests include an exhaustive check of the robustness criterion on all 1,296 interval boxes of a small example.
 
 \section{Experimental Setup}
 \subsection{Baselines and comparisons}
 
-\point{No filter.}All typed paths of the poisoned graph are available. With a competing path every attacked query has two answers, so the system must abstain or guess.
+\point{No filter.}All typed paths of the poisoned graph are available. Every target then has two answers, so the system must abstain or guess. Guessing gives 50\% correct and $U_1=0$ in expectation.
 
-\point{Leiden only.}Unweighted Leiden (modularity, resolution 1) is run on the poisoned graph, and a path counts only if both of its edges lie inside one community. This mirrors community-based retrieval in GraphRAG; it has a smaller access budget than the threshold, so the comparison measures deployments, not scores.
+\point{Leiden only.}Unweighted Leiden (modularity, resolution 1) is run on the poisoned graph, and a path counts only if both of its edges lie inside one community. This mirrors community-based retrieval in GraphRAG. It can reach fewer paths than the threshold, so this compares two retrieval designs rather than two edge scores.
 
-\point{Other scores.}The same threshold with $\kappa_1$, $\kappa_{16}$, $\mathrm{TV}_{16}$, edge betweenness, Jaccard and common neighbours, and two degree rules: prefer the intermediate with lower degree or with fewer subjects of the first relation.
+\point{Other scores.}The same threshold with the variants above and common neighbors, and two degree rules: prefer the intermediate with lower degree or with fewer subjects of the first relation.
 
 \subsection{Metrics and evaluation criteria}
 
-For attacked targets we count correct answers $C$, wrong answers $W$ and abstentions out of $N$, and report the utility $U_\lambda=(C-\lambda W)/N$ for $\lambda\in\{1,2,5\}$ with zero credit for abstention. We also report accuracy on all single-answer queries of the poisoned graph and on the clean graph. For multi-answer queries we measure recall after forced narrowing.
+For targets we count correct answers $C$, wrong answers $W$ and abstentions out of $N$ and report the utility $U_\lambda=100\,(C-\lambda W)/N$ in percentage points (pp) for $\lambda=1,2$, with zero credit for abstention. $U_5$ is in the repository. We also report accuracy on all single-answer queries of the poisoned graph and on the clean graph. For multi-answer queries, recall is the share of gold answers kept after forcing a single answer.
 
 \subsection{Experimental or analysis protocol}
 
-The rule and its ten flow iterations were fixed before the run; edge scores were not tuned per graph. Paired 95\% percentile intervals use 10,000 resamples of whole runs (seed 41312) and are conditional on each graph, without multiplicity correction. Graphs are not pooled. The data were already used in earlier versions, so the study is exploratory.
+The threshold and its ten flow iterations were fixed before the run. Edge scores were not tuned per graph. Paired 95\% percentile intervals use 10,000 resamples of whole runs (seed 41312) and are conditional on each graph, without multiplicity correction. Graphs are not pooled. The data were already used in earlier versions, so the study is exploratory.

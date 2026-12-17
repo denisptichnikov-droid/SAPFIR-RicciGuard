@@ -1,27 +1,28 @@
 \section{Results}
+\label{sec:results}
 
-\point{Main comparison.}Table~\ref{tab:main} uses the pre-specified flow score. Without a filter, every attacked query reaches two answers, so the system abstains on all of them; accuracy over all queries of the poisoned graph is 75--85\%. Restricting paths to Leiden communities removes many competing paths but also evidence: 5--45\% of attacked targets are answered, and on four graphs it already loses 37--52\% of clean answers. The threshold answers 56--85\% of attacked targets on five graphs, keeps every clean single-answer query and raises accuracy over all poisoned-graph queries to 93--98\%. HeldWiki is the exception: 16.8\% correct, 18.1\% wrong and 65.1\% abstentions, with utility $U_1$ indistinguishable from zero.
+\point{Main comparison.}Table~\ref{tab:main} uses the pre-specified flow score. Guessing between the two answers of a target gives 50\% correct and $U_1=0$. The threshold answers 56--85\% of targets on five graphs, with $U_1$ from $+11$ to $+69$ pp. Nobel is close to guessing ($U_1=+11.5$), and when an error costs twice as much as a correct answer ($U_2$) abstaining is better on Geography, HeldWiki and Nobel. On HeldWiki the threshold answers 16.8\% correctly, 18.1\% wrongly and abstains on 65.1\%, so $U_1$ does not differ from zero. Restricting paths to Leiden communities answers 5--45\% of targets and already loses 37--52\% of clean answers on four graphs.
 
 \begin{table}[t]
 \centering\small
-\caption{Pre-specified flow threshold. Percent of attacked targets unless marked ``all'' (all single-answer queries of the poisoned graph) or ``clean''. No filter answers 0\% of targets.}
+\caption{Pre-specified flow threshold. Percent of targets unless marked ``all'' (all single-answer queries of the poisoned graph) or ``clean''. Abstentions are $100-\text{correct}-\text{wrong}$. With no filter all targets are abstentions.}
 \label{tab:main}
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular}{lrrrrrrrrr}
 \toprule
- & & No filter & \multicolumn{2}{c}{Leiden only} & \multicolumn{4}{c}{Threshold (flow)}\\
-\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}
-Graph & Runs & all & correct & clean & correct & wrong & $U_1$ & all\\
+ & & No filter & \multicolumn{2}{c}{Leiden only} & \multicolumn{5}{c}{Threshold (flow)}\\
+\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-10}
+Graph & Runs & all & correct & clean & correct & wrong & $U_1$ & $U_2$ & all\\
 \midrule
 \inputrows generated/threshold_main.tex
 \bottomrule
 \end{tabular}
 \end{table}
 
-\point{Paired differences.}Table~\ref{tab:paired} gives paired differences in percentage points. Against no filter, the gain on targets and on all queries is positive on every graph. Against Leiden only, it is positive on targets everywhere and on clean queries wherever Leiden loses evidence. Clean accuracy of the threshold equals that of unfiltered retrieval by construction: on a clean single-answer query the first reachable answer is the only one.
+\point{Paired differences.}Table~\ref{tab:paired} gives paired differences. The gain over no filter on all queries comes entirely from targets, where the unfiltered system abstains by design. Against Leiden only, the gain on targets is positive on every graph, and on clean queries wherever Leiden loses evidence. Clean single-answer accuracy is 100\% for the threshold by construction, because on such a query the first reachable answer is the only one.
 
 \begin{table}[t]
 \centering\small
-\caption{Flow threshold minus baseline, pp, with paired 95\% intervals over runs.}
+\caption{Flow threshold minus baseline, in percentage points, with paired 95\% intervals over runs.}
 \label{tab:paired}
 \begin{tabular}{lcccc}
 \toprule
@@ -34,19 +35,19 @@ Graph & targets & all queries & targets & clean\\
 \end{tabular}
 \end{table}
 
-\point{Which score?}Table~\ref{tab:scores} runs the same rule with other edge scores. Ordering by the flow length of the first edge is best or tied on five graphs and reaches 100\% on Royal92; the 16-step curvature is best on geography (82.8\%). Jaccard and common neighbours tie on competing paths and always abstain. Degree rules fail where insertions are cyclic and every candidate gains one link (Geography 28.6\%, OpenFootball 40.1\%), but on 2Wiki the subject count matches the flow on targets (74.1\% vs 73.7\%) with fewer errors and higher $U_1$ (68.8 vs 49.0). Betweenness is never better than the flow scores.
+\point{Which score?}Table~\ref{tab:scores} runs the same threshold with other edge scores. The secondary first-flow score is best or tied on five graphs and reaches 100\% on Royal92. Its advantage should not be read as label-free, because it relies on insertions being first steps. The 16-step curvature $\kappa_{16}$ is best on Geography (82.8\%). Jaccard and common neighbors tie on competing paths and abstain on every target of five graphs, but on Royal92 they answer 90.0\% and 83.3\% of targets, above the flow score. The fewer-subjects rule fails on Geography (28.6\%) and on the graphs with cyclic insertions, where every candidate gains one link (10.4--46.7\%). On 2Wiki, with random insertions, it matches the flow on targets (74.1\% vs 73.7\%) with fewer errors and higher $U_1$ (68.8 vs 49.0). Edge betweenness never beats either flow score.
 
 \begin{table}[t]
 \centering\small
-\caption{Correct attacked targets, \%, for the same threshold rule with different edge scores. Best per graph in bold.}
+\caption{Correct targets, \%, for the same threshold with different edge scores. Best per graph in bold. Fewer subj.: degree rule preferring the intermediate with fewer subjects of the first relation.}
 \label{tab:scores}
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Graph & Flow & First-flow & $\kappa_{16}$ & $\kappa_1$ & TV$_{16}$ & Betw. & Subjects\\
+Graph & Flow & First-flow & $\kappa_{16}$ & $\kappa_1$ & TV$_{16}$ & Betw. & Jaccard & Fewer subj.\\
 \midrule
 \inputrows generated/threshold_scores.tex
 \bottomrule
 \end{tabular}
 \end{table}
 
-\point{Why not cut the graph?}\label{sec:why}As a detector, $\kappa_{16}$ ranks insertions well: on geography it catches 84--91\% of them at 6--9\% false positives (AUC 0.968), against 62--78\% for edge betweenness. Against the supporting edges that answers need, however, AUC drops to 0.859 on geography and 0.640 on 2Wiki. At Leiden's group counts a connected partition of 2Wiki must keep at least 617 of 768 insertions inside groups, since the number of cuttable edges is $m-n+K$. A cut of geography by $\kappa_{16}$ keeps 623 of 768 inside and answers fewer targets than Leiden (15.6\% vs 32.4\%). The threshold avoids both problems: it removes nothing globally and compares only the paths of one query.
+\point{Why not cut the graph?}These numbers come from the original Geography and 2Wiki runs (seeds 501--516). As a detector, $\kappa_{16}$ ranks insertions well. On Geography it catches 84--91\% of them at 6--9\% false positives (AUC 0.968), against 62--78\% for edge betweenness. Against the supporting edges that answers need, however, AUC drops to 0.859 on Geography and 0.640 on 2Wiki. A partition into $K$ connected groups of a graph with $n$ vertices and $m$ edges can cut at most $m-n+K$ edges. At the number of communities Leiden finds, a partition of 2Wiki must therefore keep at least 617 of 768 insertions inside groups. A cut of Geography by $\kappa_{16}$ keeps 623 of 768 inside and answers fewer targets than Leiden (15.6\% vs 32.4\%). The threshold avoids both problems. It removes nothing globally and compares only the paths of one query.

@@ -13,7 +13,7 @@ PANELS = [("fresh_geo", "Geography"), ("fresh_twowiki", "2Wiki"), ("heldwiki", "
           ("kinship", "Royal92"), ("media", "OpenFootball"), ("nobel", "Nobel")]
 SCORES = [("flow", "Flow"), ("first_flow", "First-flow"), ("t16", r"$\kappa_{16}$"),
           ("t1", r"$\kappa_1$"), ("tv16", r"TV$_{16}$"), ("betweenness", "Betw."),
-          ("subjects", "Subjects")]
+          ("jaccard", "Jaccard"), ("subjects", "Fewer subj.")]
 
 
 def load():
@@ -24,6 +24,10 @@ def load():
 
 def f(x, d=1):
     return f"{float(x):.{d}f}"
+
+
+def m(x):
+    return f"${float(x):.1f}$"
 
 
 def ci(r):
@@ -38,7 +42,7 @@ def main():
     for key, name in PANELS:
         fl, nf, ld = s[key, "flow"], s[key, "full"], s[key, "leiden"]
         rows.append(f"{name} & {fl['runs']} & {f(nf['overall'])} & {f(ld['target'])} & {f(ld['clean'])} & "
-                    f"{f(fl['target'])} & {f(fl['wrong'])} & {f(fl['u1'])} & {f(fl['overall'])} \\\\")
+                    f"{f(fl['target'])} & {f(fl['wrong'])} & {m(fl['u1'])} & {m(fl['u2'])} & {f(fl['overall'])} \\\\")
     (OUT / "threshold_main.tex").write_text(head + "\n".join(rows) + "\n")
     rows = []
     for key, name in PANELS:
