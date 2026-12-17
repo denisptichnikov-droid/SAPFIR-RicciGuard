@@ -16,8 +16,8 @@
 
 | Вопрос | Код и данные |
 |---|---|
-| Что изменилось относительно v0.3.0? | [Фиксированная метрика и шесть вариантов блуждания](multiscale.py), [проверка переноса независимым решателем](test_multiscale.py), [исходные сравнения](results/external/) |
-| Как считаются разрезы и равные оценки? | [Все достижимые числа групп](multi_metrics.py), [тесты](test_multi_metrics.py), [параметры опытов](multi_run.py) |
+| Что изменилось относительно v0.3.0? | [Фиксированная метрика и шесть вариантов блуждания](multiscale.py), [проверка переноса независимым решателем](tests/test_multiscale.py), [исходные сравнения](results/external/) |
+| Как считаются разрезы и равные оценки? | [Все достижимые числа групп](multi_metrics.py), [тесты](tests/test_multi_metrics.py), [параметры опытов](multi_run.py) |
 | По каким строкам построены таблицы? | [Результаты по запускам и вопросам](results/multiscale/), [сводка](multi_summary.py), [проверяемые показатели](snapshot/) |
 | Где смотреть результаты? | [Ответы и потери](results/multiscale/answers.csv), [AUC](results/multiscale/auc.csv), [40% разрывов](results/multiscale/at40.csv), [все кривые](results/multiscale/curves.csv) |
 | Какие данные использованы? | [2Wiki](data/twowiki/SOURCES.md), [дополнительные сущности](data/heldwiki/SOURCES.md), [география](data/geo/SOURCES.md), [HotpotQA](data/hotpot/SOURCES.md). Для каждой проекции описаны отбор, происхождение и ограничения. |
@@ -26,13 +26,13 @@
 
 ## Воспроизведение
 
-Тесты находятся в корне проекта. [Перенос и кривизна](test_multiscale.py), [разрезы, AUC и совпадающие оценки](test_multi_metrics.py) и [гибрид](test_hybrid4.py) вместе включают 17 автоматических тестов. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
+В [папке tests](tests/) собраны 17 автоматических тестов для многомасштабной кривизны, разрезов, AUC и разрешения конфликтов. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
 
 Проверено на Python 3.14 под Windows и Linux. В чистом виртуальном окружении из корня репозитория запустите
 
 ```bash
 python -m pip install -r requirements.txt
-python -m unittest -v test_multiscale test_multi_metrics test_hybrid4
+python -m unittest discover -s tests -t . -v
 python check_snapshot.py
 ```
 

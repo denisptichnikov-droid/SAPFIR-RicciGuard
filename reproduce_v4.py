@@ -23,7 +23,7 @@ def main():
         run("data/"+path)
     run("data/hotpot/build.py","--check")
     if args.part in ("partition","all"):
-        run("-m","unittest","-v","test_multiscale","test_multi_metrics")
+        run("-m", "unittest", "-v", "tests.test_multiscale", "tests.test_multi_metrics")
         for d in ("twowiki","geo","hotpot"):
             run("external.py",d,"base")
         run("multi_run.py")
@@ -32,7 +32,7 @@ def main():
     if args.part in ("hybrid","all"):
         run("hybrid4.py")
         run("crowd_check.py")
-        run("-m","unittest","-v","test_hybrid4")
+        run("-m", "unittest", "-v", "tests.test_hybrid4")
 
 
 if __name__=="__main__":
