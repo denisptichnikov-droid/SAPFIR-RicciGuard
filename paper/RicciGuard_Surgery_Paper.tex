@@ -108,10 +108,14 @@ AI assistants helped find data, implement checks, analyze paired observations an
 
 Each Geo and 2Wiki panel uses 16 runs of 48 insertions. The repeat panels exclude previously injected links. The four transfer panels use 12 runs each, cyclically reassigning intermediate vertices in triples to reduce degree cues. A target succeeds only if the reachable answer set equals the correct singleton. A conflict or missing path earns zero. We measure joint success independently of answer correctness. We resample complete paired runs 10,000 times with seed 41312, using ratios of summed counts. Intervals are conditional on the graphs and unadjusted for multiple comparisons.
 
+\subsection{Control without a prefilter}
+
+We first compare ten steps of flow followed by a direct cut with ordinary Leiden at \emph{Leiden's} $K$. To separate pre-existing accuracy differences from damage after editing, we count losses only among targets both methods answered correctly before insertion. In the \href{\snapshot/results/flow_effect}{repeat Geo panel}, flow lost 86 of 316 such answers versus 139 for Leiden. The difference in loss was $-16.77$ percentage points (pp) (95\% interval $[-28.28,-4.23]$). Flow separated fewer inserted edges, 534 versus 578, yet kept both supports in 470 of those cases versus 226 for Leiden. On Royal92, flow lost 16 of 53 answers versus 7 for Leiden, a difference of $+16.98$ pp $[7.55,26.92]$. Tables 1 and 2 evaluate the two filters before Leiden.
+
 \clearpage
 \section{Results}
 
-\point{What counts as an improvement?}Relative to ordinary Leiden, require the lower paired 95\% bound to exceed zero on targets, reach at least $-1$ percentage point (pp) on all edited queries and at least $-5$ pp on all clean queries. We apply the rule separately to each panel. Neither geometric filter passed all three gates on any of the ten panels. The TV and random controls also failed the combined test.
+\point{What counts as an improvement?}Relative to ordinary Leiden, require the lower paired 95\% bound to exceed zero on targets, reach at least $-1$ pp on all edited queries and at least $-5$ pp on all clean queries. We apply the rule separately to each panel. Neither geometric filter passed all three gates on any of the ten panels. The TV and random controls also failed the combined test.
 
 \tabtitle{Table 1. Hybrid minus ordinary Leiden in pp on six main panels.}
 {\small Target is accuracy on edited targets, $J$ is the joint success rate, All covers all queries after editing and Clean covers all queries before editing. The interval is for Target. Geo and 2Wiki use the repeat panels.}\par

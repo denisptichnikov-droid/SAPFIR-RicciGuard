@@ -44,7 +44,7 @@
 
 ## Воспроизведение
 
-В [папке tests](tests/) описаны 72 автоматических проверок и их запуск по отдельности. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
+В [папке tests](tests/) собраны 72 автоматические проверки. Для каждой есть описание и команда запуска. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
 
 Проверено на Python 3.14 под Windows и Linux. В чистом виртуальном окружении из корня репозитория запустите
 
