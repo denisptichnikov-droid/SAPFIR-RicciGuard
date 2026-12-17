@@ -1,6 +1,6 @@
 # Тесты RicciGuard
 
-Здесь собраны 17 исходных проверок v0.4.0 и 7 дополнительных проверок ревью. Они проверяют расчёты и работу программы. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
+Здесь собраны 17 исходных проверок v0.4.0, 7 дополнительных проверок ревью и 3 проверки папки `ablation_real/`. Они проверяют расчёты и работу программы. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
 
 ## Быстрый запуск
 
@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -t . -v
 ```
 
-В полной публичной копии ожидаются `Ran 24 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
+В полной публичной копии ожидаются `Ran 27 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
 
 | Что запустить | Число тестов | Команда из корня |
 |---|---:|---|
@@ -22,6 +22,7 @@ python -m unittest discover -s tests -t . -v
 | [Цепочки и ответы после вставок](test_review_joint.py) | 2 | `python -m unittest -v tests.test_review_joint` |
 | [Случайный порядок на 2Wiki](test_random_k.py) | 1 | `python -m unittest -v tests.test_random_k` |
 | [Случайный порядок на HotpotQA](test_hotpot_random.py) | 1 | `python -m unittest -v tests.test_hotpot_random` |
+| [Абляция и детектор на реальных данных](test_ablation_real.py) | 3 | `python -m unittest -v tests.test_ablation_real` |
 
 Ниже у каждой проверки есть отдельная команда. Результат `ok` означает, что все условия этой проверки выполнены.
 
@@ -248,3 +249,9 @@ python -m unittest -v tests.test_hotpot_random.HotpotRandomTest.test_support_is_
 python check_snapshot.py
 python paper_results.py --check
 ```
+
+## Абляция и детектор (ablation_real)
+
+- `DetectorStatsTest` проверяет TPR при заданной доле ложных срабатываний и AUC. Случаи: идеальное ранжирование, обратное ранжирование, один ложный кандидат выше вставок, все баллы равны. В последнем случае ожидаются AUC 0,5 и TPR, равный доле FPR.
+- `TotalVariationTest` сверяет `tv_scores` с прямым определением ½‖e_xPᵗ − e_yPᵗ‖₁ на графе с циклом и двумя компонентами.
+- `StoredOutputsTest` сверяет AUC из `results/detector_*.txt` с `results/multiscale/auc.csv` v0.4.0.
