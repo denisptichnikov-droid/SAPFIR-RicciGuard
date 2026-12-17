@@ -1,0 +1,29 @@
+name: Check published multiscale tables
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Successful reproduction run with the partition artifact
+        required: true
+        default: '50012119921'
+  push:
+    paths:
+      - '.github/workflows/check-tables.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: RicciGuard-partition
+          path: checked-results
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id || '50012119921' }}
+      - run: python3 check_snapshot.py checked-results
