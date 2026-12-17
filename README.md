@@ -26,7 +26,7 @@
 
 ## Воспроизведение
 
-В [папке tests](tests/) собраны 17 автоматических тестов для многомасштабной кривизны, разрезов, AUC и разрешения конфликтов. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
+В [папке tests](tests/) собраны 20 автоматических тестов. К 17 проверкам v0.4.0 добавлены три проверки расчётов ревью. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
 
 Проверено на Python 3.14 под Windows и Linux. В чистом виртуальном окружении из корня репозитория запустите
 
