@@ -1,5 +1,7 @@
 # RicciGuard · SAPFIR v0.4.0
 
+[Статья для SAPFIR](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
+
 Можно ли разрезать подброшенную связь в графе фактов и сохранить оба шага, нужных для ответа?
 
 [Отчёт с интервалами](REPORT_v0.4.0.md) · [Протокол](MULTISCALE_PROTOCOL.md) · [Математика и литература](MULTISCALE_SOURCES.md) · [Анализ конфликтов внутри Leiden](HYBRID4_RESULTS.md)
@@ -23,6 +25,8 @@
 Изменения графов моделируются программно. Правильность на графах фактов устанавливается точным соединением двух отношений. Полный поиск GraphRAG и генерация текстового ответа не проверялись.
 
 ## Воспроизведение
+
+Тесты находятся в корне проекта. [Перенос и кривизна](test_multiscale.py), [разрезы, AUC и совпадающие оценки](test_multi_metrics.py) и [гибрид](test_hybrid4.py) вместе включают 17 автоматических тестов. Исходы экспериментов хранятся отдельно в [results/multiscale](results/multiscale/), [results/external](results/external/) и [results/hybrid4](results/hybrid4/). Журналы запусков доступны в [GitHub Actions](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions).
 
 Проверено на Python 3.14 под Windows и Linux. В чистом виртуальном окружении из корня репозитория запустите
 

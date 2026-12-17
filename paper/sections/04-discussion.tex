@@ -1,0 +1,24 @@
+\section{Discussion}
+
+\point{The comparison set matters.}On 2Wiki, \kmain{} attains an AUC of 0.916 against all original edges and 0.640 against supporting edges. Classical flow scores 0.727 and 0.839 respectively. The ordering reverses when the comparison is restricted to edges the query needs. In the edited geography graph, \kmain{} leaves 81.12\% of insertions inside groups at the Leiden count despite its favorable curve at 40\% support loss.
+
+\point{Walk length depends on topology.}All original 2Wiki edges are bridges. Jost and Liu~\cite{jost} analyze the tree case without idleness. The short-cycle formula of Lin et al.~\cite{lin} and the idleness relation of Bourne et al.~\cite{bourne} give $\kappa_1(x,y)=1/d_x+1/d_y-1$ on a bridge at idleness $1/2$, where $d_x,d_y$ are degrees. This known identity explains the local signal in the first step. Later flow iterations change lengths. Sixteen lazy steps mix different walk lengths, whereas eight ordinary steps preserve parity on bipartite components. At 40\% support loss, the eight ordinary steps leave 47.66\% of 2Wiki insertions inside groups, versus 37.34\% for \kmain{} and 5.47\% for $\kappa_1$.
+
+\section{Limitations and Ethics}
+
+Public viewer truncation may favor short examples. Entity matching can merge namesakes. The fact graphs already contain gold evidence and the added conflicts are synthetic. We have yet to test genuine cross-topic links, extraction errors, full-corpus retrieval and generated answers. A system that removes unusual links may suppress rare true claims. The released projections omit article text and include attribution and usage terms in the data directories.
+
+\section{Conclusion and Future Work}
+
+Longer walks can separate inserted edges at a specified support cost. At the observed group counts they fail to improve fact answers consistently over Leiden. A next test should freeze a rule for choosing walk length and group count from unlabeled graph statistics, then evaluate it on a new graph with verified cross-topic evidence.
+
+\section{References and Reproducibility}
+\subsection*{Reproducibility materials}
+
+The \href{\snapshot}{frozen repository} contains the inputs, 17 tests, \href{\snapshot/results/multiscale}{per-run outcomes}, \href{\repo/blob/57e2e832b114b6e90957f68c87e120e287c3b919/MULTISCALE_PROTOCOL.md}{protocol} and \href{\repo/blob/57e2e832b114b6e90957f68c87e120e287c3b919/REPORT_v0.4.0.md}{complete tables}. Under Python 3.14 install \texttt{requirements.txt}, run \texttt{python reproduce\_v4.py --part partition}, then \texttt{python check\_snapshot.py}. The \href{\repo/actions/runs/50013860879}{Linux comparison} reproduced 44 rounded rows and 20 paired intervals.
+
+\begingroup
+\small
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=0.67mm,y=0.35mm,font=\sffamily\footnotesize,
+  between/.style={color=muted,densely dashed,line width=0.95pt},
+  shortwalk/.style={color=rust,dash pattern=on 6pt off 2pt,line width=1.05pt},
+  longwalk/.style={color=teal,line width=1.3pt}]
+\newcommand{\axes}[1]{%
+  \node[anchor=west,inner sep=0pt,text=ink,font=\sffamily\small\bfseries] at (0,113) {#1};
+  \foreach \y in {0,25,...,100} {
+     \draw[grid] (0,\y) -- (100,\y);
+     \node[left,text=muted] at (0,\y) {\y};
+  }
+  \foreach \x in {0,20,...,100} {\node[below,text=muted] at (\x,0) {\x};}
+  \draw[grid,thick] (40,0) -- (40,100);
+  \draw[muted,thin] (0,100) -- (0,0) -- (100,0);
+}
+\node[rotate=90,text=ink] at (-17,50) {Insertions retained (\%)};
+\input{generated/curves}
+\node[text=ink] at (109,-22) {Supporting edges broken (\%)};
+\draw[shortwalk] (35,-36) -- (48,-36) node[right,text=ink] {$\kappa_1$};
+\draw[longwalk] (79,-36) -- (92,-36) node[right,text=ink] {$\kappa_{16}$};
+\draw[between] (126,-36) -- (139,-36) node[right,text=ink] {Edge betweenness};
+\end{tikzpicture}

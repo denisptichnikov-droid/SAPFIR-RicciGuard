@@ -1,0 +1,63 @@
+% Adapted from the SAPFIR AI Intensive Day 2 template.
+% Compile from this directory using pdfLaTeX and BibTeX.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=21mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,tikz,fancyhdr,microtype}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{1B3348}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{rust}{HTML}{AD451A}
+\definecolor{grid}{HTML}{D6DFE4}
+\definecolor{muted}{HTML}{455E70}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
+ pdftitle={RicciGuard | Can graph cuts isolate inserted edges and preserve two-hop evidence?},
+ pdfauthor={RicciGuard project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}SAPFIR \enspace / \enspace RicciGuard}
+\fancyhead[R]{\small\sffamily\color{muted}Research draft \quad v0.4.0}
+\fancyfoot[R]{\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\repo}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard}
+\newcommand{\snapshot}{\repo/tree/57e2e832b114b6e90957f68c87e120e287c3b919}
+\newcommand{\kmain}{\ensuremath{\kappa_{16}}}
+\newcommand{\point}[1]{\textbf{\color{ink}#1}\enspace}
+\title{\vspace{-1.2cm}\color{ink}\bfseries Can graph cuts isolate inserted edges\\and preserve two-hop evidence?}
+% Insert agreed author names and affiliations here before submission.
+\author{RicciGuard project\\\small Graph-based retrieval and community detection}
+\date{\small SAPFIR AI Intensive \quad Research paper draft \quad v0.4.0}
+\begin{document}
+\maketitle\vspace{-6mm}
+\begin{abstract}
+A graph partition can suppress a competing fact by separating its endpoints, yet the same cut can destroy evidence for a correct answer.
+We evaluate multistep Ollivier--Ricci curvature on two fact graphs, an expanded graph and 106 document sets.
+We compare partitions at the number of groups returned by Leiden and separately measure how many insertions survive a fixed loss of supporting edges.
+At the Leiden group count, 16-step curvature yields 120 correct answers out of 768 edited geography queries, compared with 249 for Leiden.
+At 40\% support loss, it retains 10.75\% of inserted geography edges, compared with 54.41\% for edge betweenness.
+On the 2Wiki graph, a counting argument forces at least 80.34\% of insertions to survive at the observed group counts.
+These results identify when improved edge ranking can translate into a useful partition and where the number of allowed cuts limits that gain.
+\end{abstract}
+
+\input{sections/01-context}
+\clearpage
+\input{sections/02-methods}
+\clearpage
+\input{sections/03-results}
+\clearpage
+\input{sections/04-discussion}
+\end{document}

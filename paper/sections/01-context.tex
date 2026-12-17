@@ -1,0 +1,19 @@
+\section{Introduction}
+
+Consider a query asking for the region of a country through its subregion. A competing membership can create a second valid path to a different region. If an index only retains facts within communities, it must separate the competing path while keeping both original steps. This makes the choice of which edges to cut consequential even when two methods produce the same number of groups.
+
+\point{Question.}At the group count chosen by Leiden, can a longer random walk preserve more correct answers after insertion without sacrificing clean performance? Our primary candidate uses 16 lazy steps. We also test whether it leaves fewer insertions inside groups than edge betweenness when both methods break the same fraction of supporting edges.
+
+\point{Contribution.}We connect three measurements on the same edits. They are the rank of the inserted edge, the partition at a specified group count, and the answer obtainable from its internal facts. A bound on the number of separating edges helps explain why these measurements can disagree.
+
+\section{Related Work}
+
+Leiden optimizes a community quality function with a refinement step that promotes connected groups~\cite{leiden}. Ni et al.~\cite{ni} detect communities by evolving graph distances under Ricci flow. Paulin~\cite{paulin} defines coarse curvature over multiple steps of a Markov chain. Gosztolai and Arnaudon~\cite{dynamical} use continuous diffusion to probe community structure across scales. We evaluate a discrete walk on a fixed metric. We track the survival of specific evidence paths after edits. A community boundary by itself provides no test of factual truth.
+
+\section{Data / Research Materials}
+
+\point{2WikiMultiHopQA.}Of the first 500 training records in the public viewer~\cite{twowiki}, 488 had fully visible evidence triples. The resulting graph has 1,552 vertices, 1,150 edges and 402 components. We retained 227 compositional queries. A sensitivity check adds 977 usable records from the next 1,000, matching 182 entity names exactly. It reuses the original targets and edits and therefore provides no independent replication.
+
+\point{Geography.}The \href{https://github.com/lukes/ISO-3166-Countries-with-Regional-Codes}{regional code table} and \href{https://github.com/geodatasource/country-borders}{GeoDataSource Country Borders} yield 247 countries and territories, 17 subregions, five regions and 321 undirected border pairs. Only the membership relations participate in the two-step query. Borders contribute to the graph used for partitioning.
+
+\point{HotpotQA.}From 200 distractor validation records~\cite{hotpot}, 106 bridge questions had two identifiable supports and ten matched documents. We use up to 192 normalized characters per document and connect each document to its two nearest positive TF--IDF cosine neighbors, including ties. The undirected union contains a direct support edge in 65 cases.
