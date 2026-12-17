@@ -4,8 +4,25 @@
 |---|---|---|
 | Пустой шаблон с подсказками организаторов | [SAPFIR_Defense_Template.pdf](SAPFIR_Defense_Template.pdf) | [SAPFIR_Defense_Template.tex](SAPFIR_Defense_Template.tex) |
 | Защита RicciGuard | [RicciGuard_Defense.pdf](RicciGuard_Defense.pdf) | [main.tex](main.tex) |
+| Вариант 1 для сравнения: «детектор отравления при индексации» | [RicciGuard_Detector.pdf](RicciGuard_Detector.pdf) | [RicciGuard_Detector.tex](RicciGuard_Detector.tex), текст выступления [talks/variant1_detector_talk.txt](talks/variant1_detector_talk.txt) |
+| Вариант 2 для сравнения: «гибрид» по канве выступления | [RicciGuard_Hybrid.pdf](RicciGuard_Hybrid.pdf) | [RicciGuard_Hybrid.tex](RicciGuard_Hybrid.tex), текст выступления [talks/variant2_hybrid_talk.txt](talks/variant2_hybrid_talk.txt) |
 
 В обеих версиях три слайда 16∶9. Общие размеры, шрифт и поля определены в [sapfir.tex](sapfir.tex). В версии для защиты сохранены три темы исходного шаблона, для иллюстраций и графиков использована двухколоночная вёрстка.
+
+## Варианты для сравнения
+
+Варианты 1 и 2 — две альтернативные подачи одной работы. Окончательный вариант ещё не выбран. К каждой презентации приложен текст выступления примерно на 5 минут в `talks/`: речь по слайдам с таймингом и ответы на ожидаемые вопросы. Другие участники могут добавить свои варианты рядом: файлы `RicciGuard_<имя>.tex` и `.pdf`, текст в `talks/`. Сравниваем личной вычиткой и перекрёстным ревью между агентами.
+
+- Вариант 1 («детектор»): гипотеза об обнаружении подброшенных связей по форме графа без LLM. Главное число — 84–91 % пойманных вставок на графе географии при 6–9 % ложных срабатываний. Сравнение с посредничеством, Jaccard, случайным порядком и опубликованными числами HoG-GRAG.
+- Вариант 2 («гибрид»): гипотеза шортлиста о разбиении потоком Риччи. Кривые v0.4.0 и таблица Geo при равном K. Честный вывод: результат зависит от графа. Итог — гибрид Leiden и RicciGuard.
+
+## Версия «детектор отравления»
+
+`RicciGuard_Detector.tex` использует `sapfir_lua.tex`. Это та же вёрстка, что `sapfir.tex`, но с другой преамбулой: `mathtools` первым, `babel` с опциями `english,main=russian`, `fontsetup` с опцией `default` (New Computer Modern). Собирать LuaLaTeX. На слайде 2 поля сужены до 500 bp, справа стоит рисунок `figures/ni2019_fig1_pairs.png`. Это пары (a)–(a′) и (c)–(c′) из рис. 1 статьи Ni C.-C., Lin Y.-Y., Luo F., Gao J. Community Detection on Networks with Ricci Flow // Sci. Rep. 2019. Vol. 9. Art. 9984. DOI 10.1038/s41598-019-46380-9. Статья распространяется по лицензии CC BY 4.0, подпись с источником стоит на слайде.
+
+Числа слайда 3 взяты из `ablation_real/README.md`, раздел «RicciGuard как детектор» (выгрузки `ablation_real/results/detector_*.txt`). В таблице доля пойманных вставок на графе географии при 6 и 9 % ложных срабатываний (диапазон FPR из статьи HoG-GRAG), округлённая до целых. Строка HoG-GRAG взята из статьи его авторов, HotpotQA и MuSiQue, единица — отравленный вопрос. На наших данных HoG-GRAG не запускался. Сравнение с HoG-GRAG дано по порядку величин, единицы обнаружения разные.
+
+Сборка: `lualatex -no-shell-escape -halt-on-error RicciGuard_Detector.tex`, в Overleaf выберите LuaLaTeX. Опубликованный PDF собран XeLaTeX с теми же шрифтами New Computer Modern, потому что на машине сборки не было luaotfload. Преамбула совместима с обоими движками.
 
 ## Сборка и редактирование
 

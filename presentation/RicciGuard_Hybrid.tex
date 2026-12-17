@@ -1,0 +1,62 @@
+% Защита RicciGuard по канве выступления: гипотеза о разбиении, честный вывод, гибрид. Собирать LuaLaTeX.
+% Вёрстка sapfir_lua.tex. Рисунки: figures/ni-before.png, figures/ni-after.png (Ni et al., Sci. Rep. 9:9984, 2019, CC BY 4.0)
+% и кривые v0.4.0 figures/comparison.tex (данные figures/curves.tex из paper_results.py).
+\documentclass{article}
+\input{sapfir_lua}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{rust}{HTML}{AD451A}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{435D72}
+\definecolor{gridline}{HTML}{D5DEE4}
+\newcommand{\Subhead}[4]{\Field{#1}{#2}{#3}{\Size{20}{24}\bfseries #4}}
+\newcommand{\Body}[4]{\Field{#1}{#2}{#3}{\Size{17}{21}#4}}
+\begin{document}
+
+\begin{Slide}{{\Size{28}{32}RicciGuard: многомасштабная кривизна Риччи\\против отравления GraphRAG}}
+  \Field{43.2}{123}{871.2}{\Size{16}{20}\color{muted}Стол №8\enspace ·\enspace Денис Широков, Wang Siren, Денис Птичников, Иван Дорофеев, Антон Гайворонский}
+  \SectionAt{43.2}{179}{411}{Проблема}{
+    Microsoft GraphRAG делит граф знаний на сообщества алгоритмом Leiden. Несколько подброшенных связей сливают сообщества, и F1 на HotpotQA падает с 17,3 до 7,3\% (BadGraph, 2026).}
+  \SectionAt{493.2}{179}{422}{Что остаётся нерешённым}{
+    Доля успешного отравления по-прежнему высока. Лучшая из проверенных авторами BadGraph защит возвращает лишь 12,5\% потерь.}
+  \SectionAt{43.2}{346}{411}{Гипотеза}{
+    Разбиение графа потоком Риччи с хирургией по многомасштабной кривизне снизит потерю верных ответов при отравлении GraphRAG и сохранит точность на чистой базе.}
+  \SectionAt{493.2}{346}{422}{Научный вклад}{
+    Парная оценка на одних и тех же вставках с 95\%-ми интервалами: при равном числе сообществ и при равной потере опорных связей.}
+\end{Slide}
+
+\begin{Slide}{Как проводили исследование}
+  \put(37,-269){\includegraphics[width=408bp]{figures/ni-before.png}}
+  \put(37,-424){\includegraphics[width=408bp]{figures/ni-after.png}}
+  \Field{43.2}{459}{407}{\Size{13}{16}\color{muted}Ni и др., Sci.\ Rep.\ 9:9984 (2019), рис.~1: a, a$'$ — исходные, c, c$'$ — после хирургии. CC BY 4.0.}
+  \Subhead{468}{115}{448}{Данные}
+  \Body{468}{142}{448}{Графы фактов 2WikiMultiHopQA и географии (227 и 247 двухшаговых вопросов), 16 серий по 48 вставок. 106 вопросов HotpotQA.}
+  \Subhead{468}{250}{448}{Метод и роль ИИ}
+  \Body{468}{277}{448}{Режем первым ребро, у которого распределения блужданий из концов через 16 шагов дальше всего друг от друга. ИИ: поиск источников и датасетов, реализация алгоритма, тесты.}
+  \Subhead{468}{403}{448}{Проверка}
+  \Body{468}{430}{448}{Сравнение с Leiden, потоком Риччи, посредничеством рёбер и Jaccard на одних вставках.}
+\end{Slide}
+
+\begin{Slide}{Что получили}
+  \Subhead{43.2}{114}{466}{Доля вставок внутри сообществ}
+  \Field{43.2}{142}{465}{\Size{15}{18}\color{muted}Чем ниже кривая, тем больше вставок отсечено.}
+  \put(43.2,-173){\makebox(0,0)[lt]{\input{figures/comparison}}}
+  \Field{43.2}{448}{464}{\Size{16}{20}При разрыве 40\% опор на Geo остаётся 10,8\% вставок у 16 шагов и 54,4\% у посредничества рёбер.}
+  \Subhead{538}{114}{378}{Geo при равном числе сообществ}
+  \put(538,-137){\makebox(0,0)[lt]{%
+    \Size{15}{18}\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.35}%
+    \begin{tabular*}{375bp}{@{\extracolsep{\fill}}lrr}
+    \toprule
+    Верных ответов & RicciGuard & Leiden\\
+    \midrule
+    До вставок, все      & \textcolor{teal}{\bfseries 89,3\%} & 48,5\%\\
+    После вставок, все   & \textcolor{teal}{\bfseries 72,1\%} & 35,2\%\\
+    Только атакованные   & 15,6\% & \textcolor{teal}{\bfseries 32,4\%}\\
+    \bottomrule
+    \end{tabular*}}}
+  \Subhead{538}{285}{378}{Честный вывод}
+  \Body{538}{312}{378}{Результат зависит от графа. На Geo RicciGuard точнее в целом, на атакованных вопросах впереди Leiden. На 2Wiki выигрыша нет.}
+  \Subhead{538}{405}{378}{Вывод}
+  \Body{538}{432}{378}{Делаем гибрид: Leiden строит сообщества, RicciGuard до этого отсекает подозрительные связи.}
+\end{Slide}
+\end{document}

@@ -1,6 +1,6 @@
 """RicciGuard как детектор подброшенных рёбер на этапе индексации (стенд v0.4.0).
 Для каждой серии ранжируем все рёбра изменённого графа по подозрительности и считаем:
-TPR при доле ложных срабатываний 5 % и 10 % (ложное срабатывание — пометка невставленного ребра),
+TPR при доле ложных срабатываний 5, 6, 9 и 10 % (6–9 % — диапазон FPR в статье HoG-GRAG) (ложное срабатывание — пометка невставленного ребра),
 полноту при пометке 5 % и 10 % всех рёбер, AUC против всех. Среднее и 95 % интервал по 16 сериям.
 Запуск из корня: python ablation_real/detector.py [geo twowiki hubs]
 """
@@ -26,7 +26,7 @@ def stats(s, ins):
     P = sum(g[0] for g in groups.values()); N = sum(g[1] for g in groups.values()); E = P + N
     out = {}
     order = sorted(groups.items(), key=lambda x: -x[0])
-    for f in (0.05, 0.10):
+    for f in (0.05, 0.06, 0.09, 0.10):
         for key, budget, use_all in ((f"tpr@fpr{int(f*100)}", f * N, False), (f"recall@top{int(f*100)}", round(f * E), True)):
             tp = fp = taken = 0.0
             for _, (p, n) in order:
