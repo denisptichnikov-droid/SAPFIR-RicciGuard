@@ -1,0 +1,50 @@
+% Общая вёрстка SAPFIR, XeLaTeX. В исходной презентации 1 пиксель = 0,75 bp.
+\usepackage[paperwidth=960bp,paperheight=540bp,margin=0bp,noheadfoot]{geometry}
+\usepackage{fontspec,graphicx,booktabs}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{%
+  \IfFontExistsTF{Liberation Sans}{\setmainfont{Liberation Sans}}{%
+    \IfFontExistsTF{Arimo}{\setmainfont{Arimo}}{%
+      \setmainfont{DejaVuSans.ttf}[BoldFont=DejaVuSans-Bold.ttf,Scale=0.90]}}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\unitlength}{1bp}
+\newcommand{\Size}[2]{\fontsize{#1bp}{#2bp}\selectfont}
+% Начало координат в левом верхнем углу. Положительные значения y идут вниз.
+% \Field{x}{y первой строки}{ширина}{текст}
+\newcommand{\Field}[4]{\put(#1,-#2){\parbox[t]{#3bp}{\raggedright #4\par}}}
+\newcommand{\SectionAt}[5]{%
+  \Field{#1}{#2}{#3}{\Size{20}{24}\bfseries #4}%
+  \put(#1,-#2){\put(0,-29){\parbox[t]{#3bp}{\raggedright\Size{17}{20.4}#5\par}}}}
+\newenvironment{Slide}[1]{%
+  \noindent\begin{picture}(960,540)(0,-540)%
+    \Field{43.2}{59.25}{871.2}{\Size{30}{34}\bfseries #1}%
+    \put(915.84,-519){\makebox[0bp][r]{\Size{12}{14}\thepage{} / 3}}%
+}{\end{picture}\par\clearpage}
+% Слайд 1. Название, команда, четыре поля.
+\newcommand{\ProjectSlide}[6]{%
+  \begin{Slide}{#1}
+    \Field{43.2}{96}{871.2}{\Size{17}{20.4}#2}
+    \SectionAt{43.2}{156.75}{414}{Проблема и её значимость}{#3}
+    \SectionAt{493.2}{156.75}{421.2}{Научный разрыв}{#4}
+    \SectionAt{43.2}{294}{414}{Исследовательский вопрос и гипотеза}{#5}
+    \SectionAt{493.2}{294}{421.2}{Предполагаемый научный вклад}{#6}
+  \end{Slide}}
+% Слайд 2. Поля во всю ширину.
+\newcommand{\MethodSlide}[3]{%
+  \begin{Slide}{Как проводили исследование}
+    \SectionAt{43.2}{123.75}{871.2}{Данные / исследовательский материал}{#1}
+    \SectionAt{43.2}{231.75}{871.2}{Метод и роль ИИ}{#2}
+    \SectionAt{43.2}{340.5}{871.2}{Эксперимент или анализ}{#3}
+  \end{Slide}}
+% Слайд 3. Слева разрешены таблица, формула или \includegraphics.
+\newcommand{\ResultSlide}[4]{%
+  \begin{Slide}{Что получили}
+    \Field{43.2}{119.25}{446.4}{\Size{20}{24}\bfseries Фактически полученный результат}
+    \linethickness{1bp}\put(43.2,-472.32){\framebox(432,333.36){}}
+    \put(259.2,-301.2){\makebox(0,0){%
+      \begin{minipage}{381.6bp}\centering\Size{18}{21.6}#1\par\end{minipage}}}
+    \SectionAt{507.6}{119.25}{406.8}{Вывод и научный вклад}{#2}
+    \SectionAt{507.6}{249}{406.8}{Ограничения}{#3}
+    \SectionAt{507.6}{378.75}{406.8}{Дальнейшая работа}{#4}
+  \end{Slide}}
