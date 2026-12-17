@@ -1,11 +1,11 @@
 % Adapted from the SAPFIR AI Intensive Day 2 template.
-% Compile from this directory using pdfLaTeX and BibTeX.
+% Compile from this directory with LuaLaTeX and BibTeX.
 \documentclass[10pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
+\usepackage{mathtools}
+\usepackage[russian,main=english]{babel}
+\usepackage[default]{fontsetup}
 \usepackage[margin=21mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{graphicx,booktabs,tabularx,array}
 \usepackage{xcolor,tikz,fancyhdr,microtype}
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
@@ -22,7 +22,7 @@
 \definecolor{grid}{HTML}{D6DFE4}
 \definecolor{muted}{HTML}{455E70}
 \hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
- pdftitle={RicciGuard and the limits of graph cuts for protecting two-hop evidence},
+ pdftitle={RicciGuard: a query-time Ricci threshold against knowledge poisoning in GraphRAG},
  pdfauthor={RicciGuard project}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
@@ -30,31 +30,25 @@
 \renewcommand{\arraystretch}{1.13}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{muted}SAPFIR \enspace / \enspace RicciGuard}
-\fancyhead[R]{\small\sffamily\color{muted}Evidence study \quad v0.4.0}
+\fancyhead[R]{\small\sffamily\color{muted}Threshold hybrid \quad v0.5 draft}
 \fancyfoot[R]{\sffamily\color{muted}\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \newcommand{\repo}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard}
-\newcommand{\snapshot}{\repo/tree/0fcc8599c025805e674d84bdaf5db2fb694b237e}
+\newcommand{\snapshot}{\repo/tree/paper/threshold-hybrid}
 \newcommand{\kmain}{\ensuremath{\kappa_{16}}}
 \newcommand{\point}[1]{\textbf{\color{ink}#1}\enspace}
-\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard and the limits of graph cuts\\for protecting two-hop evidence}
+\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard: a query-time Ricci threshold\\against knowledge poisoning in GraphRAG}
 % Insert agreed author names and affiliations here before submission.
-\author{RicciGuard project\\\small Graph-based retrieval and community detection}
-\date{\small SAPFIR AI Intensive \quad Research paper \quad 17 December 2026}
+\author{Denis Shirokov, Wang Siren, Denis Ptichnikov, Ivan Dorofeev, Anton Gaivoronskii\\\small Team 8, SAPFIR AI Intensive}
+\date{\small Research paper \quad 17 December 2026}
 \begin{document}
 \maketitle\vspace{-6mm}
 \begin{abstract}
-A graph cut can isolate a misleading link and destroy the evidence needed for an answer.
-We study two fact graphs and a document benchmark, matching either the number of groups or the loss of supporting edges. At 40\% support loss, extending a lazy walk from one to sixteen steps reduces the share of insertions left inside groups from 43.11\% to 10.75\% on geography but raises it from 5.47\% to 37.34\% on 2Wiki.
-At sixteen steps, curvature leaves fewer insertions than edge betweenness on both graphs, but total variation on the same walks is competitive with Wasserstein transport.
-At Leiden's group counts, connected partitions must retain at least 617 of 768 insertions on 2Wiki. At these group counts, sixteen-step curvature yields fewer correct target answers than Leiden on both fact graphs.
+A single inserted fact can give a two-hop question in a knowledge graph a second, wrong answer. GraphRAG indexes such graphs with Leiden communities, and cutting the graph does not remove the conflict without also cutting evidence. We keep the Leiden index unchanged and store a Ricci-flow length next to every fact. At query time we raise a threshold on path length until the first answer becomes reachable and abstain on ties. On six graphs with 12--16 poisoning runs each, unfiltered retrieval reaches two answers for every attacked question. The threshold answers 56--85\% of them correctly on five graphs, against 5--45\% for retrieval restricted to Leiden communities. On all questions of these five poisoned graphs it reaches 93--98\% against 75--85\% without the filter, and clean single-answer queries are unaffected by construction. No single edge score wins everywhere: the 16-step multiscale curvature leads on geography, the first-edge flow length on the other graphs, and a simple degree rule matches the flow on 2Wiki with higher utility. The rule applies to single-answer questions only and fails on a held-out 2Wiki sample.
 \end{abstract}
 
 \input{sections/01-context}
-\clearpage
 \input{sections/02-methods}
-\clearpage
 \input{sections/03-results}
-\clearpage
 \input{sections/04-discussion}
 \end{document}

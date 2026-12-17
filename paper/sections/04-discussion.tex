@@ -1,49 +1,28 @@
 \section{Discussion}
 
-\point{Which part of the score matters?}Increasing the walk length from one to sixteen steps has opposite effects on the two graphs. Table~\ref{tab:scale} pairs the same edits at both scales. The last column gives the interval for the change in the share of surviving insertions. A negative change favors the longer walk.
+\point{What the threshold exploits.}An inserted first step joins regions of the graph that were not connected by short cycles, so the flow stretches it. The competing path inherits the length of its longest edge through the minimax~\eqref{eq:minimax}, and the original path becomes reachable first. Keeping the score instead of cutting turns a global trade-off between insertions and evidence into a local comparison of a few paths.
 
-\begin{center}
-\refstepcounter{table}\label{tab:scale}
-{\small\textbf{Table \thetable.} AUC of \kmain{} and insertion survival at 40\% support loss. The contrast is $\kappa_{16}-\kappa_1$ in pp.}\\[4pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
-\toprule
-Graph & AUC vs.\ supports & AUC vs.\ all & $\kappa_1$ (\%) & \kmain{} (\%) & Change & Paired 95\% interval\\
-\midrule
-\inputrows generated/scale.tex
-\bottomrule
-\end{tabular*}
-\end{center}
+\point{Hypothesis.}The shortlist hypothesis was that Ricci-flow surgery with multiscale curvature reduces the loss of correct answers under poisoning while preserving clean accuracy. As a replacement for Leiden partitioning it was not confirmed. As a query-time threshold on stored flow geometry it holds on five of six graphs against both deployments, with clean single-answer accuracy unchanged.
 
-Replacing $W_1$ with total variation at 16 steps leaves 8.0\% of insertions internal on geography and 35.4\% on 2Wiki. Relative to \kmain{}, the paired differences are $-2.758$ pp $[-6.085,+0.306]$ and $-1.901$ pp $[-3.542,-0.026]$. Random rankings averaged over 32 permutations per run leave 53.83\% and 59.75\%, with AUC 0.501 against supports on both graphs. Walk length matters here. We find no consistent advantage from charging for transport distance. The geography interval also leaves the direction of the TV effect uncertain.
-
-\point{The role of bridges.}All 1,150 original 2Wiki edges are bridges. Jost and Liu~\cite{jost} analyze non-lazy walks on trees. The short-cycle formula of Lin et al.~\cite{lin} and the idleness relation of Bourne et al.~\cite{bourne} yield the known identity $\kappa_1(x,y)=1/d_x+1/d_y-1$ on a unit bridge at idleness $1/2$. Thus the first step of classical flow sees only endpoint degrees on bridges. This identity alone cannot predict later metric updates or imply that more steps will help.
-
-\point{A ceiling on 2Wiki.}In every edited run $m=1{,}198$, $n=1{,}552$ and $a=48$. Leiden returns 360 to 368 groups. Summing $m-n+K$ over the 16 runs allows at most 151 separated edges. Equation~\eqref{eq:budget} forces at least $768-151=617$ insertions (80.34\%) to remain internal even with perfect ranking. In fact, \kmain{} keeps 754 inside groups. The bound explains part of the failure and leaves room to improve the ranking.
-
-\point{Keeping evidence together can be misleading.}On HotpotQA, random cuts at Leiden's group counts keep 63.87\% of document pairs together on average over 512 repeats. Only 14.23\% also exclude the inserted link. Joint success is 30/106 for \kmain{} and 27/106 for Leiden, a paired difference of $+2.83$ pp $[-3.77,+10.38]$. We cannot infer a gain in generated answer quality from co-location.
+\point{Scale.}No single walk length suits all graphs. A rule choosing the walk length from the spectral gap of each graph never improved on a simple rule based on the share of bridges on eleven series sets. On tree-like graphs one step suffices, which follows from the bridge identity $\kappa_1=1/d_x+1/d_y-1$~\cite{lin,bourne}.
 
 \section{Limitations and Ethics}
 
-\point{Truth and topology.}Public viewer truncation may favor short examples. Entity matching can merge namesakes. The fact graphs already contain gold evidence and the competing links are synthetic. In a separate control on 20 model graphs with ten valid cross-topic links each, \kmain{} scores just 0.520 AUC against those links $[0.466,0.578]$. Removing unusual connections can suppress rare true claims. We have yet to test full-corpus retrieval and generation.
+\point{Scope.}The rule assumes a single correct answer. On multi-answer queries forced narrowing keeps 38--72\% of gold answers on Nobel and Royal92 and 50\% on OpenFootball, so it must be switched off for list questions, which requires knowing the question type. Paths come from exact typed joins over the full graph; extraction by a language model, local search in GraphRAG and the quality of generated answers were not tested.
 
-\point{Choosing $K$.}Prefiltering before Leiden changes both group counts and membership. On 2Wiki a 5\% flow filter gives 462/768 correct targets versus 465 for a direct flow cut at the hybrid's $K$. Compared with a cut at the clean graph's $K$, it gains 78 correct targets but loses 69 other correct answers. The net change is $+0.25$ pp $[-0.47,+0.91]$ over 3,632 queries. On geography a 2\% \kmain{} filter raises joint success from 5.73\% to 36.98\% versus a direct cut at matched $K$, yet overall accuracy falls from 73.56\% to 42.23\%. Both settings were selected after inspection.
+\point{Data.}Insertions are synthetic and non-adaptive; an attacker who knows the score could add supporting cycles. The rule fails on HeldWiki, where queries are new and the graph is sparse. The data were used in earlier versions; the study is exploratory and the intervals are conditional on each graph. Suppressing unusual links can hide rare true facts, so the rule should abstain rather than silently drop answers when the margin $r$ is small.
 
 \section{Conclusion and Future Work}
 
-The diagnostic advantage over betweenness survives two ways of matching support loss. It does not consistently translate into better answers at Leiden's group counts. The choice of walk length can reverse the result across graphs. The next practical question is how to select a cut without seeing the supporting edges.
+Storing a Ricci-flow length next to every fact and thresholding paths at query time resolves most poisoned two-hop questions on five of six graphs, where unfiltered retrieval has two answers and Leiden communities lose evidence. The geometry is computed once, needs no labels and no language model, and the chosen answer comes with an exact stability radius.
 
-\clearpage
-\subsection*{Proposed v0.5.0 protocol}
-
-\point{Calibration without target labels.}Temporarily add random links between communities as probes. Compare candidate filter fractions $q$ by the share of probes separated and the adjusted Rand index between the original and filtered Leiden partitions. Fix the trade-off on development graphs. Remove the probes and apply the chosen $q$ to the observed graph. Compare with $q=0$, a fixed filter and a rule based on the fraction of bridges. Reject the rule if it fails to improve on $q=0$ under the held-out criteria below. Random probes simulate untargeted insertions only.
-
-\point{Evaluation.}Test verified hard negatives from CoDEx-M~\cite{codex}, multihop questions from MuSiQue~\cite{musique} and an entity graph built by GraphRAG from held-out HotpotQA documents. For a useful rule, require the lower paired 95\% bound relative to Leiden to exceed zero on edited targets, reach at least $-1$ pp on all edited queries and at least $-5$ pp on clean queries both overall and for each source. Report $U=N_{\rm correct}-\lambda N_{\rm wrong}$ for $\lambda\in\{1,2,5\}$, assigning zero to abstentions. These are proposed criteria. No v0.5.0 evaluation has been run.
+Next steps: (i) integrate the rule into GraphRAG local search with extracted paths; (ii) evaluate on real false triples (CoDEx-M hard negatives~\cite{codex}) and MuSiQue~\cite{musique}, and against HoG-GRAG on the same data~\cite{hog}; (iii) choose between flow, first-flow and $\kappa_{16}$ without labels, for example by random probe links; (iv) test adaptive attackers.
 
 \section{References and Reproducibility}
 
-\point{Materials.}The \href{\snapshot}{frozen repository} contains the \href{\snapshot/data}{input projections}, \href{\snapshot/results/multiscale}{per-run outcomes}, \href{\snapshot/ablation_real}{TV and random controls} and \href{\snapshot/review_v04}{paired follow-up analyses}. The \href{\repo/pull/1}{proposed protocol} is open for discussion. The source projections omit article text and include attribution and usage terms.
+\point{Materials.}The \href{\snapshot}{repository branch} contains the data projections, per-run outcomes in \texttt{results/surgery/}, the protocol \texttt{SURGERY\_PROTOCOL.md} and the proof notes \texttt{SURGERY\_MATH.md}. Source projections omit article text and keep attribution and usage terms.
 
-\point{Reproduction.}With Python 3.14 and the pinned dependencies, run \texttt{python reproduce\_v4.py -{}-part partition} and \texttt{python check\_snapshot.py}. The \href{\repo/actions/runs/50013860879}{Linux check} reproduced 44 rounded rows and 20 paired intervals. For the distance control, run \texttt{python ablation\_real/ablation\_ci.py geo twowiki}. For the scale contrast in Table~\ref{tab:scale}, run \texttt{python paper\_results.py -{}-check} in the manuscript revision.
+\point{Reproduction.}With Python 3.14 and the pinned dependencies run \texttt{python query\_benchmark.py} for the threshold experiment and \texttt{python paper/threshold\_tables.py} for Tables~\ref{tab:main}--\ref{tab:scores}. The unit tests run with \texttt{python -m unittest discover -s tests -t .}.
 
 \begingroup
 \small

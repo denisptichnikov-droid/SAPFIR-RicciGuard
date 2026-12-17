@@ -1,42 +1,52 @@
 \section{Results}
 
-\point{Edge ranking.}An insertion is a positive example. The comparison edges matter. On 2Wiki the AUC of \kmain{} drops from 0.916 against all original edges to 0.640 against just the supporting edges. On geography the corresponding values are 0.968 and 0.859. The latter comparison measures how well we can distinguish an insertion from the very links an answer needs.
+\point{Main comparison.}Table~\ref{tab:main} uses the pre-specified flow score. Without a filter, every attacked query reaches two answers, so the system abstains on all of them; accuracy over all queries of the poisoned graph is 75--85\%. Restricting paths to Leiden communities removes many competing paths but also evidence: 5--45\% of attacked targets are answered, and on four graphs it already loses 37--52\% of clean answers. The threshold answers 56--85\% of attacked targets on five graphs, keeps every clean single-answer query and raises accuracy over all poisoned-graph queries to 93--98\%. HeldWiki is the exception: 16.8\% correct, 18.1\% wrong and 65.1\% abstentions, with utility $U_1$ indistinguishable from zero.
 
-\point{Equal loss of evidence.}For each run we sweep all attainable group counts. At each fraction of broken supporting edges, we retain the smallest fraction of internal insertions, then interpolate linearly between adjacent points. This comparison uses support labels to select the cut. It measures the attainable trade-off, while deployment requires a separate rule for choosing $K$.
-
-\begin{center}
-\refstepcounter{table}\label{tab:cost}
-{\small\textbf{Table \thetable.} Insertions remaining (\%) at 40\% support loss. Differences compare \kmain{} with betweenness.}\\[4pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{table}[t]
+\centering\small
+\caption{Pre-specified flow threshold. Percent of attacked targets unless marked ``all'' (all single-answer queries of the poisoned graph) or ``clean''. No filter answers 0\% of targets.}
+\label{tab:main}
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Graph & $\kappa_1$ & Flow & \kmain & Betweenness & Diff. (pp) & Paired 95\% interval\\
+ & & No filter & \multicolumn{2}{c}{Leiden only} & \multicolumn{4}{c}{Threshold (flow)}\\
+\cmidrule(lr){3-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+Graph & Runs & all & correct & clean & correct & wrong & $U_1$ & all\\
 \midrule
-\inputrows generated/damage.tex
+\inputrows generated/threshold_main.tex
 \bottomrule
-\end{tabular*}
-\end{center}
+\end{tabular}
+\end{table}
 
-\begin{center}
-\input{figures/comparison}\\[4pt]
-\begin{minipage}{0.98\linewidth}\small
-\refstepcounter{figure}\textbf{Figure \thefigure.} Lower curves indicate fewer retained insertions. Dots mark 40\% loss. At that point a single step works better on 2Wiki, while sixteen steps work better on geography. For HotpotQA, Table~\ref{tab:cost} uses only the 65 direct support edges and interpolates between the two possible states of each edge.
-\end{minipage}
-\end{center}
+\point{Paired differences.}Table~\ref{tab:paired} gives paired differences in percentage points. Against no filter, the gain on targets and on all queries is positive on every graph. Against Leiden only, it is positive on targets everywhere and on clean queries wherever Leiden loses evidence. Clean accuracy of the threshold equals that of unfiltered retrieval by construction: on a clean single-answer query the first reachable answer is the only one.
 
-At 40\% support loss, \kmain{} leaves 43.66 percentage points (pp) fewer insertions inside groups than betweenness on geography, and 13.93 pp fewer on 2Wiki. Restricting the comparison to attainable cuts with at most 40\% loss gives the same ordering, with 12.63\% versus 56.25\% on geography and 38.02\% versus 52.21\% on 2Wiki.
-
-\point{Equal group counts.}At the group count chosen by Leiden, the answer comparison changes. On geography \kmain{} keeps 623 of 768 inserted edges internal and loses 16.80 pp in target accuracy relative to Leiden. Classical flow answers 435 of 768 targets correctly. Both 2Wiki intervals for \kmain{} versus Leiden include zero.
-
-\begin{center}
-\refstepcounter{table}\label{tab:target}
-{\small\textbf{Table \thetable.} Correct targets after edits. HotpotQA counts pairs kept together. Differences are \kmain{} minus Leiden.}\\[4pt]
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{table}[t]
+\centering\small
+\caption{Flow threshold minus baseline, pp, with paired 95\% intervals over runs.}
+\label{tab:paired}
+\begin{tabular}{lcccc}
 \toprule
-Graph & Targets & Leiden & Flow & \kmain & Difference & Paired 95\% interval\\
+ & \multicolumn{2}{c}{vs no filter} & \multicolumn{2}{c}{vs Leiden only}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Graph & targets & all queries & targets & clean\\
 \midrule
-\inputrows generated/targets.tex
+\inputrows generated/threshold_paired.tex
 \bottomrule
-\end{tabular*}
-\end{center}
+\end{tabular}
+\end{table}
 
-\point{Clean queries.}On geography, \kmain{} answers 89.32\% of clean queries correctly and Leiden 48.46\%. Among 299 targets that both initially answered correctly, they lose 251 and 103 answers respectively after insertion. On 2Wiki both start at 100\% and lose 734 and 726 of 768. These comparisons do not support a consistent gain over Leiden.
+\point{Which score?}Table~\ref{tab:scores} runs the same rule with other edge scores. Ordering by the flow length of the first edge is best or tied on five graphs and reaches 100\% on Royal92; the 16-step curvature is best on geography (82.8\%). Jaccard and common neighbours tie on competing paths and always abstain. Degree rules fail where insertions are cyclic and every candidate gains one link (Geography 28.6\%, OpenFootball 40.1\%), but on 2Wiki the subject count matches the flow on targets (74.1\% vs 73.7\%) with fewer errors and higher $U_1$ (68.8 vs 49.0). Betweenness is never better than the flow scores.
+
+\begin{table}[t]
+\centering\small
+\caption{Correct attacked targets, \%, for the same threshold rule with different edge scores. Best per graph in bold.}
+\label{tab:scores}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Graph & Flow & First-flow & $\kappa_{16}$ & $\kappa_1$ & TV$_{16}$ & Betw. & Subjects\\
+\midrule
+\inputrows generated/threshold_scores.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\point{Why not cut the graph?}\label{sec:why}As a detector, $\kappa_{16}$ ranks insertions well: on geography it catches 84--91\% of them at 6--9\% false positives (AUC 0.968), against 62--78\% for edge betweenness. Against the supporting edges that answers need, however, AUC drops to 0.859 on geography and 0.640 on 2Wiki. At Leiden's group counts a connected partition of 2Wiki must keep at least 617 of 768 insertions inside groups, since the number of cuttable edges is $m-n+K$. A cut of geography by $\kappa_{16}$ keeps 623 of 768 inside and answers fewer targets than Leiden (15.6\% vs 32.4\%). The threshold avoids both problems: it removes nothing globally and compares only the paths of one query.
