@@ -1,0 +1,5 @@
+unit,original,repeat,intersection
+edits,240,240,3
+ordered_support_paths,237,240,5
+anchors,163,161,71
+intermediates,78,78,42

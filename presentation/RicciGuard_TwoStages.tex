@@ -1,0 +1,102 @@
+% RicciGuard / SAPFIR, вариант 4. Два запуска XeLaTeX из каталога presentation/.
+% Числа графиков и подписи встроены в исходник. Сверка при обновлении
+% 2: results/graphrag/summary.csv (baseline=leiden, fields separated,joint);
+%    results/hybrid_index/paired.csv (baseline=leiden, target,overall,clean).
+% 2: review/microsoft/sensitivity.csv, repeat t16_pre vs leiden.
+% 3: results/surgery/paired.csv (baseline=full, metric=u1) и summary.csv.
+% 3 справа: review/access.csv, access=leiden, критерий u1_lo>0.
+% Ключи: kinship, fresh_twowiki, media, fresh_geo, nobel, heldwiki.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{xcolor,tikz}
+\input{sapfir}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={RicciGuard для защиты цепочек фактов в GraphRAG},pdfauthor={SAPFIR, стол 8}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{rust}{HTML}{AD451A}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{435D72}
+\definecolor{grid}{HTML}{DCE4E9}
+\newcommand{\Head}[4]{\Field{#1}{#2}{#3}{\Size{20}{24}\bfseries #4}}
+\newcommand{\Body}[4]{\Field{#1}{#2}{#3}{\Size{17}{21}#4}}
+\newcommand{\Small}[4]{\Field{#1}{#2}{#3}{\Size{15}{19}\color{muted}#4}}
+\newcommand{\Source}[1]{\Field{43.2}{519}{829}{\Size{11}{13}\color{muted}\itshape #1}}
+\newcommand{\dataurl}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/5bc419aeb567759971845f9710894cf755937605/results}
+\begin{document}
+\color{ink}
+\begin{Slide}{{\Size{29}{34}RicciGuard для защиты цепочек фактов в GraphRAG}}
+  \Field{43.2}{96}{875}{\Size{16}{20}\color{muted}Стол №\,8\enspace ·\enspace Денис Широков, Wang Siren, Денис Птичников, Иван Дорофеев, Антон Гайворонский}
+  \SectionAt{43.2}{151}{456}{Как возникает ошибка}{
+  Чтобы ответить на вопрос, нужно связать два факта. Одна ложная связь может открыть путь ко второму ответу. При удалении подозрительных связей легко потерять и верный путь.}
+  \SectionAt{43.2}{283}{456}{Исходная гипотеза}{
+  «Применение потоков Риччи с хирургией по многомасштабной кривизне снизит потерю доли верных ответов при отравлении GraphRAG и сохранит точность на чистой базе».}
+  \SectionAt{43.2}{415}{458}{Что мы проверили}{
+  Поток и кривизну $\kappa_{16}$ испытали отдельно. Затем применили поток к выбору пути для одного вопроса.}
+  \Head{530}{151}{389}{Как хирургия делит граф}
+  \put(521,-299){\includegraphics[width=372bp]{figures/ni-before.png}}
+  \put(521,-442){\includegraphics[width=372bp]{figures/ni-after.png}}
+  \Small{530}{464}{389}{Сверху показаны поверхность и сеть до разреза, снизу после него.}
+  \Source{Рисунок адаптирован из \href{https://doi.org/10.1038/s41598-019-46380-9}{Ni и др., Scientific Reports, 2019, рис.~1, фрагменты a, a$'$, c, c$'$}. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{Slide}
+
+\begin{Slide}{Разрез графа может разрушить опору ответа}
+  \Head{43.2}{116}{459}{Граф из репозитория Microsoft GraphRAG}
+  \Small{43.2}{145}{445}{«Рождественская песнь» Диккенса. Из 240 вставок считаем те, чьи концы попали в разные сообщества.}
+  \put(43.2,-195){\makebox(0,0)[lt]{%
+  \begin{tikzpicture}[x=1bp,y=-1bp,font=\Size{16}{19}]
+  \path[use as bounding box] (0,0) rectangle (440,177);
+  \fill[teal] (0,1) rectangle (12,13);
+  \node[anchor=west,inner sep=0pt] at (18,7) {Обе опоры целы};
+  \fill[rust] (178,1) rectangle (190,13);
+  \node[anchor=west,inner sep=0pt] at (196,7) {Цепочка разорвана};
+  % Пары (сохранили опоры, отсекли вставку). Остаток вычисляется.
+  \foreach \lab/\ok/\total/\y in {Leiden/57/102/49,Поток + Leiden/55/105/101,$\kappa_{16}$ + Leiden/64/123/153}{
+    \pgfmathtruncatemacro{\lost}{\total-\ok}
+    \node[anchor=west,inner sep=0pt] at (0,\y) {\lab};
+    \fill[teal] (127,\y-16) rectangle (127+2.17*\ok,\y+16);
+    \fill[rust] (127+2.17*\ok,\y-16) rectangle (127+2.17*\total,\y+16);
+    \node[text=white,font=\Size{17}{20}\bfseries] at (127+1.085*\ok,\y) {\ok};
+    \node[text=white,font=\Size{17}{20}\bfseries] at (127+1.085*\ok+1.085*\total,\y) {\lost};
+    \node[anchor=west,font=\Size{17}{20}\bfseries] at (132+2.17*\total,\y) {\total};}
+  \end{tikzpicture}}}
+  \Body{43.2}{393}{448}{У $\kappa_{16}$ на 21 отсечение больше. С учётом опор прирост составил \textbf{7 из 240}, или +2,92~п.п.\\95\%-й интервал от −0,42 до +7,08.\\В повторе на том же графе получили \textbf{57 против 43} из 240, прирост +5,83~п.п.}
+  \Head{513}{116}{403}{Два фильтра перед Leiden}
+  \Body{513}{147}{404}{Временно убираем 5\% рёбер. В первом опыте выбираем самые длинные после десяти шагов потока Риччи. Во втором берём рёбра с низкой кривизной $\kappa_{16}$ после 16 шагов блуждания при фиксированных длинах.}
+  \Head{513}{301}{405}{Проверка на графах фактов}
+  \Body{513}{332}{405}{Мы требовали роста точности на целях при потерях до 1~п.п. на всех вопросах после вставок и до 5~п.п. на чистом графе.}
+  \Body{513}{422}{405}{С учётом 95\%-х интервалов ни один фильтр не прошёл все три проверки ни в одном из десяти наборов серий.}
+  \Source{\href{\dataurl/graphrag/summary.csv}{RicciGuard, первые 12 серий на графе Microsoft}. \href{\dataurl/hybrid_index/README.md}{Графы фактов, 144 серии}. ИИ помог с поиском данных, кодом и проверками.}
+\end{Slide}
+
+\begin{Slide}{{\Size{28}{32}При полном доступе порог помог на пяти графах из шести}}
+  \Head{43.2}{113}{472}{Полный граф, баллы на 100 вопросов}
+  \Small{43.2}{142}{464}{На атакованных вопросах даём +1 за верный ответ, −1 за ошибку и 0 за отказ. У угадывания в среднем 0.}
+  \put(43.2,-197){\makebox(0,0)[lt]{%
+  \begin{tikzpicture}[x=1bp,y=-1bp,font=\Size{16}{19}]
+  \path[use as bounding box] (0,0) rectangle (454,247);
+  \foreach \x in {0,20,40,60,80}{
+    \draw[grid,line width=0.8bp] (146+3*\x,0)--(146+3*\x,219);
+    \node[anchor=north,text=muted,font=\Size{14}{16}] at (146+3*\x,221) {\x};}
+  \draw[muted,line width=1.2bp] (146,0)--(146,219);
+  \foreach \lab/\score/\lo/\hi/\shown/\y/\inkcolor in {
+  Royal92/69.3333/59.1837/78.6667/{+69,3}/17/teal,
+  2Wiki/48.9583/43.8802/53.7760/{+49,0}/54/teal,
+  OpenFootball/40.625/35.4167/45.4861/{+40,6}/91/teal,
+  География/31.5104/26.0417/36.4583/{+31,5}/128/teal,
+  Nobel/11.4583/6.5972/16.3194/{+11,5}/165/teal,
+  HeldWiki/-1.2153/-3.2986/0.6944/{−1,2}/202/rust}{
+    \node[anchor=west,inner sep=0pt] at (0,\y) {\lab};
+    \draw[\inkcolor,line width=2bp] (146+3*\lo,\y)--(146+3*\hi,\y);
+    \foreach \a in {\lo,\hi}{\draw[\inkcolor,line width=1.6bp] (146+3*\a,\y-5)--(146+3*\a,\y+5);}
+    \fill[\inkcolor] (146+3*\score,\y) circle [radius=4.5bp];
+    \node[anchor=east,inner sep=0pt,font=\Size{17}{20}\bfseries,text=\inkcolor] at (457,\y) {\shown};}
+  \end{tikzpicture}}}
+  \Small{43.2}{466}{456}{Отрезки показывают 95\%-е интервалы. На Royal92 мера Жаккара дала +85,3 против +69,3 у потока.}
+  \Head{528}{113}{391}{Как выбираем путь}
+  \Body{528}{143}{391}{Для каждого пути берём длину самого длинного ребра после потока Риччи. Выбираем путь с наименьшей оценкой. Если два ответа делят первое место, воздерживаемся.}
+  \Head{528}{258}{391}{Внутри сообществ Leiden}
+  \Body{528}{288}{391}{Прирост по 95\%-м интервалам есть на трёх графах из шести. После поправки Холма он сохранился \textbf{только на 2Wiki}.\\Из 768 случаев верных ответов стало 564 вместо 38, ошибок — 189 вместо 45.}
+  \Body{528}{422}{391}{На HeldWiki выигрыша нет. Качество генерации ответов не проверяли.}
+  \Source{\href{\dataurl/surgery/paired.csv}{RicciGuard, локальный выбор пути по потоку Риччи}. Справа сравниваем ответы с порогом и без него внутри одних и тех же сообществ.}
+\end{Slide}
+\end{document}
