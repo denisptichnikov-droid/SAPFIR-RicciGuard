@@ -35,8 +35,10 @@ def scaled(g):
     return scores
 
 
-def score(g,hub):
-    if hub:
+def score(g,hub,*,flow_lengths=None):
+    if flow_lengths is not None:
+        dist=flow_lengths
+    elif hub:
         from bridge_fast import evolve
         dist=evolve(g)[1]
     else:
@@ -70,13 +72,13 @@ def hubs(facts):
     return sorted(set(facts)|{(mp.get(u,u+offset),r,mp.get(v,v+offset)) for *_,ts in rows for u,r,v in ts})
 
 
-def chain_cases(name):
+def chain_cases(name, *, seeds=None, options=None):
     ishub=name=="hubs"
     f,qs=(ex.geo if name=="geo" else ex.wiki)()
-    opts=ex.choices(f,qs)
+    opts=ex.choices(f,qs) if options is None else options
     if ishub:
         ext=hubs(f)
-    for seed in ex.SEEDS:
+    for seed in (ex.SEEDS if seeds is None else seeds):
         clean,q,ids,extra=ex.instance(f,qs,opts,seed)
         if ishub:
             rng=random.Random(seed)
