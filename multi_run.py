@@ -188,7 +188,10 @@ def run(name):
     start=time.perf_counter()
     OUT.mkdir(exist_ok=True,parents=True)
     if name!="hubs":
-        prev=[json.loads(line) for line in (ex.OUT/f"{name}_base.jsonl").read_text().splitlines()]
+        baseline=ex.OUT/f"{name}_base.jsonl"
+        if not baseline.exists():
+            ex.run(name,"base")
+        prev=[json.loads(line) for line in baseline.read_text().splitlines()]
         if name=="hotpot":
             prev=[r for r in prev if r["k"]==2]
     records=[]

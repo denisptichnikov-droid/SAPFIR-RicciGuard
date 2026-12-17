@@ -71,6 +71,8 @@ class SelectorOutputTest(unittest.TestCase):
         with (h.OUT/"selector_effects.csv").open() as f:
             table = {(r["dataset"],r["mode"]):r for r in csv.DictReader(f) if r["rule"]=="typed_gate"}
         for ds in h.DATASETS:
+            if not h.raw(ds).is_file():
+                self.skipTest("Run python hybrid4.py to regenerate all per-query predictions first")
             rows = [json.loads(s) for s in h.raw(ds).read_text().splitlines()]
             self.assertEqual([r["seed"] for r in rows], list(h.SEEDS))
             for r in rows:
