@@ -1,6 +1,6 @@
 # RicciGuard · проверка результатов после v0.4.0
 
-17 декабря 2026 года · [Проверяемый коммит 05783fa](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/commit/05783fa67b16637ae179fbe1c3082f22385c5bec) · [Основной отчёт](../REPORT_v0.4.0.md) · [Таблицы ревью](../results/review_v04/)
+17 декабря 2026 года · [Проверяемый коммит 05783fa](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/commit/05783fa67b16637ae179fbe1c3082f22385c5bec) · [Основной отчёт](../REPORT_v0.4.0.md) · [Таблицы ревью](../results/review_v04/) · [Обсудить протокол v0.5.0 в PR #1](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/pull/1)
 
 **На 2Wiki классический поток с предфильтрацией 5% рёбер и последующим Leiden дал 462 верных ответа из 768. Простой разрез по тем же оценкам до того же числа групп дал 465.** На чистом графе обе схемы потеряли 9,69 п.п. относительно Leiden. Пока нет свидетельства, что второй этап Leiden сам по себе даёт прирост в этой постановке.
 
