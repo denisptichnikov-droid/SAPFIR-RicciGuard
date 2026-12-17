@@ -1,6 +1,6 @@
 # Тесты RicciGuard
 
-Здесь собраны 17 исходных проверок v0.4.0, 7 дополнительных проверок ревью и 3 проверки папки `ablation_real/`. Добавлены 13 тестов выбора масштаба и оценки результатов. Они проверяют расчёты и работу программы. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
+Здесь собраны 17 исходных проверок v0.4.0, 7 дополнительных проверок ревью и 3 проверки папки `ablation_real/`. Добавлены 13 тестов выбора масштаба и оценки результатов. Ещё 32 проверки охватывают фильтрацию при индексации, отбор путей и доступность опор. Сравнение качества методов на данных приведено в [отчёте](../REPORT_v0.4.0.md), численные результаты лежат в [results/](../results/).
 
 ## Быстрый запуск
 
@@ -11,7 +11,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -t . -v
 ```
 
-В полной публичной копии ожидаются `Ran 40 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
+В полной публичной копии ожидаются `Ran 72 tests` и `OK` без пропусков. После установки зависимостей тесты работают без сети. Обучение и повторный расчёт экспериментов для обычного запуска не нужны.
 
 | Что запустить | Число тестов | Команда из корня |
 |---|---:|---|
@@ -25,6 +25,15 @@ python -m unittest discover -s tests -t . -v
 | [Абляция и детектор на реальных данных](test_ablation_real.py) | 3 | `python -m unittest -v tests.test_ablation_real` |
 | [Выбор масштаба](test_scale_choice.py) | 7 | `python -m unittest -v tests.test_scale_choice` |
 | [Сравнение масштабов](test_scale_benchmark.py) | 6 | `python -m unittest -v tests.test_scale_benchmark` |
+| [Поток и точность](test_flow_effect.py) | 4 | `python -m unittest -v tests.test_flow_effect` |
+| [Порог на путях](test_query_surgery.py) | 4 | `python -m unittest -v tests.test_query_surgery` |
+| [Ответы по путям](test_query_benchmark.py) | 4 | `python -m unittest -v tests.test_query_benchmark` |
+| [Документы HotpotQA](test_hotpot_surgery.py) | 4 | `python -m unittest -v tests.test_hotpot_surgery` |
+| [Пересечение HotpotQA с Microsoft](test_ms_hotpot.py) | 2 | `python -m unittest -v tests.test_ms_hotpot` |
+| [Фильтрация HotpotQA](test_hotpot_filter.py) | 4 | `python -m unittest -v tests.test_hotpot_filter` |
+| [Фильтр перед Leiden](test_hybrid_index.py) | 3 | `python -m unittest -v tests.test_hybrid_index` |
+| [Тождество для разреза](test_cut_identity.py) | 3 | `python -m unittest -v tests.test_cut_identity` |
+| [Тестовый граф Microsoft GraphRAG](test_graphrag_surgery.py) | 4 | `python -m unittest -v tests.test_graphrag_surgery` |
 
 Ниже у каждой проверки есть отдельная команда. Результат `ok` означает, что все условия этой проверки выполнены.
 
@@ -284,3 +293,86 @@ python paper_results.py --check
 | `test_oracle_and_paired_differences` | Размеченная граница достижимости соблюдена для каждой метрики, разности в таблице интервалов арифметически верны |
 
 [Протокол выбора масштаба](../SCALE_PROTOCOL.md) · [Результаты и воспроизведение](../results/scale/README.md)
+
+## Проверки фильтрации и сохранности опор
+
+[Графы фактов](../results/hybrid_index/) · [Тождество для разреза](../SURGERY_MATH.md) · [Данные Microsoft](../data/graphrag/SOURCES.md) · [HotpotQA](../results/hotpot_filter/)
+
+У каждой проверки есть команда для запуска из корня проекта. В первой таблице приведены команды для целых модулей.
+
+### [Поток и точность](test_flow_effect.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Проверяет знаменатели в парном сравнении, знак падения точности и отказ при несовместимых данных | `python -m unittest -v tests.test_flow_effect.TestFlowEffect.test_matched_denominators_and_signed_drop` |
+| Сверяет контрольные числа повторной серии Geo | `python -m unittest -v tests.test_flow_effect.TestFlowEffect.test_fresh_geo_counts` |
+| Заново рассчитывает парные интервалы и проверяет числители, знаменатели и проценты | `python -m unittest -v tests.test_flow_effect.TestFlowEffect.test_all_paired_intervals` |
+| Сопоставляет потери на совместно верных примерах и падение на целях | `python -m unittest -v tests.test_flow_effect.TestFlowEffect.test_common_loss_and_target_drop` |
+
+### [Порог на путях](test_query_surgery.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Выбирает для ответа путь с минимальным максимальным баллом ребра | `python -m unittest -v tests.test_query_surgery.TestQuerySurgery.test_minimum_over_paths` |
+| Проверяет точный радиус устойчивости и ничью на границе | `python -m unittest -v tests.test_query_surgery.TestQuerySurgery.test_exact_radius_and_boundary_tie` |
+| Сверяет условие устойчивости при интервальных оценках и общих рёбрах | `python -m unittest -v tests.test_query_surgery.TestQuerySurgery.test_box_criterion_with_shared_edges` |
+| Проверяет предел гарантии при добавлении отсутствовавшего пути | `python -m unittest -v tests.test_query_surgery.TestQuerySurgery.test_missing_support_cannot_be_repaired` |
+
+### [Ответы по путям](test_query_benchmark.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Различает отбор по первому и обоим шагам, проверяет сохранение конкретной опоры | `python -m unittest -v tests.test_query_benchmark.TestQueryBenchmark.test_second_hop_and_joint` |
+| Обрабатывает ничью, отказ и пустой контекст | `python -m unittest -v tests.test_query_benchmark.TestQueryBenchmark.test_ties_and_empty_context` |
+| Сверяет число верных и неверных ответов, отказов, полезность и парные таблицы | `python -m unittest -v tests.test_query_benchmark.TestQueryBenchmark.test_matched_runs_and_summaries` |
+| Считает сужение списка допустимых ответов на чистых данных и проверяет полный граф | `python -m unittest -v tests.test_query_benchmark.TestQueryBenchmark.test_distinct_clean_lists` |
+
+### [Документы HotpotQA](test_hotpot_surgery.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Сверяет одну вставку для всех трёх плотностей и шести методов | `python -m unittest -v tests.test_hotpot_surgery.TestHotpotSurgery.test_shared_edits` |
+| Исключает вопрос без общей допустимой вставки | `python -m unittest -v tests.test_hotpot_surgery.TestHotpotSurgery.test_exclusion` |
+| Проверяет совместный успех и равенство числа групп для каждого вопроса | `python -m unittest -v tests.test_hotpot_surgery.TestHotpotSurgery.test_joint_and_groups` |
+| Повторяет расчёт парной сводки по вопросам | `python -m unittest -v tests.test_hotpot_surgery.TestHotpotSurgery.test_paired_summary` |
+
+### [Пересечение HotpotQA с Microsoft](test_ms_hotpot.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Проверяет состав 83 вопросов, исходные номера запусков и совместный успех | `python -m unittest -v tests.test_ms_hotpot.TestMicrosoftHotpot.test_intersection_and_seed_identity` |
+| Сверяет парную сводку и контрольные числа по плотностям | `python -m unittest -v tests.test_ms_hotpot.TestMicrosoftHotpot.test_paired_subset_summary` |
+
+### [Фильтрация HotpotQA](test_hotpot_filter.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Проверяет округление доли 5%, порядок равных баллов и неизменность входного графа | `python -m unittest -v tests.test_hotpot_filter.TestHotpotFilter.test_rounding_and_ties` |
+| Сверяет прямой разрез при числе групп гибрида, исходный Leiden и повтор первого примера | `python -m unittest -v tests.test_hotpot_filter.TestHotpotFilter.test_matched_k_and_baseline` |
+| Проверяет фактическое число удалённых рёбер при каждой плотности | `python -m unittest -v tests.test_hotpot_filter.TestHotpotFilter.test_budget_by_density` |
+| Пересчитывает сводки на полном наборе и пересечении с Microsoft | `python -m unittest -v tests.test_hotpot_filter.TestHotpotFilter.test_summary_and_overlap` |
+
+### [Фильтр перед Leiden](test_hybrid_index.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Сверяет 64 случая с ранее опубликованной проверкой предфильтра | `python -m unittest -v tests.test_hybrid_index.TestHybridIndex.test_prefilter_replay` |
+| Проверяет знаменатель и число потерь на совместно верных ответах | `python -m unittest -v tests.test_hybrid_index.TestHybridIndex.test_common_loss` |
+| Проверяет категории исходов, совместные успехи и парные результаты | `python -m unittest -v tests.test_hybrid_index.TestHybridIndex.test_paired_results` |
+
+### [Тождество для разреза](test_cut_identity.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Сверяет число пересечённых рёбер и сохранённых опор на малом графе | `python -m unittest -v tests.test_cut_identity.TestCutIdentity.test_exact_budget` |
+| Отклоняет несвязную группу, для которой предпосылка формулы нарушена | `python -m unittest -v tests.test_cut_identity.TestCutIdentity.test_disconnected_part_rejected` |
+| Сравнивает независимый подсчёт J с разложением по всем панелям и методам | `python -m unittest -v tests.test_cut_identity.TestCutIdentity.test_saved_identity` |
+
+### [Тестовый граф Microsoft GraphRAG](test_graphrag_surgery.py)
+
+| Проверка | Как запустить |
+|---|---|
+| Сверяет размер, компоненты, мосты и происхождение связей в проекции Microsoft | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_graph_and_provenance` |
+| Проверяет типы вершин, общую опору в тексте и отсутствие повторных вставок внутри серии | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_same_type_edits_and_shared_support` |
+| Различает пересечение двух событий и их отдельные частоты | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_joint_is_not_marginal` |
+| Проверяет число групп и парную сводку для всех способов разбиения | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_paired_summary_and_k` |
