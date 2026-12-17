@@ -296,7 +296,7 @@ python paper_results.py --check
 
 ## Проверки фильтрации и сохранности опор
 
-[Графы фактов](../results/hybrid_index/) · [Тождество для разреза](../SURGERY_MATH.md) · [Данные Microsoft](../data/graphrag/SOURCES.md) · [HotpotQA](../results/hotpot_filter/)
+[Графы фактов](../results/hybrid_index/) · [Тождество для разреза](../results/hybrid_index/README.md) · [Устойчивость пути](../SURGERY_MATH.md) · [Данные Microsoft](../data/graphrag/SOURCES.md) · [HotpotQA](../results/hotpot_filter/)
 
 У каждой проверки есть команда для запуска из корня проекта. В первой таблице приведены команды для целых модулей.
 
