@@ -1,5 +1,9 @@
 # Презентация защиты SAPFIR
 
+**Вариант 4 для совместной защиты двух этапов** · [Слайды](RicciGuard_TwoStages.pdf) · [Статья](../paper/RicciGuard_TwoStages.pdf) · [Ревью](../review/README.md) · [Обоснование Антона](COMPARE_two_surgeries.md)
+
+Для сборки этой версии в каталоге `presentation/` дважды запустите `xelatex -halt-on-error RicciGuard_TwoStages.tex`. Из корня проекта `python review/check_release.py` сверяет подписи и числа с результатами. На втором слайде показан тестовый граф Microsoft, на третьем — символический поиск по графам фактов.
+
 | Версия | PDF для показа | Редактируемый текст |
 |---|---|---|
 | Пустой шаблон с подсказками организаторов | [SAPFIR_Defense_Template.pdf](SAPFIR_Defense_Template.pdf) | [SAPFIR_Defense_Template.tex](SAPFIR_Defense_Template.tex) |
@@ -7,6 +11,7 @@
 | Вариант 1 для сравнения: «детектор отравления при индексации» | [RicciGuard_Detector.pdf](RicciGuard_Detector.pdf) | [RicciGuard_Detector.tex](RicciGuard_Detector.tex), текст выступления [talks/variant1_detector_talk.txt](talks/variant1_detector_talk.txt) |
 | Вариант 2 для сравнения: «гибрид» по канве выступления | [RicciGuard_Hybrid.pdf](RicciGuard_Hybrid.pdf) | [RicciGuard_Hybrid.tex](RicciGuard_Hybrid.tex), текст выступления [talks/variant2_hybrid_talk.txt](talks/variant2_hybrid_talk.txt) |
 | Вариант 3 для сравнения «Фильтр перед Leiden» | [RicciGuard_Surgery.pdf](RicciGuard_Surgery.pdf) | [RicciGuard_Surgery.tex](RicciGuard_Surgery.tex) и [речь](talks/variant3_surgery_talk.txt) |
+| Вариант 4. Разбиение графа и выбор пути | [RicciGuard_TwoStages.pdf](RicciGuard_TwoStages.pdf) | [RicciGuard_TwoStages.tex](RicciGuard_TwoStages.tex) и [речь с ответами жюри](talks/two_stages_talk.txt) |
 
 В каждом варианте три слайда 16∶9. Общие размеры, шрифт и поля определены в [sapfir.tex](sapfir.tex). В версии для защиты сохранены три темы исходного шаблона, для иллюстраций и графиков использована двухколоночная вёрстка.
 
@@ -55,7 +60,7 @@ xelatex -no-shell-escape -halt-on-error -jobname=RicciGuard_Defense main.tex
 
 **Источник рисунка.** Chien-Chun Ni, Yu-Yao Lin, Feng Luo, Jie Gao. [Community Detection on Networks with Ricci Flow](https://doi.org/10.1038/s41598-019-46380-9), Scientific Reports 9, 9984 (2019), с. 2, Figure 1. © Авторы, 2019. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Из исходного рисунка взяты [a, a′](figures/ni-before.png) и [c, c′](figures/ni-after.png). Средняя строка исключена, фрагменты растрированы и масштабированы. Это иллюстрация из статьи, численные результаты RicciGuard приведены отдельно на следующем слайде.
 
-**3. Вывод и гибрид.** Кривые построены по [данным v0.4.0](../results/multiscale/curves.csv) из [статьи проекта](../paper/RicciGuard_SAPFIR.pdf). [Координаты](figures/curves.tex) скопированы без изменений из [таблицы статьи](../paper/generated/curves.tex), [оформление и подписи](figures/comparison.tex) редактируются в TikZ. Для синхронизации после нового расчёта выполните `python paper_results.py` из корня проекта и скопируйте `paper/generated/curves.tex` в `presentation/figures/`. В таблице показаны все 247 вопросов Geo по 16 сериям и отдельно 48 целей в каждой серии. Сравнение на целях даёт противоположный вывод по отношению к общей точности. Прежняя [проба предфильтра](../review_v04/README.md) показала риск потерь на остальных вопросах. Следующий шаг — проверить автоматический выбор порога фильтрации без разметки.
+**3. Вывод и гибрид.** Кривые построены по [данным v0.4.0](../results/multiscale/curves.csv) из [статьи v0.4.0](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/a54e3f308081cb53b2c999517d5df2860a79dcde/paper/RicciGuard_SAPFIR.pdf). [Координаты](figures/curves.tex) скопированы без изменений из [таблицы статьи](../paper/generated/curves.tex), [оформление и подписи](figures/comparison.tex) редактируются в TikZ. Для синхронизации после нового расчёта выполните `python paper_results.py` из корня проекта и скопируйте `paper/generated/curves.tex` в `presentation/figures/`. В таблице показаны все 247 вопросов Geo по 16 сериям и отдельно 48 целей в каждой серии. Сравнение на целях даёт противоположный вывод по отношению к общей точности. Прежняя [проба предфильтра](../review_v04/README.md) показала риск потерь на остальных вопросах. Следующий шаг — проверить автоматический выбор порога фильтрации без разметки.
 
 В докладе показаны фиксированные масштабы v0.4.0. В [отдельной серии экспериментов](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/13c6df86b90f4aac155dd817c2fbc0e98edd1bef/results/scale/README.md) спектральный выбор времени не улучшил среднюю долю внутренних вставок относительно простого правила по доле мостов ни на одном из 11 наборов серий.
 

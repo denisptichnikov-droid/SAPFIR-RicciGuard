@@ -1,6 +1,16 @@
-# RicciGuard · SAPFIR v0.4.0
+# RicciGuard · SAPFIR · сравнение двух этапов
 
-[Статья в PDF](paper/RicciGuard_SAPFIR.pdf) · [Исходники статьи](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
+**Вариант 4 для защиты** · [Статья, 5 страниц](paper/RicciGuard_TwoStages.pdf) · [Презентация, 3 слайда](presentation/RicciGuard_TwoStages.pdf) · [Речь и вопросы жюри](presentation/talks/two_stages_talk.txt)
+
+[Ревью четырёх вариантов и команды воспроизведения](review/README.md) · [12 правил при одинаковом доступе к путям](review/race.csv) · [Повтор на тестовом графе Microsoft](review/microsoft/README.md) · [Предложение Антона](presentation/COMPARE_two_surgeries.md)
+
+На шести графах фактов мы отделили влияние разбиения от выбора пути. При полном доступе к путям порог по потоку повысил полезность на пяти графах. Внутри одних и тех же сообществ Leiden после поправки Холма преимущество перед отказом при конфликте сохранилось только на 2Wiki. Там выше полезность у простого правила по числу субъектов. Качество генерации языковой модели не измеряли.
+
+Из корня проекта `python review/check_release.py` сверяет числа в статье и на слайдах с опубликованными CSV. Отдельно доступны [статья Антона о пороге](paper/RicciGuard_SAPFIR.pdf), [вариант 3 о разрезе](paper/RicciGuard_Surgery_Paper.pdf) и [исходная v0.4.0](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/a54e3f308081cb53b2c999517d5df2860a79dcde/paper/RicciGuard_SAPFIR.pdf).
+
+## Материалы проекта
+
+[Статья о пороге в PDF](paper/RicciGuard_SAPFIR.pdf) · [Исходники статьи](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
 
 [Ревью и выводы после v0.4.0](review_v04/README.md) · [Таблицы ревью](results/review_v04/) · [Слайды защиты и LaTeX](presentation/) · [Обсуждение v0.5.0](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/pull/1)
 

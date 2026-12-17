@@ -1,5 +1,11 @@
 # RicciGuard · LaTeX для SAPFIR
 
+## Вариант 4. Разбиение графа и выбор пути при ответе
+
+[Статья PDF](RicciGuard_TwoStages.pdf) · [Исходник LaTeX](RicciGuard_TwoStages.tex) · [Слайды](../presentation/RicciGuard_TwoStages.pdf) · [Речь](../presentation/talks/two_stages_talk.txt) · [Сравнение четырёх версий](../review/README.md)
+
+Пять страниц на английском. Для этой версии в Overleaf выберите `RicciGuard_TwoStages.tex` и pdfLaTeX. В каталоге `paper/` выполните pdfLaTeX, BibTeX, затем ещё два прохода pdfLaTeX. Все команды есть в [разделе воспроизведения](../review/README.md#6-как-воспроизвести). Из корня репозитория запустите `python review/check_release.py`. Текст порогового варианта Антона сохранён в [main.tex](main.tex).
+
 ## Альтернативная статья для защиты
 
 [Статья о фильтре перед Leiden](RicciGuard_Surgery_Paper.pdf) · [Исходник](RicciGuard_Surgery_Paper.tex) · [Слайды](../presentation/RicciGuard_Surgery.pdf) · [Сравнение вариантов](../presentation/COMPARE.md)
