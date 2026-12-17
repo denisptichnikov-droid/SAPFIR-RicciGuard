@@ -15,7 +15,7 @@ pdflatex -no-shell-escape -halt-on-error RicciGuard_Surgery_Paper.tex
 pdflatex -no-shell-escape -halt-on-error RicciGuard_Surgery_Paper.tex
 ```
 
-## Статья v0.4.0
+## Основная статья: пороговый гибрид при ответе (v0.5)
 
 [Открыть статью в PDF](RicciGuard_SAPFIR.pdf)
 
