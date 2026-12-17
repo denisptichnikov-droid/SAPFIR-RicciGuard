@@ -1,0 +1,926 @@
+{
+  "repository": "Baltsat/GraphRAG_benchmarking",
+  "revision": "a78c1149e0ebbb35ac8307a588040527552bd0c1",
+  "graphs": [
+    {
+      "id": "2hop__10017_18974",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__10017_18974/artifacts/summarized_graph.graphml",
+      "blob_sha1": "bb1cdd8d5ce7b5581ae4e4cbdc1a2fb1446b5950",
+      "nodes": 75,
+      "edges": 56,
+      "units": 11,
+      "ordered_paths": 206,
+      "source_component": 0
+    },
+    {
+      "id": "2hop__10122_18974",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__10122_18974/artifacts/summarized_graph.graphml",
+      "blob_sha1": "c70ca9e4aee94bc47602dfca7e19b223f8a5c691",
+      "nodes": 155,
+      "edges": 90,
+      "units": 20,
+      "ordered_paths": 184,
+      "source_component": 0
+    },
+    {
+      "id": "2hop__10620_79092",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__10620_79092/artifacts/summarized_graph.graphml",
+      "blob_sha1": "05bd1d5eba9a8def9aa8254a9aff2fca9b09ecbd",
+      "nodes": 113,
+      "edges": 71,
+      "units": 20,
+      "ordered_paths": 134,
+      "source_component": 1
+    },
+    {
+      "id": "2hop__115515_779396",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__115515_779396/artifacts/summarized_graph.graphml",
+      "blob_sha1": "3aecc952f751e73a1f08902d99486b74f34e606a",
+      "nodes": 101,
+      "edges": 70,
+      "units": 19,
+      "ordered_paths": 152,
+      "source_component": 2
+    },
+    {
+      "id": "2hop__121145_561444",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__121145_561444/artifacts/summarized_graph.graphml",
+      "blob_sha1": "6ef45e2104642f09a1d128a2b1921514b5a3508a",
+      "nodes": 93,
+      "edges": 69,
+      "units": 20,
+      "ordered_paths": 162,
+      "source_component": 3
+    },
+    {
+      "id": "2hop__123148_5385",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__123148_5385/artifacts/summarized_graph.graphml",
+      "blob_sha1": "378ab9cec06a09cf2148710ea3f580b7a1877c7b",
+      "nodes": 122,
+      "edges": 95,
+      "units": 20,
+      "ordered_paths": 312,
+      "source_component": 4
+    },
+    {
+      "id": "2hop__128608_82341",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__128608_82341/artifacts/summarized_graph.graphml",
+      "blob_sha1": "4b84892afa333f1dcf581c910609fe789fb29aea",
+      "nodes": 85,
+      "edges": 78,
+      "units": 20,
+      "ordered_paths": 208,
+      "source_component": 5
+    },
+    {
+      "id": "2hop__142443_768138",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__142443_768138/artifacts/summarized_graph.graphml",
+      "blob_sha1": "a1aee858c0c27c2cd8f4f97d39f10c5751435e1f",
+      "nodes": 91,
+      "edges": 68,
+      "units": 18,
+      "ordered_paths": 200,
+      "source_component": 6
+    },
+    {
+      "id": "2hop__145282_21711",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__145282_21711/artifacts/summarized_graph.graphml",
+      "blob_sha1": "990ae9b1df228cd5f429b4a76caa739596aa1e26",
+      "nodes": 124,
+      "edges": 75,
+      "units": 20,
+      "ordered_paths": 196,
+      "source_component": 7
+    },
+    {
+      "id": "2hop__149710_108549",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__149710_108549/artifacts/summarized_graph.graphml",
+      "blob_sha1": "8c73802a580d93e41bc68b51687a3c9d78f8cc69",
+      "nodes": 132,
+      "edges": 96,
+      "units": 20,
+      "ordered_paths": 554,
+      "source_component": 8
+    },
+    {
+      "id": "2hop__24973_5674",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__24973_5674/artifacts/summarized_graph.graphml",
+      "blob_sha1": "c95e85894321702f4fcad6dd46b705650bf8f94d",
+      "nodes": 89,
+      "edges": 76,
+      "units": 20,
+      "ordered_paths": 132,
+      "source_component": 9
+    },
+    {
+      "id": "2hop__25788_25839",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__25788_25839/artifacts/summarized_graph.graphml",
+      "blob_sha1": "e3f6285e48c559e76177b856ccdbf3d48a8afde0",
+      "nodes": 96,
+      "edges": 79,
+      "units": 20,
+      "ordered_paths": 270,
+      "source_component": 10
+    },
+    {
+      "id": "2hop__25788_990",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__25788_990/artifacts/summarized_graph.graphml",
+      "blob_sha1": "a8104135ac61d5ce12fd305a34619faa6c690303",
+      "nodes": 85,
+      "edges": 71,
+      "units": 20,
+      "ordered_paths": 292,
+      "source_component": 10
+    },
+    {
+      "id": "2hop__276637_126089",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__276637_126089/artifacts/summarized_graph.graphml",
+      "blob_sha1": "e9ffea8c03ac0c11fd75f18b75da85deb5bf40c9",
+      "nodes": 104,
+      "edges": 72,
+      "units": 20,
+      "ordered_paths": 142,
+      "source_component": 11
+    },
+    {
+      "id": "2hop__28287_89399",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__28287_89399/artifacts/summarized_graph.graphml",
+      "blob_sha1": "a27deedd97ba5bdd7f01c4ce186bcbfb61ffb0dd",
+      "nodes": 106,
+      "edges": 74,
+      "units": 20,
+      "ordered_paths": 324,
+      "source_component": 12
+    },
+    {
+      "id": "2hop__335899_124498",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__335899_124498/artifacts/summarized_graph.graphml",
+      "blob_sha1": "6782bef84ebb42320e34d9d0d9a516aa939abc49",
+      "nodes": 94,
+      "edges": 74,
+      "units": 20,
+      "ordered_paths": 198,
+      "source_component": 7
+    },
+    {
+      "id": "2hop__35173_17335",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__35173_17335/artifacts/summarized_graph.graphml",
+      "blob_sha1": "b9ae02df0a8faa5ae38d7abd1bc1b7981f4ff234",
+      "nodes": 120,
+      "edges": 82,
+      "units": 20,
+      "ordered_paths": 222,
+      "source_component": 13
+    },
+    {
+      "id": "2hop__35209_17335",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__35209_17335/artifacts/summarized_graph.graphml",
+      "blob_sha1": "df349e2bb66f3690014bb7bc48f88d109e7b9642",
+      "nodes": 104,
+      "edges": 67,
+      "units": 14,
+      "ordered_paths": 134,
+      "source_component": 13
+    },
+    {
+      "id": "2hop__365236_19320",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__365236_19320/artifacts/summarized_graph.graphml",
+      "blob_sha1": "e30dad7b2cbcc5eca75341e11ba5dbd5d0b3e06c",
+      "nodes": 119,
+      "edges": 74,
+      "units": 20,
+      "ordered_paths": 208,
+      "source_component": 14
+    },
+    {
+      "id": "2hop__36747_18974",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__36747_18974/artifacts/summarized_graph.graphml",
+      "blob_sha1": "6ed837f07063d4bd8273e4f4d8730cc057a7d22f",
+      "nodes": 111,
+      "edges": 83,
+      "units": 20,
+      "ordered_paths": 170,
+      "source_component": 0
+    },
+    {
+      "id": "2hop__3739_13529",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__3739_13529/artifacts/summarized_graph.graphml",
+      "blob_sha1": "180ec0cd3c931fa8983c293916f94c76922cf850",
+      "nodes": 107,
+      "edges": 81,
+      "units": 20,
+      "ordered_paths": 206,
+      "source_component": 15
+    },
+    {
+      "id": "2hop__374495_68633",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__374495_68633/artifacts/summarized_graph.graphml",
+      "blob_sha1": "db8a1f89ec6667f976922f3d8f8546c1ce757091",
+      "nodes": 117,
+      "edges": 79,
+      "units": 20,
+      "ordered_paths": 178,
+      "source_component": 16
+    },
+    {
+      "id": "2hop__374767_152023",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__374767_152023/artifacts/summarized_graph.graphml",
+      "blob_sha1": "4084168b63d4c243178fb348486b75e84332c71b",
+      "nodes": 107,
+      "edges": 76,
+      "units": 20,
+      "ordered_paths": 194,
+      "source_component": 17
+    },
+    {
+      "id": "2hop__41158_22946",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__41158_22946/artifacts/summarized_graph.graphml",
+      "blob_sha1": "99683e53374b18448aad1e7005e83920f7847145",
+      "nodes": 124,
+      "edges": 76,
+      "units": 20,
+      "ordered_paths": 188,
+      "source_component": 7
+    },
+    {
+      "id": "2hop__450600_158262",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__450600_158262/artifacts/summarized_graph.graphml",
+      "blob_sha1": "8049808e3141ddc68a2bcf0694261799e5e5a180",
+      "nodes": 77,
+      "edges": 78,
+      "units": 20,
+      "ordered_paths": 214,
+      "source_component": 18
+    },
+    {
+      "id": "2hop__458672_20057",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__458672_20057/artifacts/summarized_graph.graphml",
+      "blob_sha1": "33321465b400e418579d6ddd1b0d8f6544b32498",
+      "nodes": 77,
+      "edges": 58,
+      "units": 20,
+      "ordered_paths": 122,
+      "source_component": 19
+    },
+    {
+      "id": "2hop__46550_85990",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__46550_85990/artifacts/summarized_graph.graphml",
+      "blob_sha1": "feba8a1c8ea7ac682e50378bdf631d4a7f5cee92",
+      "nodes": 50,
+      "edges": 41,
+      "units": 12,
+      "ordered_paths": 100,
+      "source_component": 20
+    },
+    {
+      "id": "2hop__472486_97805",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__472486_97805/artifacts/summarized_graph.graphml",
+      "blob_sha1": "cef1c528b8feb7d52f84df31582691cc69280c92",
+      "nodes": 89,
+      "edges": 82,
+      "units": 20,
+      "ordered_paths": 272,
+      "source_component": 21
+    },
+    {
+      "id": "2hop__50936_90973",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__50936_90973/artifacts/summarized_graph.graphml",
+      "blob_sha1": "c6a6b64e66fbef74da088460d1efc29f1d0076f4",
+      "nodes": 154,
+      "edges": 91,
+      "units": 20,
+      "ordered_paths": 376,
+      "source_component": 22
+    },
+    {
+      "id": "2hop__525242_52835",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__525242_52835/artifacts/summarized_graph.graphml",
+      "blob_sha1": "74e96bee8afda1cfd2a6db10ba1ef024a524ca46",
+      "nodes": 106,
+      "edges": 71,
+      "units": 20,
+      "ordered_paths": 152,
+      "source_component": 23
+    },
+    {
+      "id": "2hop__567471_123283",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__567471_123283/artifacts/summarized_graph.graphml",
+      "blob_sha1": "932aa43d5f4e0167064783aa1c64486e7a79396a",
+      "nodes": 40,
+      "edges": 32,
+      "units": 6,
+      "ordered_paths": 96,
+      "source_component": 24
+    },
+    {
+      "id": "2hop__606439_127399",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__606439_127399/artifacts/summarized_graph.graphml",
+      "blob_sha1": "00caadb5378a3446f12c06b451386f21a1b31823",
+      "nodes": 124,
+      "edges": 67,
+      "units": 20,
+      "ordered_paths": 110,
+      "source_component": 17
+    },
+    {
+      "id": "2hop__632870_22402",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__632870_22402/artifacts/summarized_graph.graphml",
+      "blob_sha1": "f085467f19b8870c2797474a2961036066549bd8",
+      "nodes": 108,
+      "edges": 77,
+      "units": 20,
+      "ordered_paths": 194,
+      "source_component": 25
+    },
+    {
+      "id": "2hop__66_59409",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__66_59409/artifacts/summarized_graph.graphml",
+      "blob_sha1": "efbfda25dfd18031308b03bba382e04757051a75",
+      "nodes": 71,
+      "edges": 51,
+      "units": 15,
+      "ordered_paths": 96,
+      "source_component": 26
+    },
+    {
+      "id": "2hop__6827_79845",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__6827_79845/artifacts/summarized_graph.graphml",
+      "blob_sha1": "7be96ca7f68fb5c5529888bdd9c11e495eb0c7f8",
+      "nodes": 103,
+      "edges": 78,
+      "units": 20,
+      "ordered_paths": 264,
+      "source_component": 27
+    },
+    {
+      "id": "2hop__6870_16335",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__6870_16335/artifacts/summarized_graph.graphml",
+      "blob_sha1": "9e7be8b26ed0af4d84301274f92498788092e288",
+      "nodes": 129,
+      "edges": 85,
+      "units": 20,
+      "ordered_paths": 228,
+      "source_component": 28
+    },
+    {
+      "id": "2hop__704217_82341",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__704217_82341/artifacts/summarized_graph.graphml",
+      "blob_sha1": "0e47e5393392851afef00f89ad64a09fb63c4928",
+      "nodes": 66,
+      "edges": 61,
+      "units": 20,
+      "ordered_paths": 140,
+      "source_component": 5
+    },
+    {
+      "id": "2hop__734057_88628",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__734057_88628/artifacts/summarized_graph.graphml",
+      "blob_sha1": "1615cf436ac0f5dd2ea1dc5549f5a6ae9d7dd9fc",
+      "nodes": 132,
+      "edges": 97,
+      "units": 20,
+      "ordered_paths": 322,
+      "source_component": 29
+    },
+    {
+      "id": "2hop__763840_144857",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__763840_144857/artifacts/summarized_graph.graphml",
+      "blob_sha1": "04c15cbd05e3da76c6189a497052dc21a20dc05c",
+      "nodes": 131,
+      "edges": 99,
+      "units": 20,
+      "ordered_paths": 450,
+      "source_component": 30
+    },
+    {
+      "id": "2hop__808562_72813",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__808562_72813/artifacts/summarized_graph.graphml",
+      "blob_sha1": "59251c10d3cd5aebd45b9fd07f09d56476223a28",
+      "nodes": 25,
+      "edges": 18,
+      "units": 5,
+      "ordered_paths": 48,
+      "source_component": 31
+    },
+    {
+      "id": "2hop__809096_491515",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__809096_491515/artifacts/summarized_graph.graphml",
+      "blob_sha1": "051e163bc64b08e855cc001cd98a7cbe27c92167",
+      "nodes": 118,
+      "edges": 80,
+      "units": 20,
+      "ordered_paths": 176,
+      "source_component": 32
+    },
+    {
+      "id": "2hop__82713_84616",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__82713_84616/artifacts/summarized_graph.graphml",
+      "blob_sha1": "69c8e2941048b3c0bfa735ad197001c2c2bf1e3f",
+      "nodes": 126,
+      "edges": 95,
+      "units": 20,
+      "ordered_paths": 364,
+      "source_component": 33
+    },
+    {
+      "id": "2hop__835710_7298",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__835710_7298/artifacts/summarized_graph.graphml",
+      "blob_sha1": "ff5f484b23a025669daadf349fe1762315e78681",
+      "nodes": 79,
+      "edges": 56,
+      "units": 19,
+      "ordered_paths": 112,
+      "source_component": 34
+    },
+    {
+      "id": "2hop__839126_472799",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__839126_472799/artifacts/summarized_graph.graphml",
+      "blob_sha1": "289406146b3da4ec02986880f4c1dacf68dddb78",
+      "nodes": 107,
+      "edges": 79,
+      "units": 20,
+      "ordered_paths": 214,
+      "source_component": 35
+    },
+    {
+      "id": "2hop__865828_377862",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__865828_377862/artifacts/summarized_graph.graphml",
+      "blob_sha1": "6388b6df50108ee9c9b5de10db36391dbe6899b4",
+      "nodes": 114,
+      "edges": 86,
+      "units": 20,
+      "ordered_paths": 182,
+      "source_component": 7
+    },
+    {
+      "id": "2hop__91248_84207",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__91248_84207/artifacts/summarized_graph.graphml",
+      "blob_sha1": "45d416778ef66c4cc886b73cb745aa6d56da5c7c",
+      "nodes": 99,
+      "edges": 72,
+      "units": 20,
+      "ordered_paths": 156,
+      "source_component": 18
+    },
+    {
+      "id": "2hop__95878_88628",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__95878_88628/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d3eb51683dd1073855aee914f050a34f188ab851",
+      "nodes": 136,
+      "edges": 87,
+      "units": 20,
+      "ordered_paths": 266,
+      "source_component": 29
+    },
+    {
+      "id": "2hop__96414_47902",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/2hop__96414_47902/artifacts/summarized_graph.graphml",
+      "blob_sha1": "e7e2fb75291c997b2021fe140e10bd0cd2214450",
+      "nodes": 75,
+      "edges": 63,
+      "units": 20,
+      "ordered_paths": 194,
+      "source_component": 3
+    },
+    {
+      "id": "3hop1__106864_160713_77246",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__106864_160713_77246/artifacts/summarized_graph.graphml",
+      "blob_sha1": "b7e84e12db3fb65be911c3e59071f76a27b69202",
+      "nodes": 127,
+      "edges": 78,
+      "units": 20,
+      "ordered_paths": 134,
+      "source_component": 36
+    },
+    {
+      "id": "3hop1__132968_40769_64047",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__132968_40769_64047/artifacts/summarized_graph.graphml",
+      "blob_sha1": "b66648a7e10f30160d0e45dee3eb32f5a63c7b1b",
+      "nodes": 73,
+      "edges": 53,
+      "units": 16,
+      "ordered_paths": 104,
+      "source_component": 10
+    },
+    {
+      "id": "3hop1__133264_40769_64047",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__133264_40769_64047/artifacts/summarized_graph.graphml",
+      "blob_sha1": "4d495026c8c64a3e26934f51d06bdf940cfd0375",
+      "nodes": 96,
+      "edges": 63,
+      "units": 20,
+      "ordered_paths": 114,
+      "source_component": 10
+    },
+    {
+      "id": "3hop1__136016_87694_64412",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__136016_87694_64412/artifacts/summarized_graph.graphml",
+      "blob_sha1": "15929cb725eac9c00916023c2eb0e36da1e7e0c5",
+      "nodes": 112,
+      "edges": 73,
+      "units": 20,
+      "ordered_paths": 154,
+      "source_component": 37
+    },
+    {
+      "id": "3hop1__145427_106426_77199",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__145427_106426_77199/artifacts/summarized_graph.graphml",
+      "blob_sha1": "50a511629c07fe16f372a908a5adb78d21d806a7",
+      "nodes": 107,
+      "edges": 86,
+      "units": 20,
+      "ordered_paths": 240,
+      "source_component": 38
+    },
+    {
+      "id": "3hop1__178435_547811_41132",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__178435_547811_41132/artifacts/summarized_graph.graphml",
+      "blob_sha1": "3188b95f390a990fc7bb01ffb739690e877b0af3",
+      "nodes": 100,
+      "edges": 77,
+      "units": 19,
+      "ordered_paths": 188,
+      "source_component": 39
+    },
+    {
+      "id": "3hop1__241085_42197_18397",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__241085_42197_18397/artifacts/summarized_graph.graphml",
+      "blob_sha1": "778c3dd1afc99358d68c9ac4f62f8f07cf977d6f",
+      "nodes": 117,
+      "edges": 80,
+      "units": 20,
+      "ordered_paths": 148,
+      "source_component": 40
+    },
+    {
+      "id": "3hop1__24980_42197_18397",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__24980_42197_18397/artifacts/summarized_graph.graphml",
+      "blob_sha1": "0a531ec9a1b803a7d62b009bca44bfc140d0b3eb",
+      "nodes": 117,
+      "edges": 81,
+      "units": 20,
+      "ordered_paths": 146,
+      "source_component": 40
+    },
+    {
+      "id": "3hop1__268450_503371_21711",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__268450_503371_21711/artifacts/summarized_graph.graphml",
+      "blob_sha1": "1f15a3557c35ea30f51736fc9831feae5e43725f",
+      "nodes": 120,
+      "edges": 80,
+      "units": 20,
+      "ordered_paths": 166,
+      "source_component": 7
+    },
+    {
+      "id": "3hop1__379315_160713_77246",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__379315_160713_77246/artifacts/summarized_graph.graphml",
+      "blob_sha1": "8ee8cb7b02d2e607f3f28feb1521e658c767fa5a",
+      "nodes": 119,
+      "edges": 79,
+      "units": 20,
+      "ordered_paths": 132,
+      "source_component": 36
+    },
+    {
+      "id": "3hop1__409517_547811_41132",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__409517_547811_41132/artifacts/summarized_graph.graphml",
+      "blob_sha1": "b333c414b3666433530d8365d02a793fa64c08c6",
+      "nodes": 94,
+      "edges": 68,
+      "units": 20,
+      "ordered_paths": 158,
+      "source_component": 39
+    },
+    {
+      "id": "3hop1__586087_339990_54675",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__586087_339990_54675/artifacts/summarized_graph.graphml",
+      "blob_sha1": "896b247b2694b344bb2468fa9e7a7e7f4595fdec",
+      "nodes": 140,
+      "edges": 99,
+      "units": 20,
+      "ordered_paths": 248,
+      "source_component": 7
+    },
+    {
+      "id": "3hop1__602329_792411_51423",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__602329_792411_51423/artifacts/summarized_graph.graphml",
+      "blob_sha1": "326234d54e794c903c8f936fdad90aef07c4a4e8",
+      "nodes": 108,
+      "edges": 75,
+      "units": 20,
+      "ordered_paths": 200,
+      "source_component": 39
+    },
+    {
+      "id": "3hop1__603558_87694_64412",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__603558_87694_64412/artifacts/summarized_graph.graphml",
+      "blob_sha1": "eeae8c99621a59a301e554fd9f8ff53da136e1dd",
+      "nodes": 108,
+      "edges": 76,
+      "units": 20,
+      "ordered_paths": 164,
+      "source_component": 37
+    },
+    {
+      "id": "3hop1__617062_127905_87812",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__617062_127905_87812/artifacts/summarized_graph.graphml",
+      "blob_sha1": "370a953ab79062c4c163c2cd3d4ec52c0bac870d",
+      "nodes": 125,
+      "edges": 97,
+      "units": 20,
+      "ordered_paths": 348,
+      "source_component": 41
+    },
+    {
+      "id": "3hop1__622145_42197_18397",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__622145_42197_18397/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d1002508f269c13c7d6efd94a5c771f48b1e9e1d",
+      "nodes": 121,
+      "edges": 84,
+      "units": 20,
+      "ordered_paths": 168,
+      "source_component": 40
+    },
+    {
+      "id": "3hop1__622497_160088_821792",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__622497_160088_821792/artifacts/summarized_graph.graphml",
+      "blob_sha1": "7bed64e72cc5e9f58ed902e4e39c220abc23988c",
+      "nodes": 118,
+      "edges": 83,
+      "units": 20,
+      "ordered_paths": 286,
+      "source_component": 42
+    },
+    {
+      "id": "3hop1__654651_55349_651302",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__654651_55349_651302/artifacts/summarized_graph.graphml",
+      "blob_sha1": "639899e91fc5daf916a066dc9153308fe9011e10",
+      "nodes": 148,
+      "edges": 89,
+      "units": 20,
+      "ordered_paths": 374,
+      "source_component": 22
+    },
+    {
+      "id": "3hop1__68732_39743_24526",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__68732_39743_24526/artifacts/summarized_graph.graphml",
+      "blob_sha1": "c02c727d788b0fdb9edae3e464d2e22105e313a7",
+      "nodes": 116,
+      "edges": 77,
+      "units": 20,
+      "ordered_paths": 148,
+      "source_component": 36
+    },
+    {
+      "id": "3hop1__857_846_7846",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__857_846_7846/artifacts/summarized_graph.graphml",
+      "blob_sha1": "0f460b88d6f764536b05d4898af0a4e50fbf20c8",
+      "nodes": 113,
+      "edges": 77,
+      "units": 20,
+      "ordered_paths": 194,
+      "source_component": 43
+    },
+    {
+      "id": "3hop1__90327_78276_68042",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop1__90327_78276_68042/artifacts/summarized_graph.graphml",
+      "blob_sha1": "9306c8dc4a31f351b68e3b4a4525ff30e05a90b0",
+      "nodes": 121,
+      "edges": 88,
+      "units": 20,
+      "ordered_paths": 240,
+      "source_component": 20
+    },
+    {
+      "id": "3hop2__132957_133292_40768",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__132957_133292_40768/artifacts/summarized_graph.graphml",
+      "blob_sha1": "70b3f5cbad68169ce327ca9ae3d2117ee9b14a3f",
+      "nodes": 105,
+      "edges": 85,
+      "units": 20,
+      "ordered_paths": 322,
+      "source_component": 10
+    },
+    {
+      "id": "3hop2__230_89048_66294",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__230_89048_66294/artifacts/summarized_graph.graphml",
+      "blob_sha1": "61a779b0f19c95a84a120daad2f422b802d2428a",
+      "nodes": 125,
+      "edges": 72,
+      "units": 18,
+      "ordered_paths": 174,
+      "source_component": 17
+    },
+    {
+      "id": "3hop2__304722_591230_63959",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__304722_591230_63959/artifacts/summarized_graph.graphml",
+      "blob_sha1": "f0a0316295ea0eab4f7c7a8de582d9a85e274578",
+      "nodes": 111,
+      "edges": 86,
+      "units": 20,
+      "ordered_paths": 270,
+      "source_component": 41
+    },
+    {
+      "id": "3hop2__565959_223623_162182",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__565959_223623_162182/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d88ce7d89be0ef2a9c32f99be974f3119383c794",
+      "nodes": 101,
+      "edges": 81,
+      "units": 20,
+      "ordered_paths": 200,
+      "source_component": 36
+    },
+    {
+      "id": "3hop2__79512_16214_84681",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__79512_16214_84681/artifacts/summarized_graph.graphml",
+      "blob_sha1": "843d0b580f764c5315e1a6f5ddd2caaada6e3097",
+      "nodes": 114,
+      "edges": 84,
+      "units": 20,
+      "ordered_paths": 256,
+      "source_component": 44
+    },
+    {
+      "id": "3hop2__87184_38738_76291",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__87184_38738_76291/artifacts/summarized_graph.graphml",
+      "blob_sha1": "eef74ca29c66f4626fe60aa20ac1167dd8dc0353",
+      "nodes": 92,
+      "edges": 65,
+      "units": 20,
+      "ordered_paths": 140,
+      "source_component": 20
+    },
+    {
+      "id": "3hop2__87184_90327_76291",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__87184_90327_76291/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d100cf7f63588f1a82f616d1a6ea54a6174181cd",
+      "nodes": 64,
+      "edges": 50,
+      "units": 12,
+      "ordered_paths": 120,
+      "source_component": 20
+    },
+    {
+      "id": "3hop2__92991_89854_76291",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/3hop2__92991_89854_76291/artifacts/summarized_graph.graphml",
+      "blob_sha1": "6b8b4e11dcc19db57441abe27faeb39bd857e4c4",
+      "nodes": 77,
+      "edges": 73,
+      "units": 20,
+      "ordered_paths": 194,
+      "source_component": 20
+    },
+    {
+      "id": "4hop1__151650_5274_458768_33633",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__151650_5274_458768_33633/artifacts/summarized_graph.graphml",
+      "blob_sha1": "3b910a9b3b7346625022ed766a7fc8a53ad799ec",
+      "nodes": 129,
+      "edges": 95,
+      "units": 20,
+      "ordered_paths": 312,
+      "source_component": 36
+    },
+    {
+      "id": "4hop1__166471_49925_13759_736921",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__166471_49925_13759_736921/artifacts/summarized_graph.graphml",
+      "blob_sha1": "3b27522e3a801fbfc6534b165b0d1066ef6ee215",
+      "nodes": 108,
+      "edges": 83,
+      "units": 20,
+      "ordered_paths": 226,
+      "source_component": 7
+    },
+    {
+      "id": "4hop1__567737_141375_458768_33633",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__567737_141375_458768_33633/artifacts/summarized_graph.graphml",
+      "blob_sha1": "06107a974e05f5ee8c77f6249474f184524df074",
+      "nodes": 50,
+      "edges": 34,
+      "units": 10,
+      "ordered_paths": 82,
+      "source_component": 45
+    },
+    {
+      "id": "4hop1__726391_153080_33952_33939",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__726391_153080_33952_33939/artifacts/summarized_graph.graphml",
+      "blob_sha1": "62bc5d4420a77824522b44921db64bd2b5621af9",
+      "nodes": 94,
+      "edges": 81,
+      "units": 20,
+      "ordered_paths": 344,
+      "source_component": 5
+    },
+    {
+      "id": "4hop1__726391_153080_33952_34053",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__726391_153080_33952_34053/artifacts/summarized_graph.graphml",
+      "blob_sha1": "dec30923f852c8adcd96989a51dc7690fa24f148",
+      "nodes": 95,
+      "edges": 78,
+      "units": 20,
+      "ordered_paths": 286,
+      "source_component": 5
+    },
+    {
+      "id": "4hop1__813171_153080_33897_81096",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__813171_153080_33897_81096/artifacts/summarized_graph.graphml",
+      "blob_sha1": "e262f276483429db9103399792a9052d52cfa75f",
+      "nodes": 89,
+      "edges": 59,
+      "units": 20,
+      "ordered_paths": 154,
+      "source_component": 5
+    },
+    {
+      "id": "4hop1__88342_49853_128008_46748",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop1__88342_49853_128008_46748/artifacts/summarized_graph.graphml",
+      "blob_sha1": "bbba7d518ebeed55275ed9daa247d40ebf2a94de",
+      "nodes": 100,
+      "edges": 68,
+      "units": 19,
+      "ordered_paths": 140,
+      "source_component": 46
+    },
+    {
+      "id": "4hop2__103790_14670_8987_8529",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop2__103790_14670_8987_8529/artifacts/summarized_graph.graphml",
+      "blob_sha1": "1cb807fa75dae53d8d4a2457c19fadac7c85da24",
+      "nodes": 108,
+      "edges": 74,
+      "units": 20,
+      "ordered_paths": 188,
+      "source_component": 40
+    },
+    {
+      "id": "4hop2__161602_474028_88460_18966",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop2__161602_474028_88460_18966/artifacts/summarized_graph.graphml",
+      "blob_sha1": "dc9cdb326f05e742efaeecda6d5551ca6e4bc782",
+      "nodes": 129,
+      "edges": 95,
+      "units": 20,
+      "ordered_paths": 312,
+      "source_component": 36
+    },
+    {
+      "id": "4hop3__316459_41402_145282_13584",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__316459_41402_145282_13584/artifacts/summarized_graph.graphml",
+      "blob_sha1": "eb54478dfc8a7c33a8a11b74eea308f878375c3d",
+      "nodes": 86,
+      "edges": 69,
+      "units": 20,
+      "ordered_paths": 132,
+      "source_component": 7
+    },
+    {
+      "id": "4hop3__373866_5189_38229_86687",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__373866_5189_38229_86687/artifacts/summarized_graph.graphml",
+      "blob_sha1": "4db831a75341fd898d18aaad4663f827bbd8245e",
+      "nodes": 110,
+      "edges": 76,
+      "units": 20,
+      "ordered_paths": 144,
+      "source_component": 40
+    },
+    {
+      "id": "4hop3__524186_219173_548463_72134",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__524186_219173_548463_72134/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d96a1291a5e92955e2e289ae8c6f095393f8e5a9",
+      "nodes": 92,
+      "edges": 67,
+      "units": 19,
+      "ordered_paths": 180,
+      "source_component": 47
+    },
+    {
+      "id": "4hop3__547073_88460_30152_20999",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__547073_88460_30152_20999/artifacts/summarized_graph.graphml",
+      "blob_sha1": "2e856c7c0b07d3c8686abfb94d515291c95be448",
+      "nodes": 59,
+      "edges": 51,
+      "units": 10,
+      "ordered_paths": 184,
+      "source_component": 36
+    },
+    {
+      "id": "4hop3__668721_132409_371500_35031",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__668721_132409_371500_35031/artifacts/summarized_graph.graphml",
+      "blob_sha1": "d29ebab807b631ce50ab4d1c8ff976ca761da1e3",
+      "nodes": 99,
+      "edges": 58,
+      "units": 14,
+      "ordered_paths": 134,
+      "source_component": 5
+    },
+    {
+      "id": "4hop3__673447_132409_145082_35031",
+      "path": "GraphRag_musique_and_hotspot/ragtest_musique/output/4hop3__673447_132409_145082_35031/artifacts/summarized_graph.graphml",
+      "blob_sha1": "4a4eda723588e7de93cd3c657546ceeb9b1b1cfa",
+      "nodes": 120,
+      "edges": 93,
+      "units": 20,
+      "ordered_paths": 348,
+      "source_component": 5
+    }
+  ]
+}

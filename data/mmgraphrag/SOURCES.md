@@ -1,0 +1,9 @@
+# MMGraphRAG · Dice Loss
+
+Числовая переработка [готовой GraphML-выгрузки MMGraphRAG](https://github.com/wanxueyao/MMGraphRAG/blob/ec0065d2e026e42c797b42723b1fffd0347a82c4/examples/example_working/graph_chunk_entity_relation.graphml), Git blob SHA-1 `8a42b01d0a7bdf03305029314f7b82b5873ed09f`. Это отдельная мультимодальная реализация GraphRAG, отличная от Microsoft GraphRAG. В [индексе исходных документов](https://github.com/wanxueyao/MMGraphRAG/blob/ec0065d2e026e42c797b42723b1fffd0347a82c4/examples/example_working/kv_store_full_docs.json) одна научная статья — Xiaoya Li, Xiaofei Sun, Yuxian Meng, Junjun Liang, Fei Wu, Jiwei Li. [Dice Loss for Data-imbalanced NLP Tasks](https://aclanthology.org/2020.acl-main.45/), ACL 2020, DOI 10.18653/v1/2020.acl-main.45.
+
+Источник проекта — [wanxueyao/MMGraphRAG](https://github.com/wanxueyao/MMGraphRAG/blob/ec0065d2e026e42c797b42723b1fffd0347a82c4/LICENSE), [Apache License 2.0](LICENSE). В этой производной версии заменены имена и идентификаторы фрагментов, отброшены описания, сохранена только числовая структура. Текст статьи и PDF не включены.
+
+В `entities.json` строки хранят порядковый номер вершины, тип (0 UNKNOWN, 1 PERSON, 2 GEO, 3 EVENT, 4 ORGANIZATION, 5 CONCEPT, 6 TABLE) и номера фрагментов. В `relationships.json` строки хранят два номера вершин, исходный вес и номера фрагментов. Нумерацию с нуля задаёт лексикографическая сортировка ID. Для каждого поля source_id список ID получается разделением по `<SEP>`. Всего 16 фрагментов. В GraphML 415 вершин, из них 186 изолированных. Проекция по рёбрам содержит 229 вершин, 214 неориентированных связей без петель, 42 компоненты и 148 мостов. Четыре связи имеют исходный вес ноль. В невзвешенной проекции им, как и остальным, соответствует одно ребро. Разметки истинности связей нет.
+
+Для проверки скачайте исходный GraphML и запустите в папке со скриптом `python project.py путь_к_файлу/graph_chunk_entity_relation.graphml --check` с установленным NetworkX.
