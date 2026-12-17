@@ -1,5 +1,7 @@
 # RicciGuard · LaTeX для SAPFIR
 
+[Открыть статью в PDF](RicciGuard_SAPFIR.pdf)
+
 Англоязычный черновик по результатам v0.4.0. Сохранены десять разделов исходного шаблона SAPFIR AI Intensive. В поле автора указано название проекта. Перед подачей впишите согласованный состав команды и аффилиации в `main.tex`.
 
 ## Сборка
@@ -15,7 +17,7 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-Результат — `main.pdf`. При использовании TeX Live установите пакеты для Latin Modern, TikZ, microtype, titlesec, fancyhdr и книжных таблиц.
+После сборки проверьте `main.pdf`. При изменении статьи обновляйте `RicciGuard_SAPFIR.pdf` в этой папке вместе с исходниками. Для Overleaf готовый PDF можно исключить из ZIP. При использовании TeX Live установите пакеты для Latin Modern, TikZ, microtype, titlesec, fancyhdr и книжных таблиц.
 
 ## Редактирование
 

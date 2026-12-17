@@ -1,6 +1,6 @@
 # RicciGuard · SAPFIR v0.4.0
 
-[Статья для SAPFIR](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
+[Статья в PDF](paper/RicciGuard_SAPFIR.pdf) · [Исходники статьи](paper/) · [Сборка LaTeX](paper/README.md) · [Результаты экспериментов](results/)
 
 Можно ли разрезать подброшенную связь в графе фактов и сохранить оба шага, нужных для ответа?
 
