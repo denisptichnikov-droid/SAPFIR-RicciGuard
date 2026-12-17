@@ -1,0 +1,80 @@
+% Alternative 3 for SAPFIR. Run XeLaTeX twice from presentation/.
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage{xcolor,tikz}
+\input{sapfir}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={RicciGuard: как защитить цепочки фактов в GraphRAG},pdfauthor={SAPFIR, стол 8}}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{rust}{HTML}{AD451A}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{muted}{HTML}{435D72}
+\definecolor{faint}{HTML}{E8EFF2}
+\newcommand{\Head}[4]{\Field{#1}{#2}{#3}{\Size{20}{24}\bfseries #4}}
+\newcommand{\Body}[4]{\Field{#1}{#2}{#3}{\Size{17}{21}#4}}
+\newcommand{\Small}[4]{\Field{#1}{#2}{#3}{\Size{14}{17}\color{muted}#4}}
+\makeatletter\let\inputrows\@@input\makeatother
+\begin{document}
+\color{ink}
+\begin{Slide}{{\Size{29}{34}RicciGuard: как защитить цепочки фактов в GraphRAG}}
+  \Field{43.2}{96}{875}{\Size{15.8}{20}\color{muted}Стол №\,8\enspace ·\enspace Денис Широков, Wang Siren, Денис Птичников, Иван Дорофеев, Антон Гайворонский}
+  \SectionAt{43.2}{158}{406}{Проблема}{
+  В GraphRAG сообщества помогают собирать факты для сводок. Одна ложная связь может добавить второй путь к другому ответу. При разрезе легко потерять и верный путь.}
+  \SectionAt{493}{158}{421}{Как измерить защиту}{
+  Засчитываем успех, когда обе опорные связи остаются в одном сообществе, а концы вставки оказываются в разных. Отдельно проверяем точность на всех вопросах.}
+  \SectionAt{43.2}{338}{406}{Гипотеза}{
+  Если перед запуском Leiden отфильтровать 5\% связей по геометрии Риччи, мы сохраним больше верных ответов после вставок и ограничим потери на чистых данных.}
+  \SectionAt{493}{338}{421}{Научный вклад}{
+  Разложили результат на вклад числа групп и потери при разрезе. Для каждого гибрида проверили, сколько даёт прямой разрез при том же числе групп.}
+\end{Slide}
+
+\begin{Slide}{Как мы проверяли гибрид с Leiden}
+  \Head{43.2}{116}{410}{Поток Риччи и хирургия}
+  \put(37,-269){\includegraphics[width=408bp]{figures/ni-before.png}}
+  \put(37,-424){\includegraphics[width=408bp]{figures/ni-after.png}}
+  \Small{43.2}{454}{409}{Поверхность и сеть до и после хирургии.\\
+  \href{https://doi.org/10.1038/s41598-019-46380-9}{Ni и др., Scientific Reports, 2019, рис.~1,}\\
+  фрагменты a, a$'$, c, c$'$. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+  \Head{473}{116}{444}{Два способа выбрать связи}
+  \Body{473}{146}{444}{Поток Риччи десять раз меняет длины рёбер. Убираем самые длинные. Во втором варианте сравниваем блуждания из концов ребра через 16 шагов и убираем связи с низкой кривизной $\kappa_{16}$.}
+  \Head{473}{274}{444}{Что даёт именно Leiden}
+  \Body{473}{303}{444}{На временно разреженном графе запускаем Leiden. Сравниваем с обычным Leiden и с прямым разрезом до того же числа групп, что у гибрида.}
+  \Head{473}{399}{444}{Данные и роль ИИ}
+  \Body{473}{428}{444}{144 серии на графах фактов, 106 вопросов HotpotQA и граф из репозитория Microsoft. ИИ помог с поиском данных, кодом и тестами.}
+\end{Slide}
+
+\begin{Slide}{Отсечь вставку и сохранить ответ удаётся не всегда}
+  \Head{43.2}{111}{438}{Граф Microsoft GraphRAG}
+  \Small{43.2}{139}{446}{«Рождественская песнь» Диккенса, 240 вставок.\\Полная длина полосы показывает число отсечений.}
+  \put(43.2,-182){\makebox(0,0)[lt]{%
+  \begin{tikzpicture}[x=1bp,y=-1bp,font=\Size{15}{18}]
+  \path[use as bounding box] (0,0) rectangle (432,183);
+  \fill[teal] (0,1) rectangle (12,13);
+  \node[anchor=west,inner sep=0pt] at (18,7) {Опоры целы};
+  \fill[rust] (156,1) rectangle (168,13);
+  \node[anchor=west,inner sep=0pt] at (174,7) {Цепочка разорвана};
+  \foreach \lab/\ok/\lost/\total/\y in {Leiden/57/45/102/48,Flow + Leiden/55/50/105/99,$\kappa_{16}$ + Leiden/64/59/123/150}{
+    \node[anchor=west,inner sep=0pt] at (0,\y) {\lab};
+    \fill[teal] (116,\y-15) rectangle (116+2.17*\ok,\y+15);
+    \fill[rust] (116+2.17*\ok,\y-15) rectangle (116+2.17*\total,\y+15);
+    \node[text=white,font=\Size{16}{18}\bfseries] at (116+1.085*\ok,\y) {\ok};
+    \node[text=white,font=\Size{16}{18}\bfseries] at (116+2.17*\ok+1.085*\lost,\y) {\lost};
+    \node[anchor=west,font=\Size{16}{19}\bfseries] at (120+2.17*\total,\y) {\total};}
+  \end{tikzpicture}}}
+  \Body{43.2}{392}{431}{С $\kappa_{16}$ отсекли на \textbf{21} вставку больше. Совместных успехов прибавилось только \textbf{7} из 240. Это +2,92~п.п. с 95\%-м интервалом от −0,42 до +7,08.}
+  \Head{498}{111}{423}{10 наборов серий на графах фактов}
+  \Small{498}{139}{421}{В первых трёх столбцах с числами считаем прирост к Leiden, если весь 95\%-й интервал выше нуля.}
+  \put(498,-180){\makebox(0,0)[lt]{%
+  \Size{15}{19}\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.45}
+  \begin{tabular*}{416bp}{@{\extracolsep{\fill}}lrrrr}
+  \toprule
+  Фильтр & Цели & Опоры и разрез & Все & Прошли\\
+  \midrule
+  \inputrows figures/surgery_effect.tex
+  \bottomrule
+  \end{tabular*}}}
+  \Small{498}{297}{422}{«Цели» — верные ответы на атакованные вопросы, «Все» — на все вопросы после вставок. «Прошли» — выполнены все три критерия ниже.}
+  \Head{498}{377}{423}{Что считали улучшением}
+  \Body{498}{406}{419}{По нижней границе интервала требовали рост на целях, потери до 1~п.п. в целом и до 5~п.п. на чистом графе. Оба гибрида не прошли. Генерацию не проверяли.}
+\end{Slide}
+\end{document}

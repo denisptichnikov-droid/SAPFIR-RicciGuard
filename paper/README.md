@@ -1,5 +1,22 @@
 # RicciGuard · LaTeX для SAPFIR
 
+## Альтернативная статья для защиты
+
+[Статья о фильтре перед Leiden](RicciGuard_Surgery_Paper.pdf) · [Исходник](RicciGuard_Surgery_Paper.tex) · [Слайды](../presentation/RicciGuard_Surgery.pdf) · [Сравнение вариантов](../presentation/COMPARE.md)
+
+Четыре страницы на английском. В разделе 4 выведено тождество для совместных успехов. В таблицах 1 и 2 проверены обычный Leiden, прямой разрез при числе групп гибрида, случайный фильтр и полная вариация. Таблица 3 показывает результаты на графе Microsoft. Авторы обозначены как RicciGuard team, Table 8. Состав команды указан на слайдах.
+
+Из корня проекта `python surgery_tables.py --check` сверяет три таблицы и диаграмму с данными, а `python surgery_tables.py` обновляет их. Для Overleaf выберите основным файлом `RicciGuard_Surgery_Paper.tex` и компилятор pdfLaTeX. Локальная сборка из каталога `paper/` выполняется так
+
+```bash
+pdflatex -no-shell-escape -halt-on-error RicciGuard_Surgery_Paper.tex
+bibtex RicciGuard_Surgery_Paper
+pdflatex -no-shell-escape -halt-on-error RicciGuard_Surgery_Paper.tex
+pdflatex -no-shell-escape -halt-on-error RicciGuard_Surgery_Paper.tex
+```
+
+## Статья v0.4.0
+
 [Открыть статью в PDF](RicciGuard_SAPFIR.pdf)
 
 Статья на английском по результатам v0.4.0. Сохранены десять разделов исходного шаблона SAPFIR AI Intensive. В поле автора указано название проекта. Перед подачей впишите согласованный состав команды и аффилиации в `main.tex`.
