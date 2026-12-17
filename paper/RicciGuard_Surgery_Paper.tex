@@ -1,0 +1,183 @@
+% Adapted from the SAPFIR AI Intensive Day 2 template.
+% Compile from this directory using pdfLaTeX and BibTeX.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=19mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
+\usepackage{xcolor,tikz,fancyhdr,microtype}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\makeatletter
+\let\inputrows\@@input
+\makeatother
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{1B3348}
+\definecolor{teal}{HTML}{006F68}
+\definecolor{rust}{HTML}{AD451A}
+\definecolor{grid}{HTML}{D6DFE4}
+\definecolor{muted}{HTML}{455E70}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=ink,
+ pdftitle={RicciGuard: protecting evidence before community detection},
+ pdfauthor={RicciGuard project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.13}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}SAPFIR \enspace / \enspace RicciGuard}
+\fancyhead[R]{\small\sffamily\color{muted}Hybrid indexing study}
+\fancyfoot[R]{\sffamily\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\repo}{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard}
+\newcommand{\snapshot}{\repo/tree/434f40bc2559da047a7ac6ba83ec26860b627065}
+\newcommand{\kmain}{\ensuremath{\kappa_{16}}}
+\newcommand{\point}[1]{\textbf{\color{ink}#1}\enspace}
+
+\newcommand{\tabtitle}[1]{\par\medskip{\small\textbf{\color{ink}#1}}\par\smallskip}
+\title{\vspace{-1.2cm}\color{ink}\bfseries RicciGuard: does filtering before Leiden\\protect evidence in GraphRAG?}
+\author{RicciGuard team, Table 8\\\small SAPFIR AI Intensive}
+\date{\small 17 December 2026}
+\begin{document}
+\maketitle\vspace{-5mm}
+\begin{abstract}
+A graph filter can separate an inserted link and still break the path that supports the answer. We evaluate two ways to rank edges before Leiden clustering, classical Ricci flow and multistep Ollivier--Ricci curvature. Across 144 runs on fact graphs, neither 5\% filter met all three accuracy requirements on any of ten evaluation panels. We derive an exact count of joint successes and verify it on 1,296 partitions. On a graph distributed with Microsoft GraphRAG, the multistep filter separated 123 of 240 inserted edges versus 102 for Leiden. Requiring the original path to survive reduced the difference to seven cases, or 2.92 percentage points with a paired 95\% interval of $[-0.42,7.08]$. The experiment measures structural access to evidence. It leaves generated answer quality open.
+\end{abstract}
+
+\section{Introduction}
+
+A question about the region of a country can be answered by following two relations, from country to subregion and from subregion to region. Adding a competing first relation can create a second answer. At indexing time one could suppress suspicious links before building communities, while leaving the source documents intact. The risk is that changing communities also separates the facts needed for the original answer.
+
+\point{Hypothesis.}Filtering the 5\% highest-scoring edges before running Leiden increases correct answers on edited targets while keeping accuracy loss below prespecified tolerances on all queries after editing and on clean data. We use criteria from the \href{\repo/pull/1\#issuecomment-7802313955}{team discussion}. Earlier experiments informed the choice of filters and budget, so this is an exploratory evaluation.
+
+\point{Contribution.}We follow the same edits from separation to joint preservation and then to a symbolic answer. We isolate the effect of the number of groups with a matched direct cut. A counting identity makes the trade-off explicit for any connected partition with one distinct inserted edge per target.
+
+\section{Related Work}
+
+Leiden constructs communities by optimizing a quality function~\cite{leiden}. Ni et al.~\cite{ni} vary graph distances using Ricci flow. Paulin~\cite{paulin} studies coarse curvature over multiple steps, and Gosztolai and Arnaudon~\cite{dynamical} analyze the role of diffusion time. These geometric tools predate this study. BadGraph~\cite{badgraph} documents failures of evidence access under poisoning. HoG-GRAG~\cite{hog} examines retrieved evidence hop by hop. Its detection rate concerns questions, whereas our separation rate counts edges. A direct performance comparison would require common inputs and units.
+
+\section{Data and research materials}
+
+\point{Fact graphs.}We use two slices of 2WikiMultiHopQA~\cite{twowiki}, a country and border graph, Royal92 genealogy, OpenFootball 2018 and a Nobel Prize graph. The \href{\snapshot/data}{source notes and projections} specify their construction. Six main panels cover these graphs. Four additional panels reuse the original Geo and 2Wiki injections and two 2Wiki expansions with shared entities. Repeated panels share questions. The ten panels do not represent ten independent corpora.
+
+\point{Documents.}We also use a \href{https://github.com/microsoft/graphrag/tree/9f837908c0cac04e3673f52db5f64800ac1cadb9/tests/verbs/data}{Microsoft GraphRAG test graph} from Dickens's \emph{A Christmas Carol} and 106 HotpotQA document sets~\cite{hotpot}. These measure access to evidence separately from fact queries.
+
+\point{Microsoft graph.}We projected 978 relationship records onto 935 undirected edges over 560 vertices. Each of 12 runs sampled 20 two-edge paths whose edges share a source text unit. We connected the first vertex to a non-neighbor in the same component, matching the intermediate vertex's type and requiring disjoint recorded source sets for the new endpoints. These are structural perturbations. No claim about the book's contents is inferred from absence of a shared source.
+
+\point{HotpotQA.}Within each question we inserted the same distractor link into three ten-document graphs built from TF--IDF on text prefixes with one, two or three nearest neighbors.
+
+\clearpage
+\section{Methodology}
+\subsection{Two filters before community detection}
+
+Project the observed triples onto a simple, undirected graph. For the \textbf{flow} score set all lengths to one. In iteration $j$, let $d_j$ be shortest-path distance under the current lengths. Place half of $\mu_x^j$ at $x$ and distribute the rest among its neighbors with weights proportional to $\exp(-(\ell^j_{xy})^2)$. With $W_1$ the minimum transport cost, compute
+\[
+  \kappa_j(x,y)=1-\frac{W_{1,d_j}(\mu_x^j,\mu_y^j)}{d_j(x,y)},
+  \qquad \widetilde\ell^{j+1}_{xy}=\max\{\varepsilon,\ell^j_{xy}(1-\kappa_j(x,y))\}.
+\]
+Normalize each component to mean length one, retaining unit length for an isolated pair. Rank by decreasing length after ten updates. The numerical floor $\varepsilon$ is specified in \href{\repo/blob/434f40bc2559da047a7ac6ba83ec26860b627065/ricciguard.py}{the implementation}.
+
+The \textbf{multistep} score uses a fixed unit metric $d$ and the transition matrix $P=(I+D^{-1}A)/2$ on each nontrivial component, with adjacency $A$ and degree matrix $D$. On an edge, the score is
+\[
+ 1-\kappa_{16}(x,y)=W_{1,d}(\delta_xP^{16},\delta_yP^{16}).
+\]
+Here the walk takes 16 steps without any length updates. We control for diffusion alone with total variation on these same distributions. The second control uses a random ordering.
+
+\point{Indexing rule.}Remove $\operatorname{round}(0.05m)$ highest-scoring links from a working copy, breaking ties by vertex IDs. Run unweighted Leiden with modularity, resolution one and $\theta=0.01$. Restore every original typed fact internal to a group. An edge removed temporarily can therefore reappear. For each hybrid, also cut the unfiltered graph directly by the same ranking to the hybrid's own group count $K$. The direct cut follows the existing benchmark convention of rounding scores to 12 decimal places. Compute $K$ separately on clean and edited inputs.
+
+\subsection{An exact count of joint successes}
+
+Let the edited graph have $n$ vertices and $m$ edges. Each target has a designated two-edge support path and a distinct inserted edge. For a partition into $K$ connected groups let $b$ count original edges between groups, $r$ count internal edges beyond a spanning forest of the groups, and $D_{\rm lost}$ count separated insertions whose designated path is broken. Let $S$ count all separated insertions. Then the joint success count is
+\begin{equation}
+ \boxed{J=S-D_{\rm lost}=m-n+K-b-r-D_{\rm lost}.}
+ \label{eq:identity}
+\end{equation}
+\textit{Proof.} Connected groups contain a spanning forest with $n-K$ edges. Hence the groups retain $n-K+r$ internal edges. Of the remaining $m-n+K-r$ edges, exactly $b$ were present before insertion. Subtract the broken-support cases among the separated insertions. \hfill$\square$
+
+Consequently $J\le m-n+K$. For two partitions of the same graph, $\Delta J=\Delta K-\Delta b-\Delta r-\Delta D_{\rm lost}$. At equal $K$ the first term vanishes. We checked connectivity and counted all terms independently on every edited fact partition. The identity describes counts, without attributing causality.
+
+\subsection{Role of AI}
+
+AI assistants helped find data, implement checks, analyze paired observations and prepare this paper. No language model answered the benchmark questions or judged the outcomes.
+
+\section{Experimental setup}
+
+Each Geo and 2Wiki panel uses 16 runs of 48 insertions. The repeat panels exclude previously injected links. The four transfer panels use 12 runs each, cyclically reassigning intermediate vertices in triples to reduce degree cues. A target succeeds only if the reachable answer set equals the correct singleton. A conflict or missing path earns zero. We measure joint success independently of answer correctness. We resample complete paired runs 10,000 times with seed 41312, using ratios of summed counts. Intervals are conditional on the graphs and unadjusted for multiple comparisons.
+
+\clearpage
+\section{Results}
+
+\point{What counts as an improvement?}Relative to ordinary Leiden, require the lower paired 95\% bound to exceed zero on targets, reach at least $-1$ percentage point (pp) on all edited queries and at least $-5$ pp on all clean queries. We apply the rule separately to each panel. Neither geometric filter passed all three gates on any of the ten panels. The TV and random controls also failed the combined test.
+
+\tabtitle{Table 1. Hybrid minus ordinary Leiden in pp on six main panels.}
+{\small Target is accuracy on edited targets, $J$ is the joint success rate, All covers all queries after editing and Clean covers all queries before editing. The interval is for Target. Geo and 2Wiki use the repeat panels.}\par
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Filter & Graph & Targets & Target & Paired 95\% interval & $J$ & All & Clean\\\midrule
+\inputrows generated/cuts_surgery.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\point{2Wiki.}The flow hybrid gave 464 correct answers out of 768, against 38 with Leiden. Its mean group count rose from 362.25 to 416.19. A direct flow cut at the hybrid count recovered 463 answers. The hybrid improved by just one answer over that control. Across all 16 runs, equation~\eqref{eq:identity} gives $\Delta J=863-512+19-1=369$ against ordinary Leiden and $369-371=-2$ against the matched cut.
+
+\tabtitle{Table 2. Is the change explained by group count?}
+{\small Target and All compare each hybrid with a direct cut at its own $K$. The interval is for Target. The last two columns compare target accuracy with random and TV filters before Leiden, each at the same 5\% budget. All differences are in pp.}\par
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Filter & Graph & Target & Paired 95\% interval & All & vs.\ random & vs.\ TV\\\midrule
+\inputrows generated/controls_surgery.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\point{Geography.}For $\kappa_{16}$, a target advantage remains at the same $K$, yet accuracy on all edited questions falls by 27.20 pp relative to that direct cut. Even relative to ordinary Leiden, clean accuracy drops by 21.41 pp. On Nobel the point estimates satisfy the three tolerances, but the lower bound for All is $-1.89$ pp.
+
+\point{Sensitivity to the metric.}Across ten panels, the lower bound for the change in joint success relative to Leiden exceeded zero on seven with $\kappa_{16}$ and five with flow. Random filtering also did so on six. The corresponding counts on overall edited accuracy were one, two and zero. These dependent counts summarize the experiments. They do not establish superiority between filters.
+
+\clearpage
+\section{Discussion}
+
+\tabtitle{Table 3. Evidence counts out of 240 on the Microsoft graph.}
+{\small Before and After count intact paths. Cut counts separated insertions. $J$ requires both. The last columns give the change in joint success versus Leiden in pp. Above the inner rule, group counts match ordinary Leiden.}\par
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Method & Before & After & Cut & $J$ & Change & Paired 95\% interval\\\midrule
+\inputrows generated/local_surgery.tex
+\bottomrule
+\end{tabular*}
+\end{center}
+
+On the Microsoft graph, $\kappa_{16}$ before Leiden increased separation by 8.75 pp $[1.67,16.25]$. Of the 21 additional separations in aggregate, 14 were offset by an increase in broken-path cases. This left seven additional joint successes, with an interval compatible with zero. The mean edited group count rose from 26.92 to 31.58. At the hybrid's $K$, the direct $\kappa_{16}$ cut scored 56 joint successes against 64 for the hybrid, a difference of $+3.33$ pp $[-0.83,7.92]$.
+
+\point{HotpotQA.}At two neighbors both hybrids achieved 28 joint successes versus 25 for Leiden out of 106. On the 83 question IDs also listed in the \href{https://github.com/microsoft/graphrag-benchmarking-datasets/tree/bc187ace7ccc2c942155f1160a892a3ccb257179/data}{Microsoft benchmark}, the counts were 18 for flow, 19 for $\kappa_{16}$ and 18 for Leiden. Intervals against Leiden covered zero at all three densities for both hybrids. This subset reuses the same document graphs.
+
+\section{Limitations and ethics}
+
+The task supplies a graph and a query schema. Real indexing may merge entities, miss relations and include true cross-topic links. Suppressing unusual edges can remove rare evidence. At one neighbor the 5\% budget rounded to zero on 105 of 106 edited document graphs. Neither this test nor the Dickens graph measures generated answers. Queries recur across runs. Our intervals do not describe variation across new corpora.
+
+\section{Conclusion and future work}
+
+Separating more insertions did not establish reliable protection of answer paths. Retain the unfiltered Leiden baseline for now. A prospective test should calibrate filtering on other graphs, preserve source provenance and compare generated answers using the same retrieval and token budgets. Random probe edges can calibrate untargeted edits only.
+
+\section{References and reproducibility}
+
+The \href{\snapshot}{frozen code and data} include \href{\snapshot/results/hybrid_index}{fact outcomes}, \href{\snapshot/results/graphrag}{the Microsoft graph test} and \href{\snapshot/results/hotpot_filter}{document results}. Install the pinned requirements, then run \texttt{python hybrid\_index.py}, \texttt{python cut\_identity.py}, \texttt{python graphrag\_surgery.py} and \texttt{python hotpot\_filter.py}. Use \texttt{python surgery\_tables.py -{}-check} in the manuscript revision.
+\begingroup\footnotesize
+\makeatletter
+\let\oldbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \let\section\@gobbletwo
+  \oldbibliography{#1}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}}
+\makeatother
+\bibliographystyle{unsrt}
+\bibliography{references}
+\endgroup
+\end{document}
