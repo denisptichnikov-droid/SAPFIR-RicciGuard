@@ -1,0 +1,4 @@
+view,n,absent,tied_2,tied_3,resolved,extra_correct,extra_wrong,matched_expected_correct,matched_expected_pct,delta_pp,lo,hi,all_votes_correct,all_votes_wrong,all_votes_abstain,all_votes_pct,leiden_correct,leiden_wrong,leiden_abstain,leiden_pct,leiden_flow_correct,leiden_flow_wrong,leiden_flow_abstain,leiden_flow_pct
+all,1000,0,111,13,123,48,75,808.0,80.8,-0.3,-1.25,0.6833333333333333,832,92,76,83.2,757,119,124,75.7,805,194,1,80.5
+disagreement,748,0,111,13,123,48,75,557.0,74.46524064171123,-0.40106951871657753,-1.6914749661705006,0.9044098773037628,581,91,76,77.67379679144385,506,118,124,67.6470588235294,554,193,1,74.06417112299465
+unanimous,252,0,0,0,0,0,0,251.0,99.60317460317461,0.0,0.0,0.0,251,1,0,99.60317460317461,251,1,0,99.60317460317461,251,1,0,99.60317460317461
