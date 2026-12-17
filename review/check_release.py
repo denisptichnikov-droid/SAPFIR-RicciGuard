@@ -123,4 +123,3 @@ if __name__ == "__main__":
     article = read("paper/RicciGuard_TwoStages.tex")
     indexing(second, article)
     retrieval(third, article)
-
