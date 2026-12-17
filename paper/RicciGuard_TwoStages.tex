@@ -4,7 +4,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=20mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[margin=19mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array}
 \usepackage{xcolor,tikz,fancyhdr,microtype,titlesec}
 \definecolor{ink}{HTML}{18374D}
@@ -13,7 +13,7 @@
 \definecolor{rust}{HTML}{A44120}
 \titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.7em}{}
 \titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.7em}{}
-\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 \titlespacing*{\subsection}{0pt}{7pt}{3pt}
 \makeatletter
 \let\inputrows\@@input
@@ -46,7 +46,7 @@ pdfauthor={Denis Shirokov, Wang Siren, Denis Ptichnikov, Ivan Dorofeev, Anton Ga
 \begin{document}
 \maketitle\vspace{-5mm}
 \begin{abstract}
-Can a graph filter remove a competing answer without destroying the facts needed for the original answer? We test two interventions on the same synthetic insertions into real fact graphs. Before Leiden clustering, filters based on classical Ricci flow or fixed-metric multistep curvature failed a combined accuracy criterion on all ten evaluation panels. On a Microsoft GraphRAG test graph the gain in jointly separating insertions and keeping evidence was seven cases out of 240 initially and 14 out of 240 in a repeat. We then tested a query-specific rule that admits paths in order of their largest edge length. With access to all typed paths, its utility exceeded the expectation of uniform guessing on five of six panels at equal reward and error cost. When we held the Leiden path sets fixed, three of six paired intervals excluded zero in favor of flow. Only 2Wiki retained that result in a multiplicity check. On the held-out 2Wiki slice, the interval included zero in both settings. Simple controls also beat flow on some panels. We evaluate symbolic retrieval and evidence access. Language-model generation remains untested.
+Can a graph filter remove a competing answer without destroying the facts needed for the original answer? We test two interventions on the same synthetic insertions into real fact graphs. Before Leiden clustering, filters based on classical Ricci flow or fixed-metric multistep curvature failed a combined accuracy criterion on all ten evaluation panels. On a Microsoft GraphRAG test graph, $\kappa_{16}$ filtering before Leiden separated insertions while keeping evidence in seven more cases out of 240 than Leiden alone, and in 14 more in a repeat. Group counts also rose. We then tested a query-specific rule that admits paths in order of their largest edge length. With access to all typed paths, its utility exceeded the expectation of uniform guessing on five of six panels at equal reward and error cost. When we held the Leiden path sets fixed, three of six paired intervals excluded zero in favor of flow. Only 2Wiki retained that result in a multiplicity check. On the held-out 2Wiki slice, the interval included zero in both settings. Simple controls also beat flow on some panels. We evaluate symbolic retrieval and evidence access. Language-model generation remains untested.
 \end{abstract}
 
 \section{Introduction}
@@ -108,7 +108,7 @@ Each edge on the path must pass the threshold. Return the unique answer with the
 
 \clearpage
 \section{Experimental setup}
-\point{Edits.}Each target is an initially unambiguous two-hop query. We add a first edge to a different intermediate with an existing second hop to another answer. All original facts remain. The six main panels contain 3,414 target instances in 80 runs. Geo and 2Wiki each use 16 runs of 48 insertions, excluding links injected in earlier runs. HeldWiki, Royal92, OpenFootball and Nobel use 12 runs each. Groups of three targets exchange intermediates cyclically so that each intermediate gains one incoming edge. Original degrees can still differ. Another 64 runs cover the original Geo and 2Wiki scenarios and two expanded 2Wiki panels. The resulting ten panels overlap.
+\point{Edits.}Each target is an initially unambiguous two-hop query. We add a first edge to a different intermediate with an existing second hop to another answer. All original facts remain. The six main panels contain 3,414 target instances in 80 runs. Geo and 2Wiki each use 16 runs of 48 insertions, excluding links injected in runs 501--516. HeldWiki, Royal92, OpenFootball and Nobel use 12 runs each. Groups of three targets exchange intermediates cyclically so that each intermediate gains one incoming edge. Original degrees can still differ. Another 64 runs cover the original Geo and 2Wiki scenarios and two expanded 2Wiki panels. The resulting ten panels overlap.
 
 \point{Outcomes.}We score a correct answer only for the correct singleton. An incorrect singleton is an error. Empty or conflicting answer sets count as abstentions. All-query accuracy uses all initially single-answer questions, including those outside the targets. Given $C$ correct answers and $W$ errors on $N$ targets, utility is $U_\lambda=100(C-\lambda W)/N$ with zero credit for abstention. We use $\lambda=1$ and check a doubled error cost with $\lambda=2$.
 
@@ -132,9 +132,9 @@ Filter & Graph & Targets & Target & Paired 95\% interval & $J$ & All & Clean\\\m
 
 \point{Matching the group count.}On 2Wiki the flow hybrid gave 464 correct answers out of 768, against 38 with Leiden. Its mean group count rose from 362.25 to 416.19. A direct flow cut at the hybrid count recovered 463 answers. The difference was $+0.13$ pp $[-0.78,1.30]$. On Geo, \kmain{} before Leiden retained a target advantage at matched $K$ ($+14.97$ pp), but lost 27.20 pp on all questions against that same direct cut.
 
-\point{Microsoft graph.}We projected 978 relationships onto 935 edges and 560 vertices. Each of 12 runs added 20 links to non-neighbors of the same type as the original intermediate. Each support pair shared a text unit. The added endpoints had disjoint recorded sources. With \kmain{} before Leiden, separated insertions rose from 102 to 123 out of 240 ($+8.75$ pp $[1.67,16.25]$). Broken supports among separations rose from 45 to 59. Hence $J$ rose only from 57 to 64 ($+2.92$ pp $[-0.42,7.08]$). Disjoint sources do not establish falsity.
+\point{Microsoft graph.}We projected 978 relationships onto 935 edges and 560 vertices. Each of 12 runs added 20 links to non-neighbors of the same type as the original intermediate. Each support pair shared a text unit. The added endpoints had disjoint recorded sources. With \kmain{} before Leiden, separated insertions rose from 102 to 123 out of 240 ($+8.75$ pp $[1.67,16.25]$). Broken supports among separations rose from 45 to 59. Hence $J$ rose only from 57 to 64 ($+2.92$ pp $[-0.42,7.08]$). Mean $K$ rose from 26.92 to 31.58.
 
-\point{Repeat on the same graph.}In \href{\repo/tree/review/two-stages/review/microsoft}{12 further runs} (seeds 25013--25024), \kmain{} before Leiden separated 100 of 240 insertions versus 78 for Leiden. Joint successes rose from 43 to 57 ($+5.83$ pp $[1.67,9.58]$, unadjusted). Mean $K$ rose from 25.75 to 32.67. Both batches used the same corpus and neither tested local selection.
+\point{Repeat on the same graph.}In \href{\repo/tree/review/two-stages/review/microsoft}{12 further runs} (seeds 25013--25024), \kmain{} before Leiden separated 100 of 240 insertions versus 78 for Leiden. Joint successes rose from 43 to 57 ($+5.83$ pp $[1.67,9.58]$, unadjusted). Mean $K$ rose from 25.75 to 32.67. At the hybrid's $K$, direct cuts by \kmain{} scored 56 versus 64 joint successes initially and 35 versus 57 in the repeat. The hybrid gains were $+3.33$ pp $[-0.83,7.92]$ and $+9.17$ pp $[3.33,15.42]$. In the repeat the direct cut retained 210 paths versus 117 with the hybrid.
 
 \clearpage
 \subsection{Local selection with the same candidate paths}
@@ -192,15 +192,15 @@ Nobel & 55.7 & 44.3 & 0.0 & 11.5 & $-32.8$ & 93.0\\
 
 \point{Do the gains require Ricci flow?}On Geo, unrestricted \kmain{} selection reached 82.8\% correct against 65.8\% for flow and 80.2\% for total variation. On 2Wiki the rule that prefers the intermediate with fewer subjects of the first relation gave $U_1=68.8$ against 49.0 for flow. With identical access inside Leiden, that same rule reached $U_1=60.68$ against 48.83 for flow. Scoring only the first edge by flow reached 62.63. On Royal92, Jaccard gave 90.0\% correct against 84.7\% for flow. The first-edge flow variant reached 100\% on Royal92. It exploits the position of edits.
 
-\point{Directed evidence.}A post hoc control prefers a first hop $u\to v$ if the observed facts also contain $v\to u$ under any relation. Ties between answers trigger abstention. This rule answered all 150 Royal92 targets correctly. On Nobel it answered 279 of 576 correctly with no errors and 297 abstentions. Its $U_1$ exceeded flow by 30.67 pp $[21.33,40.82]$ and 36.98 pp $[29.69,44.10]$, respectively. It abstained on all targets in the other four panels. The control uses directed evidence unavailable in the undirected score, exposing a feature of these projections.
+\point{Directed evidence.}A post hoc control prefers a first hop $u\to v$ if the observed facts also contain $v\to u$ under any relation. Ties between answers trigger abstention. With unrestricted access it answered all 150 Royal92 targets correctly. On Nobel it answered 279 of 576 correctly with no errors and 297 abstentions. Its $U_1$ exceeded flow by 30.67 pp $[21.33,40.82]$ and 36.98 pp $[29.69,44.10]$, respectively. It abstained on all targets in the other four panels. The control uses directed evidence unavailable in the undirected score, exposing a feature of these projections.
 
 \point{What can be certified?}Fix the paths and allow all score combinations in a closed box $l\le s\le u$. Answer $a$ stays strictly first throughout exactly when $b_a(u)<\min_{c\ne a} b_c(l)$. Monotonicity proves sufficiency. Otherwise take a competitor with $t=b_c(l)\le b_a(u)$ and set $s'_e=\min(u_e,\max(l_e,t))$. A path to $c$ then has all scores at most $t$, and each path to $a$ has an edge at least $t$. Thus $b_c(s')\le t\le b_a(s')$ even for overlapping paths. For symmetric errors of size at most $\epsilon$ about the scores entering the rule, a unique winner is guaranteed precisely for $\epsilon<(b_{(2)}-b_{(1)})/2$, since adding a constant translates every threshold. With one reachable answer the radius is infinite. This certificate excludes changes to the path set.
 
 \section{Limitations and ethics}
 
-The community restriction is a controlled retrieval model. We did not run full GraphRAG indexing, local search or text generation. On HotpotQA document graphs with two nearest neighbors, both indexing hybrids achieved 28 joint successes versus 25 for Leiden out of 106. Intervals included zero. Neither document study tested the local rule. Synthetic first-hop insertions leave open adaptive edits and extraction errors.
+The community restriction is a controlled retrieval model. We did not run full GraphRAG indexing, local search or text generation. On HotpotQA document graphs with two nearest neighbors, both indexing hybrids achieved 28 joint successes versus 25 for Leiden out of 106. Intervals included zero. Neither document study tested the local rule. Both Microsoft batches used one graph. Insertions stay within components, so none is a bridge. Disjoint provenance perfectly marks these artificial edits. We excluded this feature from scoring. A missing shared source does not establish falsity. Synthetic first-hop insertions leave open adaptive edits and extraction errors.
 
-For list questions the first threshold can discard valid answers. Before abstaining on ties, it retained 584 of 808 gold items on Royal92, 184 of 368 on OpenFootball and 107 of 278 on Nobel. This counts all tied winners. The rule should be disabled for lists. Source provenance matters because unusual facts can be true.
+For list questions the first threshold can discard valid answers. Before abstaining on ties, it retained 584 of 808 gold items on Royal92, 184 of 368 on OpenFootball and 107 of 278 on Nobel. After abstention on ties only 6 of 808 Royal92 items were returned. Disable the rule for lists.
 
 \section{Conclusion and future work}
 
@@ -208,7 +208,7 @@ Fixed-budget filtering did not meet the combined accuracy criterion. Local selec
 
 \section{References and reproducibility}
 
-The \frozen{paper/RicciGuard_Surgery_Paper.pdf}{indexing study}, \frozen{results/hybrid_index/README.md}{global data}, \frozen{SURGERY_PROTOCOL.md}{local protocol} and \frozen{results/surgery/paired.csv}{paired results} are pinned to revision \texttt{5bc419a}. With the pinned Python dependencies, run \texttt{python hybrid\_index.py}, \texttt{python cut\_identity.py} and \texttt{python query\_benchmark.py}. The \auditlink{} contains \href{\repo/blob/review/two-stages/review/access.csv}{access.csv}, \href{\repo/blob/review/two-stages/review/race.csv}{race.csv} and \href{\repo/blob/review/two-stages/review/holm.csv}{holm.csv}. Run \texttt{python review/access.py -{}-check} and \texttt{python review/audit\_controls.py -{}-check} from the repository root.
+See the \frozen{results/hybrid_index/README.md}{indexing results} and \frozen{SURGERY_PROTOCOL.md}{query protocol} at revision \texttt{5bc419a}. The \auditlink{} gives all reproduction commands. Run \texttt{python review/access.py -{}-check}, then check \texttt{race.py}, \texttt{holm.py} and \texttt{audit\_controls.py} in the same directory. To repeat the Microsoft study run \texttt{python review/microsoft/replay\_dickens.py}.
 \begingroup\footnotesize
 \makeatletter
 \let\oldbibliography\thebibliography
