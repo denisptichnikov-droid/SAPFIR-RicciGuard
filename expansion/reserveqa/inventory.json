@@ -1,0 +1,21 @@
+{
+  "revision": "1ba1e97452e189569357876f2854b01357ffbe37",
+  "questions": 2290,
+  "distinct_texts": 2289,
+  "facts": 6120,
+  "paragraphs": 9251,
+  "titles": 5320,
+  "candidates": 1716,
+  "candidate_texts": 1716,
+  "by_split": {
+    "train": {
+      "rows": 2061,
+      "candidates": 1543
+    },
+    "dev": {
+      "rows": 229,
+      "candidates": 173
+    }
+  },
+  "projection_sha256": "1f3441144e4470f2085669fce3044743f5ad61e74debddf7bbc0a9702d4b8640"
+}
