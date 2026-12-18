@@ -1,0 +1,13 @@
+group,n,clock,tie_rule,spearman
+all10,10,mix,earliest,-0.394478
+all10,10,mix,latest,0.118408
+all10,10,rel,earliest,-0.501666
+all10,10,rel,latest,0.018639
+old7,7,mix,earliest,-0.370434
+old7,7,mix,latest,0.283221
+old7,7,rel,earliest,-0.605734
+old7,7,rel,latest,0.074848
+new3,3,mix,earliest,-0.5
+new3,3,mix,latest,-0.5
+new3,3,rel,earliest,-0.5
+new3,3,rel,latest,-0.5
