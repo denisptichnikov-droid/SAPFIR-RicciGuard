@@ -10,7 +10,11 @@ import networkx as nx
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "build" / "expansion"
 PANELS = ("codex_music", "fb237_film", "f1db", "openflights")
+WEBKB = ("webkb_cornell", "webkb_texas", "webkb_wisconsin")
 SOURCE_SHA256 = {
+    "webkb_cornell": "6540125d3aa3051b1cfef32dfadacfdab720768c658c4b5b284f6f94363056b6",
+    "webkb_texas": "2c7f38c34018687cefb5c90ddfe19033b17241774b4985a64abaed81544c92d4",
+    "webkb_wisconsin": "2567d7cec807ba4d84429c85e1830a87dffffdaccfb21bef617b750f8d216fb5",
     "f1db": "dae99a424d312559470faac3c9086cd1142a57af3423f2ea02b4901c63d09322",
     "openflights": "525b64c3676c11482f1f2cb16a34a44beaa259601dcd2193c33c3f2355cdd48f",
     "codex_music": "01df17dd3e84948f42f11bc2d981daf445c5a4843ee59ade83a1c650d3dc2ce9",
@@ -55,9 +59,11 @@ def questions(facts, schemas):
 
 
 def load(panel):
-    if panel not in PANELS:
+    if panel not in PANELS + WEBKB:
         raise ValueError("unscored source")
     group = "kg" if panel in PANELS[:2] else "relations"
+    if panel in WEBKB:
+        group = "webkb"
     path = CACHE / group / (panel + ".json")
     if not path.exists():
         path = ROOT / "expansion" / "frozen" / path.name

@@ -25,7 +25,7 @@ def winners(labels, u, options):
     return {z for v, z in options if labels[u] == labels[v] == labels[z]}
 
 
-def evaluate(panel, seed, mode):
+def evaluate(panel, seed, mode, predict=predictions):
     facts, qs, edits = case(panel, seed, mode)
     observed = facts + list(edits.values())
     g, h = graph(facts), graph(observed)
@@ -62,7 +62,7 @@ def evaluate(panel, seed, mode):
             assert not goal
             shared += 1
             continue
-        choices = predictions(key, candidates, model)
+        choices = predict(key, candidates, model)
         if goal:
             details.append(dict(panel=panel, seed=seed, mode=mode, start=u, r=r, s=s,
                                 mid=v, answer=z, edit_from=a, edit_to=b,
