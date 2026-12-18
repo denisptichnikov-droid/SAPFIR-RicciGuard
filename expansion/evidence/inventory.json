@@ -1,0 +1,37 @@
+{
+  "revision": "267b1ba4b277d896e414f19518c0248f64c7534a",
+  "documents": 5183,
+  "sentences": 45952,
+  "train": {
+    "claims": 809,
+    "distinct_texts": 807,
+    "claims_by_label": {
+      "NO_ANNOTATED_EVIDENCE": 304,
+      "CONTRADICT": 173,
+      "SUPPORT": 332
+    },
+    "evidence_docs": 365,
+    "claim_doc_pairs": 564,
+    "rationale_sets": 957,
+    "only_multisentence_rationales": 26
+  },
+  "dev": {
+    "claims": 300,
+    "distinct_texts": 300,
+    "claims_by_label": {
+      "NO_ANNOTATED_EVIDENCE": 112,
+      "SUPPORT": 124,
+      "CONTRADICT": 64
+    },
+    "evidence_docs": 182,
+    "claim_doc_pairs": 209,
+    "rationale_sets": 338,
+    "only_multisentence_rationales": 10
+  },
+  "distinct_texts": 1105,
+  "overlap": {
+    "texts": 2,
+    "evidence_docs": 110,
+    "cited_docs": 181
+  }
+}

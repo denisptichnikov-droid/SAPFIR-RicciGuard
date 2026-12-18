@@ -1,4 +1,4 @@
-"""Print or check the seven typed graphs without scoring the two reserve sources."""
+"""Print or check the seven typed graphs without scoring the reserve sources."""
 import argparse
 import csv
 from collections import Counter
