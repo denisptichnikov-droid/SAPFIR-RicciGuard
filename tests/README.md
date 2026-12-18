@@ -376,3 +376,18 @@ python paper_results.py --check
 | Проверяет типы вершин, общую опору в тексте и отсутствие повторных вставок внутри серии | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_same_type_edits_and_shared_support` |
 | Различает пересечение двух событий и их отдельные частоты | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_joint_is_not_marginal` |
 | Проверяет число групп и парную сводку для всех способов разбиения | `python -m unittest -v tests.test_graphrag_surgery.TestGraphRAGSurgery.test_paired_summary_and_k` |
+
+## Перенос на новые источники
+
+Запуск без сети из корня проекта — `python -m unittest -v tests.test_transfer`. Чтобы запустить отдельную проверку, допишите к имени модуля `.TransferTests.` и название из таблицы.
+
+| Проверка | Что сверяет |
+|---|---|
+| `test_matched_positions` | При смене места вставки цели и альтернативные ответы совпадают. |
+| `test_swap_is_balanced` | Взаимные вставки одинаково увеличивают число субъектов у обеих сторон. |
+| `test_ambiguous_path_removed` | Два пути к одному ответу не проходят фильтр единственности цепочки. |
+| `test_percentile_ties` | Одинаковые значения получают общий срединный процентиль. |
+| `test_local_time_and_abstention` | Максимальный разрыв выбирает время, ничья ответов вызывает отказ. |
+| `test_reserve_excluded` | Два резервных набора нельзя подать в основной прогон. |
+| `test_paired_results` | Проверяет все комбинации, парность целей, нулевой контроль и составляющие U1. |
+| `test_multihop_disjoint` | Проверяет хеш графов и неповторяемость 440 опор MultiHop-RAG. |
