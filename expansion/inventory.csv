@@ -1,0 +1,8 @@
+panel,stage,family,nodes,facts,edges,components,bridges,questions,distinct_starts,distinct_last_facts,max_reuse,sha256
+codex_music,development,codex_music,173,507,504,1,8,117,65,42,9,01df17dd3e84948f42f11bc2d981daf445c5a4843ee59ade83a1c650d3dc2ce9
+fb237_film,development,fb237_film,325,375,375,23,163,74,60,71,2,8da45ac5a0d54b7ac58bf62042f653f1bfe6bef5766648d535b27da22e87aa8d
+f1db,development,f1db,166,376,376,1,7,240,120,16,20,dae99a424d312559470faac3c9086cd1142a57af3423f2ea02b4901c63d09322
+openflights,development,openflights,249,456,456,1,2,436,218,20,32,525b64c3676c11482f1f2cb16a34a44beaa259601dcd2193c33c3f2355cdd48f
+webkb_cornell,transfer,WebKB,188,478,460,1,0,51,51,37,4,6540125d3aa3051b1cfef32dfadacfdab720768c658c4b5b284f6f94363056b6
+webkb_texas,transfer,WebKB,188,492,462,1,1,58,58,36,6,2c7f38c34018687cefb5c90ddfe19033b17241774b4985a64abaed81544c92d4
+webkb_wisconsin,transfer,WebKB,256,750,701,1,0,78,78,58,3,2567d7cec807ba4d84429c85e1830a87dffffdaccfb21bef617b750f8d216fb5
