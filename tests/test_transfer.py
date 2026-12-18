@@ -51,7 +51,7 @@ class TransferTests(unittest.TestCase):
         self.assertEqual(decide(paths, signal).winners, {4})
 
     def test_reserve_excluded(self):
-        for name in ("flare", "strategyqa"):
+        for name in ("flare", "strategyqa", "scifact"):
             with self.assertRaises(ValueError):
                 cases.load(name)
 
@@ -80,6 +80,36 @@ class TransferTests(unittest.TestCase):
         panels = multihop.load_panels()
         self.assertEqual(len(panels), 220)
         self.assertEqual(len({x["nodes"][v] for x in panels for v in x["positive"]}), 440)
+
+    def test_route_uses_only_observed_paths(self):
+        from expansion.router import route
+        choices = {"subjects": "count", "adaptive": "geometry"}
+        self.assertEqual(route([(1, 2), (1, 3)], "adaptive", choices), "geometry")
+        self.assertEqual(route([(4, 3), (1, 2)], "adaptive", choices), "count")
+
+    def test_router_paired_and_asymmetric_loss(self):
+        from expansion.verify import verify_router
+        for stage in ("dev", "webkb"):
+            verify_router(stage)
+
+    def test_natural_retrieval(self):
+        from expansion.docs import retrieval
+        ranks = retrieval.read(multihop.OUT / "retrieval.csv")
+        self.assertEqual(len(ranks), 1169)
+        self.assertEqual(sum(int(v["selected"]) for v in ranks), 220)
+        self.assertEqual(sum(int(v["selected"]) and int(v["worst"]) <= 10 for v in ranks), 146)
+        for row in retrieval.read(multihop.OUT / "retrieved_summary.csv"):
+            self.assertLessEqual(int(row["joint"]), int(row["post"]))
+            self.assertLessEqual(int(row["post"]), 146)
+            self.assertAlmostEqual(float(row["joint_pct"]), 100*int(row["joint"])/220, places=5)
+
+    def test_penalty(self):
+        from expansion.penalty import threshold
+        self.assertEqual(threshold(5, 2), 2.5)
+        self.assertEqual(threshold(2, 0), "inf")
+        self.assertEqual(threshold(0, 0), "no_change")
+        with self.assertRaises(ValueError):
+            threshold(-2, 1)
 
 
 if __name__ == "__main__":
