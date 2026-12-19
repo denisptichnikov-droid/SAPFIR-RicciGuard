@@ -1,0 +1,60 @@
+name: QA and retrieval (graphs)
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-score-graphs.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  score:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load complete corpus and filter previously used questions
+        run: |
+          python benchmark_rag/score.py
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - uses: actions/download-artifact@v4
+        with:
+          name: reader
+          path: dist
+          github-token: ${{ github.token }}
+          run-id: 50539391505
+      - name: Install common CPU reader
+        run: pip install 'numpy==1.26.4' dist/*.whl
+      - uses: actions/download-artifact@v4
+        with:
+          name: graphs-${{ matrix.dataset }}
+          path: ranks
+          github-token: ${{ github.token }}
+          run-id: 50539470239
+      - name: Generate answers and evaluate paired questions
+        run: python benchmark_rag/evaluate.py --group graphs --shard ${{ matrix.shard }} --parts 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-graphs-${{ matrix.dataset }}-${{ matrix.shard }}
+          path: scores/*.csv
+          if-no-files-found: error
+          retention-days: 30
