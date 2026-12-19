@@ -32,7 +32,8 @@ jobs:
           echo "5e1426b2304a97924cca1e48fa22d76620e1cb7bbb496a1bd9dd742cc6906922  data/mathlib_edges.csv" | sha256sum -c -
           echo "0c88b5044db57d48ba150fbe0a3550d47684739ca9b97dbb141564c5ce7a5658  data/metrics.csv" | sha256sum -c -
           head -1 data/metrics.csv
-      - run: pip install --only-binary=:all: -r nesting/requirements.txt && pip freeze
+      - run: |
+          pip install --only-binary=:all: -r nesting/requirements.txt && pip freeze
       - run: python -u nesting/reconstruct.py prepare
       - uses: actions/upload-artifact@v4
         with:
@@ -59,7 +60,8 @@ jobs:
         with:
           name: graphs
           path: graphs
-      - run: pip install --only-binary=:all: -r nesting/requirements.txt
+      - run: |
+          pip install --only-binary=:all: -r nesting/requirements.txt
       - run: python -u nesting/reconstruct.py ${{ matrix.graph }} ${{ matrix.methods }}
       - uses: actions/upload-artifact@v4
         with:
