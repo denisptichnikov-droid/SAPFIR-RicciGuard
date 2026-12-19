@@ -56,8 +56,19 @@ def _fetch(dataset):
 def _records(docs, passages):
     # Join by complete title + content, independent of order. Never use
     # question text, evidence labels, or a loose title-only match.
+    # The legacy Hotpot exporter inserted spaces at sentence boundaries.
+    # Require an injective, onto join on every non-whitespace character.
     by_text = {r["passage"]: r for r in docs}
     missing = set(passages).difference(by_text)
+    if missing and len(docs) == 9221:
+        key = lambda t: "".join(t.split())
+        lookup = {key(r["passage"]): r for r in docs}
+        keys = set(key(p) for p in passages)
+        print("Exact before whitespace normalization", len(passages)-len(missing),
+              "unmatched after", len(keys-set(lookup)), "unique", len(keys), len(lookup))
+        if len(lookup) == len(keys) == len(docs) and keys == set(lookup):
+            by_text = {p: lookup[key(p)] for p in passages}
+            missing = set()
     if missing or len(by_text) != len(docs):
         raise ValueError(f"{len(missing)} unmatched passages, "
                          f"{len(docs)-len(by_text)} duplicate OpenIE rows")

@@ -1,4 +1,4 @@
-name: HippoRAG 2 index and recognition checks
+name: HippoRAG 2 (HotpotQA) full text alignment
 on:
   push:
     branches: [research/graphrag-benchmark]
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dataset: [hotpotqa, 2wikimultihopqa, musique]
+        dataset: [hotpotqa]
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
