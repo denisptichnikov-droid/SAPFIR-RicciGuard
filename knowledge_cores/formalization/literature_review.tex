@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{mathtools}
+\usepackage[english,main=russian]{babel}
+\usepackage[default]{fontsetup}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{xcolor,enumitem,hyperref,booktabs,array,longtable}
+\hypersetup{colorlinks,urlcolor=teal!60!black,linkcolor=black,citecolor=black}
+\setlist{nosep}\setlength{\parskip}{4pt}\emergencystretch=3em
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{Ядра и тепловые карты знаний: что уже сделано\\[2pt]\large обзор литературы, 19 декабря 2026 г., пятая версия}
+\author{}\date{}
+\begin{document}
+\maketitle\vspace{-1.2cm}
+
+\paragraph{Главное.} Обзор повторён по обновлённой формализации: добавились стрелки, логическое ядро, классификация и полости. Вывод прежний: почти каждая часть по отдельности известна, но работы, где они собраны вместе, найти не удалось. Гипотезу о совпадении двух ядер мы проверили на Mathlib, и она не подтвердилась. Что именно мы считаем новым, собрано в разделе~\ref{nov}. Второй поиск выявил и ошибку в нашей формуле веса (находка~6), она уже исправлена.
+
+\paragraph{Как искал.} Три захода, около 40 запросов, в основном по arXiv. Ключевые статьи просмотрены по тексту (в таблице отмечены знаком $\bullet$), остальные – по аннотациям и выдержкам. Целиком статьи не читались, их результаты приведены со слов авторов. «Не нашёл» не означает «не существует».
+
+\section{Карта по частям схемы}
+
+\begin{longtable}{@{}L{3.1cm}L{7.6cm}L{4.9cm}@{}}
+\toprule
+Часть схемы & Что уже есть & Чем отличается наше\\\midrule\endhead
+Поток Риччи в RAG & $\bullet$ Ricci-Filtration \cite{filt}: поток на графе «запрос + найденные фрагменты» отсеивает шум перед переранжированием. Авторы называют себя первыми, кто связал RAG и поток Риччи & У них поток работает во время запроса, у нас – при построении индекса\\\addlinespace
+Ядра через поток Риччи & $\bullet$ Выделение ядра графа потоком \cite{core}, версия для ориентированных графов \cite{coredir} & У них одно ядро – крупнейший связный кусок. У нас много ядер, и они могут пересекаться\\\addlinespace
+Пересечение групп & Кривизна на рёберном графе \cite{tian}; рост групп от центров через PageRank \cite{nise}; в RAG – мягкая кластеризация в RAPTOR \cite{raptor} & Центры и рост берём в метрике потока\\\addlinespace
+Тепло и функция Грина & Группы через функцию Грина, в том числе с пересечениями \cite{green} & Постоянный источник, потери зависят от веса вершины\\\addlinespace
+Много масштабов, полки & $\bullet$ Динамическая кривизна Оливье–Риччи \cite{gosz}: диффузия на разных временах находит группы разного масштаба. Марковская устойчивость \cite{pygen} ищет разбиения, устойчивые в широком диапазоне масштабов & Масштаб – радиус $r$, а не время диффузии\\\addlinespace
+«Планеты – галактики» & Перенормировка сетей: покрытие шарами и число шаров от радиуса \cite{song}; лапласова ренормгруппа на диффузии \cite{lrg} & Расстояние между группами – $W_1$ между тепловыми картами\\\addlinespace
+Ядро и пояс по Лакатосу & $\bullet$ Сети понятий Википедии \cite{ju} и учебников линейной алгебры \cite{la} & Там изучают рост знания, а не строят индекс\\\addlinespace
+Стрелки «опора», логическое ядро & $\bullet$ Граф зависимостей библиотеки Mathlib \cite{mathlib}; TheoremGraph \cite{tg}: 18,3 млн предполагаемых связей между теоремами из arXiv & Туманность вокруг произвольной области\\\addlinespace
+Подтверждения и исключения & $\bullet$ ArbGraph \cite{arb} и граф аргументов в геологии \cite{toul}: типы «поддерживает» и «противоречит» внутри RAG & Три исхода возражения и проверка, куда они бьют: в ядро или в пояс\\\addlinespace
+Полости & $\bullet$ Пробелы в знаниях через гомологии \cite{ju,la}; Substrata \cite{sub}: полости в графе знаний для RAG (только аннотация) & Полость как подсказка о постулате данного ядра\\\addlinespace
+Невысказанные постулаты & Reporting bias \cite{bias}; восстановление скрытых посылок языковыми моделями \cite{prem,enth} & Привязка к ядрам графа знаний\\
+\bottomrule
+\end{longtable}
+
+\section{Находки первого поиска}
+
+\paragraph{1. Связь «RAG + поток Риччи» уже занята, индексация пока свободна.} Авторы Ricci-Filtration прямо пишут: поток на всём корпусе мог бы дать группы в духе GraphRAG, но вычисления пока неподъёмны. Это наша ниша, и она видна другим. Ещё одно полезное признание: их метод слабее всего на многошаговых вопросах (HotpotQA, MuSiQue). Для сравнения, в нашем прогоне 10 шагов потока заняли 14 секунд на графе с 2242 рёбрами и 149 секунд на графе с 4411 рёбрами.
+
+\paragraph{2. У Leiden на графах знаний есть доказанная слабость.} В работе о $k$-ядрах \cite{kcore} доказано: если средняя степень вершин ограничена, а большинство вершин малосвязны, у модулярности экспоненциально много почти оптимальных разбиений. Поэтому группы Leiden плохо воспроизводятся. Авторы заменяют Leiden $k$-ядрами: результат однозначен и считается за линейное время. Это сильный довод за отказ от Leiden, но и сильный соперник для нас: тоже ядра, тоже иерархия, только без кривизны и намного дешевле. Один из их наборов данных – тот же MultiHop-RAG, 609 статей, на котором считаем мы.
+
+\paragraph{3. Экономию вызовов LLM уже получили без кривизны.} HIT-Leiden \cite{hit} обновляет группы постепенно. В опыте с Graph-RAG на обновление резюме ушло 0,8\,\% токенов по сравнению с Leiden, который каждый раз считают заново. Но добавки там были маленькие: по 5 статей к 9500. EraRAG \cite{era} сообщает об экономии примерно в 10 раз. В нашем опыте добавлялось от 1\,\% статей, поэтому напрямую числа не сравнимы. Гипотезу 1б теперь нужно проверять против HIT-Leiden, а не только против Leiden с нуля.
+
+\paragraph{4. Полки $N(r)$ – почти классика.} Наше $N(r)$ близко к числу шаров, которыми покрывают сеть \cite{song}. Там степенной спад означает самоподобие, то есть отсутствие выделенных масштабов. Это ровно наш второй исход. Отсюда готовый способ проверки: строить $N(r)$ в двойном логарифмическом масштабе. Полки также надо сравнить с динамической кривизной \cite{gosz}, у которой та же цель.
+
+\paragraph{5. Пустоты в графе подсказывают, где искать постулат.} В работе о Википедии \cite{ju} пробел в знаниях – это «полость»: набор связанных статей, среди которых нет ни одной, соединяющей их все. Находят такие полости методом устойчивых гомологий. Это очень похоже на нашу удалённую вершину $z$. Значит, LLM можно спрашивать не обо всех ядрах подряд, а там, где есть полость. Полость – повод спросить, но не доказательство.
+
+Там же есть проверка образа Лакатоса. Ядро и периферия в сетях понятий выражены сильнее, чем в случайных сетях. Но вершины ядра не обязательно появились раньше периферии, а знание растёт в основном через открытие и заполнение пробелов. То есть ядро в графе – это структура, а не «то, что было сначала».
+
+\section{Находки второго поиска}
+
+\paragraph{6. Формула опоры исправлена.} В графе Mathlib \cite{mathlib} второе место по числу прямых ссылок занимает \texttt{Eq.refl} – логически тривиальное «всякий объект равен себе», 69\,580 ссылок. Китайской теоремы об остатках нет и в первой сотне. Авторы заключают: такая важность отражает устройство языка, а не математический смысл. Наша $\sigma(x)$ попала бы в ту же ловушку: наверху оказались бы не постулаты теории, а то, на чём держится вообще всё. К тому же в прежней формуле веса $\mu$ источники стояли под логарифмом, а опора – нет, поэтому она задавила бы остальное. В формализацию внесены две правки:
+\[
+\mu(x)=1+a\ln\bigl(1+s(x)\bigr)+b\ln\bigl(1+\sigma(x)\bigr),
+\qquad
+\text{spec}_j(x)=\frac{\sigma_j(x)}{\sigma(x)} .
+\]
+Специфичность $\text{spec}_j$ показывает, какая доля опоры приходится на кластер $j$. Постулат именно этой теории имеет большую $\sigma_j$ и заметную $\text{spec}_j$. У \texttt{Eq.refl} специфичность должна быть близка к нулю (это ожидание, не расчёт). Для её расчёта нужны стрелки и вне кластера, хотя бы приблизительные.
+
+\paragraph{7. Mathlib – готовый полигон, и он уже пригодился.} Зависимости в Mathlib записал компилятор, LLM для разметки не нужна, граф выложен открыто. Из них 74,2\,\% добавлены автоматически, поэтому мы берём только явные. Гипотеза о совпадении шара с логическим ядром здесь не подтвердилась: пересечение меньше случайного на трёх разделах из трёх. Ещё один вывод авторов: разбиение по папкам и именам слабо совпадает с группами по зависимостям (NMI 0,34, где 1 – полное совпадение). Это довод хранить «вид» и «опору» разными стрелками.
+
+\paragraph{8. Невысказанные посылки – норма, а не редкость.} В работе по геологии \cite{toul} LLM извлекла 1470 утверждений и для каждого искала посылку, которая связывает его с доказательствами. Дословно в тексте нашлась \textbf{одна}. Остальные модель восстановила сама, и авторы помечают их как восстановленные. Это прямое подтверждение вашей мысли о постулатах и нашего правила с пометкой «гипотеза». Явных исключений там немного: у 176 утверждений из 1470.
+
+\paragraph{9. Полости в RAG уже применяют.} Substrata \cite{sub} ищет в графе знаний долгоживущие полости и сообщает модели: «здесь знаний не хватает». Заявлять сам приём как новый нельзя. Нашей остаётся связь «полость – невысказанный постулат ядра». Полного текста, даты и номера arXiv этой работы я не нашёл.
+
+\paragraph{10. Кривизну научились считать быстро и точно.} Новый алгоритм \cite{mincut} сводит её к задаче о минимальном разрезе и, по данным авторов, в 441 раз быстрее популярной библиотеки GraphRicciCurvature. Код открыт. Это ослабляет главный довод против индексации всего корпуса – цену. Проверить нужно два места: подходит ли он для шагов потока, где длины рёбер уже разные, и насколько дорожает для $\kappa_{16}$.
+
+\section{Находки третьего поиска: выбор посылок}
+
+Выбор посылок – задача «на что опереться, доказывая теорему». Это ровно наша проверка со спрятанной опорой, и ею занимаются больше десяти лет \cite{alama}.
+
+\paragraph{11. Облако вокруг области на графе Mathlib уже построено.} LeanGraphSearch \cite{lgs} (октябрь 2026) берёт подходящие по смыслу теоремы и распространяет их значимость по стрелкам зависимостей персональным PageRank. Полнота поиска выросла на величину до 12 процентных пунктов, доказательств стало больше. В RAG то же делает HippoRAG \cite{hippo}. В нашей проверке персональный PageRank (без учёта направлений) тоже обошёл нашу туманность.
+
+\paragraph{12. Множитель популярности опасен.} Авторы DAPS \cite{daps} называют перекос к популярным леммам одной из главных бед: редкие нужные посылки тонут. Наш множитель $\ln(1+u)$ поднимает средний результат именно за счёт популярных. HippoRAG, наоборот, повышает вес редких вершин. Значит, качество надо смотреть отдельно на редких посылках, мы этого ещё не делали.
+
+\paragraph{13. Обучение на таком графе уже даёт пользу.} Графовая сеть поверх текстовых векторов \cite{gnn} обошла чисто текстовый метод более чем на 25\,\%. DAPS обучают на группах посылок, которые используются вместе, и это помогает LLM доказывать теоремы. Направление «граф знаний $\to$ обучение» рабочее, но не пустое.
+
+\section{Новизна нашей формализации}\label{nov}
+
+\textbf{Коротко.} Новизна не в отдельных инструментах, они известны, а в том, как они соединены в описание теории внутри базы знаний, и в проверяемых вопросах, которые из этого следуют. Насколько удалось установить тремя поисками, в литературе нет следующего.
+
+\begin{enumerate}
+\item \textbf{Знание как связка.} Твёрдое ядро, облако вокруг него, типы стрелок, сила правил («всегда» или «обычно») и место для невысказанных постулатов – в одной модели. Само облако не новое \cite{lgs,hippo}.
+
+\item \textbf{Отрицательный результат о двух ядрах.} Плотный шар в метрике потока не совпадает с логическим ядром теории: пересечение 0,25–0,43 от случайного. Проверок такого рода я не нашёл. Но причина во многом заложена в определениях, поэтому это предостережение, а не открытие.
+
+\item \textbf{Измеримая версия Лакатоса.} Твёрдое ядро и защитный пояс получают определения на графе, а тезис «возражения бьют по поясу» становится долей стрелок, которую можно посчитать.
+
+\item \textbf{Невысказанный постулат как удалённая вершина.} Показано, чем он вредит индексу: расстояния между видимыми знаниями могут только вырасти, и ядро может распасться. Отсюда правило: считать с гипотезой и без неё. Контрпример и полость служат подсказками, где постулат искать.
+\end{enumerate}
+
+\paragraph{Что новым не является.} Это лучше сказать самим, чем услышать от рецензента.
+\begin{itemize}
+\item Поток Риччи в RAG \cite{filt} и поиск ядра потоком \cite{core}; полости в графе знаний для RAG \cite{sub}; стрелки «поддерживает» и «противоречит» \cite{arb,toul}.
+\item Правила «обычно» с исключениями: сети наследования \cite{inh} и правила с исключениями из графов знаний \cite{exc}. Наше здесь – только связь трёх исходов с ядром и поясом.
+\item Мысль, что контрпример вскрывает пропущенное условие. Она принадлежит самому Лакатосу («Доказательства и опровержения»): там это «скрытая лемма».
+\item Облако вокруг области: персональный PageRank на графе Mathlib \cite{lgs} и в RAG \cite{hippo}. Обучение на графе посылок \cite{gnn,daps}.
+\item Математика по отдельности: свойства тепловых карт следуют из принципа максимума, $W_1$ – известная метрика, рост расстояний при удалении вершин очевиден. Специфичность по духу близка к TF-IDF: то, что встречается везде, ничего не различает.
+\end{itemize}
+
+\paragraph{Чего новизна не означает.} Это новизна постановки. Наша туманность проиграла персональному PageRank на Mathlib, надёжной пользы от потока Риччи не видно. Ни то ни другое в заявку не входит. Не проверено главное, что остаётся нашим: сила правил, возражения и невысказанные постулаты. В Mathlib их нет.
+
+\section{Что я предлагаю изменить}
+
+\begin{enumerate}
+\item \textbf{Заявлять как новое} только то, что перечислено в разделе~\ref{nov}.
+\item \textbf{Взять персональный PageRank} как плотность облака и проверять качество отдельно на редких посылках.
+\item \textbf{Перенести усилия} на то, чего нет у других: исключения, контрпримеры, невысказанные постулаты. Для этого нужны обычные тексты, а не Mathlib.
+\item \textbf{Обновить набор соперников:} $k$-ядра, HIT-Leiden, рост от центров через PageRank, динамическая кривизна.
+\item \textbf{Обязательная контрольная проверка:} та же схема при всех длинах рёбер, равных 1. Если разницы нет, кривизна не нужна.
+\item \textbf{Экономию вызовов LLM} оставить второстепенной гипотезой.
+\end{enumerate}
+
+\section{С чего начать чтение}
+
+Динамическая кривизна \cite{gosz} – ближе всего к нашей математике. Учебники линейной алгебры \cite{la} – ядро, периферия и полости в одной короткой статье, ближе всего к вашей идее. Структура Mathlib \cite{mathlib} – наш полигон.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{filt} Qin T., Huang W.-M. Ricci-Filtration: Boosting RAG Reranker to Query-Answer Tasks by Discrete Ricci Flow. 2026. \ax{2606.15482}
+\bibitem{core} Zhao J., Ma J., Yang Y., Zhao L. Core detection via Ricci curvature flows on weighted graphs. Physica A 692, 2026. \ax{2508.01400}
+\bibitem{coredir} Zhao J., Ma J., Yang Y., Zhao L. Finding core subgraphs of directed graphs via discrete Ricci curvature flow. 2025. \ax{2512.07899}
+\bibitem{tian} Tian Y., Lubberts Z., Weber M. Curvature-based Clustering on Graphs. JMLR 26, 2025. \ax{2307.10155}
+\bibitem{nise} Whang J., Gleich D., Dhillon I. Overlapping Community Detection Using Neighborhood-Inflated Seed Expansion. 2015. \ax{1503.07439}
+\bibitem{raptor} RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval. ICLR 2024. \ax{2401.18059}
+\bibitem{green} Do D.\,H. Forward–Backward Green Cosine Geometry for Directed Community Detection and Overlap Expansion. 2026. \ax{2605.03318}
+\bibitem{gosz} Gosztolai A., Arnaudon A. Unfolding the multiscale structure of networks with dynamical Ollivier-Ricci curvature. Nature Communications, 2021. \ax{2106.05847}
+\bibitem{pygen} Arnaudon A. et al. PyGenStability: Multiscale community detection with generalized Markov Stability. 2023. \ax{2303.05385}
+\bibitem{song} Song C., Havlin S., Makse H. Self-similarity of complex networks. Nature, 2005. \href{https://arxiv.org/abs/cond-mat/0503078}{arXiv:cond-mat/0503078}
+\bibitem{lrg} Villegas P. et al. Laplacian renormalization group for heterogeneous networks. Nature Physics, 2023. \ax{2203.07230}
+\bibitem{ju} Ju H. et al. The network structure of scientific revolutions. 2020. \ax{2010.08381}
+\bibitem{bias} Gordon J., Van Durme B. \href{https://www.cs.rochester.edu/u/jgordon/papers/gordon+van-durme.reporting-bias-and-knowledge-acquisition.pdf}{Reporting bias and knowledge acquisition}. 2013.
+\bibitem{prem} Chakrabarty T., Trivedi A., Muresan S. Implicit Premise Generation with Discourse-aware Commonsense Knowledge Models. EMNLP 2021. \ax{2109.05358}
+\bibitem{enth} Feng X., Hunter A. Making Implicit Premises Explicit in Logical Understanding of Enthymemes. 2026. \ax{2603.06114}
+\bibitem{kcore} Hossain J., Sarıyüce A.\,E. Core-based Hierarchies for Efficient GraphRAG. KDD 2026. \ax{2603.05207}
+\bibitem{hit} Lin C. et al. Maintaining Leiden Communities in Large Dynamic Graphs. 2026. \ax{2601.08554}
+\bibitem{era} Huang Z. et al. EraRAG: Efficient and Incremental Retrieval Augmented Generation for Growing Corpora. 2025. \ax{2506.20963}
+\bibitem{la} Christianson N., Sizemore Blevins A., Bassett D. Architecture and evolution of semantic networks in mathematics texts. 2019. \ax{1908.04911}
+\bibitem{mathlib} Li X., Peng N., Severini S., Shafto P. The Network Structure of Mathlib. 2026. \ax{2604.24797}
+\bibitem{tg} Kurgan S. et al. TheoremGraph: Bridging Formal and Informal Mathematics. 2026. \ax{2606.25363}
+\bibitem{arb} Niu Q. et al. ArbGraph: Conflict-Aware Evidence Arbitration for Reliable Long-Form RAG. 2026. \ax{2604.18362}
+\bibitem{toul} Wu Y., Li H., Ning J. Argument-structured retrieval for sedimentology literature: a Toulmin knowledge graph. 2026. \ax{2612.16149}
+\bibitem{sub} Li Y., Xu J., Yang Q., Sun K. \href{https://paperswithcode.co/paper/125518}{Substrata: Know What You Don't Know}. Дата не указана.
+\bibitem{mincut} Micaletto G. The Min-Cut Formulation of Ollivier–Ricci Curvature. 2026. \ax{2611.32528}
+\bibitem{inh} Gabbay D., Schlechta K. Defeasible inheritance systems and reactive diagrams. 2008. \ax{0811.0075}
+\bibitem{exc} Gad-Elrab M., Stepanova D., Urbani J., Weikum G. Exception-Enriched Rule Learning from Knowledge Graphs. ISWC 2016.
+\bibitem{alama} Alama J. et al. Premise Selection for Mathematics by Corpus Analysis and Kernel Methods. 2011. \ax{1108.3446}
+\bibitem{lgs} Xu Y. et al. LeanGraphSearch for Formal Theorem Proving. 2026. \ax{2610.22339}
+\bibitem{hippo} Jiménez Gutiérrez B. et al. HippoRAG. NeurIPS 2024. \ax{2405.14831}
+\bibitem{daps} Chen Z. et al. DAPS: Dependency-Aware Premise Selection for LLM Theorem Proving. 2026. \ax{2610.41536}
+\bibitem{gnn} Petrovčič J. et al. Combining Textual and Structural Information for Premise Selection in Lean. 2025. \ax{2510.23637}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,798 @@
+[
+ {
+  "section": "Mathlib.Geometry.Euclidean",
+  "n": 1282,
+  "arrows": 3244,
+  "H4_flow_clusters": {
+   "flow": 0.12956099554745987,
+   "unit": 0.12440859899744802,
+   "diff": 0.0051523965500118495,
+   "lo": -0.009665206557326222,
+   "hi": 0.02278492777069815
+  },
+  "H4_unit_clusters": {
+   "flow": 0.08023731675252684,
+   "unit": 0.06388937838912731,
+   "diff": 0.01634793836339953,
+   "lo": 0.004752070872462578,
+   "hi": 0.029613935323712922
+  },
+  "examples": [
+   {
+    "centre": "Orientation.oangle",
+    "K": 72,
+    "C": 244,
+    "F": 30,
+    "both": [
+     "Orientation.oangle"
+    ],
+    "F_outside": [
+     "EuclideanGeometry.o",
+     "InnerProductGeometry.angle",
+     "InnerProductGeometry.angle_comm",
+     "InnerProductGeometry.angle_zero_left",
+     "InnerProductGeometry.angle_zero_right",
+     "InnerProductGeometry.norm_eq_of_angle_sub_eq_angle_sub_rev_of_angle_ne_pi",
+     "LinearIsometryEquiv.ofLinearIsometry.congr_simp",
+     "Orientation.continuousAt_oangle"
+    ]
+   },
+   {
+    "centre": "EuclideanGeometry.Sphere.center",
+    "K": 43,
+    "C": 187,
+    "F": 28,
+    "both": [
+     "EuclideanGeometry.Sphere.center"
+    ],
+    "F_outside": [
+     "Affine.Simplex.circumsphere",
+     "Affine.Simplex.mem_circumsphere",
+     "EuclideanGeometry.Sphere.IsDiameter",
+     "EuclideanGeometry.Sphere.IsDiameter.left_mem",
+     "EuclideanGeometry.Sphere.IsDiameter.midpoint_eq_center",
+     "EuclideanGeometry.Sphere.IsDiameter.mk",
+     "EuclideanGeometry.Sphere.IsExtTangentAt.mk",
+     "EuclideanGeometry.Sphere.IsIntTangentAt"
+    ]
+   },
+   {
+    "centre": "Orientation.oangle_rev",
+    "K": 40,
+    "C": 148,
+    "F": 15,
+    "both": [
+     "Orientation.oangle_rev"
+    ],
+    "F_outside": [
+     "InnerProductGeometry.angle",
+     "InnerProductGeometry.angle_comm",
+     "InnerProductGeometry.norm_eq_of_angle_sub_eq_angle_sub_rev_of_angle_ne_pi",
+     "Orientation.left_ne_zero_of_oangle_eq_pi_div_two",
+     "Orientation.oangle",
+     "Orientation.oangle_neg_neg",
+     "Orientation.oangle_neg_orientation_eq_neg",
+     "Orientation.oangle_neg_right"
+    ]
+   },
+   {
+    "centre": "EuclideanGeometry.Sphere.radius",
+    "K": 39,
+    "C": 164,
+    "F": 27,
+    "both": [
+     "EuclideanGeometry.Sphere.radius"
+    ],
+    "F_outside": [
+     "Affine.Simplex.circumsphere",
+     "Affine.Simplex.mem_circumsphere",
+     "EuclideanGeometry.Sphere.IsDiameter",
+     "EuclideanGeometry.Sphere.IsDiameter.left_mem",
+     "EuclideanGeometry.Sphere.IsDiameter.midpoint_eq_center",
+     "EuclideanGeometry.Sphere.IsDiameter.mk",
+     "EuclideanGeometry.Sphere.IsExtTangentAt",
+     "EuclideanGeometry.Sphere.IsExtTangentAt.mk"
+    ]
+   },
+   {
+    "centre": "InnerProductGeometry.angle",
+    "K": 39,
+    "C": 165,
+    "F": 23,
+    "both": [
+     "InnerProductGeometry.angle"
+    ],
+    "F_outside": [
+     "InnerProductGeometry.angle_add_eq_arccos_of_inner_eq_zero",
+     "InnerProductGeometry.angle_comm",
+     "InnerProductGeometry.angle_eq_pi_iff",
+     "InnerProductGeometry.angle_le_pi",
+     "InnerProductGeometry.angle_neg_neg",
+     "InnerProductGeometry.angle_neg_right",
+     "InnerProductGeometry.angle_nonneg",
+     "InnerProductGeometry.angle_self"
+    ]
+   }
+  ],
+  "steps0": {
+   "clusters": 42,
+   "used": 42,
+   "lift": 0.27432708363273123,
+   "hit": 43.0,
+   "expected": 156.7471918214548,
+   "medK": 19.0,
+   "medC": 99.5,
+   "medF": 14.0,
+   "recallF": 0.060393258426966294,
+   "centre_in_F": 0.5714285714285714,
+   "F_share": 0.15782856452826652,
+   "clusters_above": 0.07142857142857142,
+   "p_random": 1.0,
+   "lift_degree": 0.2865405888075913,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.73086951857261,
+   "orient_q95": 0.8400034197399064,
+   "p_orient": 1.0
+  },
+  "steps2": {
+   "clusters": 53,
+   "used": 53,
+   "lift": 0.40931462373412875,
+   "hit": 69.0,
+   "expected": 168.57448036066043,
+   "medK": 15.0,
+   "medC": 66.0,
+   "medF": 11.0,
+   "recallF": 0.10486322188449848,
+   "centre_in_F": 0.6981132075471698,
+   "F_share": 0.17599756269199307,
+   "clusters_above": 0.07547169811320754,
+   "p_random": 1.0,
+   "lift_degree": 0.43323747692539527,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.7447659751181759,
+   "orient_q95": 0.8616126727656777,
+   "p_orient": 1.0
+  },
+  "sens": [
+   {
+    "steps": 10,
+    "lam": 0.3,
+    "theta": 0.2,
+    "lift": 0.7674750894857904,
+    "p_random": 1.0,
+    "lift_degree": 0.8240924140124626,
+    "p_degree": 0.999000999000999,
+    "lift_orient_null": 0.8791313561661309,
+    "p_orient": 0.9502487562189055,
+    "used": 26
+   },
+   {
+    "steps": 0,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.31117458376861934,
+    "p_random": 1.0,
+    "lift_degree": 0.3078428896185905,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7137227346071225,
+    "p_orient": 1.0,
+    "used": 42
+   },
+   {
+    "steps": 0,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.30590680312155827,
+    "p_random": 1.0,
+    "lift_degree": 0.3313301190503393,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7567977524800423,
+    "p_orient": 1.0,
+    "used": 42
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.3073077021690784,
+    "p_random": 1.0,
+    "lift_degree": 0.30462324353456693,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7260156053503638,
+    "p_orient": 1.0,
+    "used": 42
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.38913832473378734,
+    "p_random": 1.0,
+    "lift_degree": 0.44858947551207934,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.9047748711015577,
+    "p_orient": 1.0,
+    "used": 41
+   },
+   {
+    "steps": 2,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.41246989581988924,
+    "p_random": 1.0,
+    "lift_degree": 0.412325792352731,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7141812913928695,
+    "p_orient": 1.0,
+    "used": 53
+   },
+   {
+    "steps": 2,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.3898853346955238,
+    "p_random": 1.0,
+    "lift_degree": 0.4242590235598017,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.8188894341381061,
+    "p_orient": 1.0,
+    "used": 53
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.3891206563843961,
+    "p_random": 1.0,
+    "lift_degree": 0.3941716049465196,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7244048170386654,
+    "p_orient": 1.0,
+    "used": 53
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.4284544906778031,
+    "p_random": 1.0,
+    "lift_degree": 0.46619297173906055,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.9035060841546226,
+    "p_orient": 1.0,
+    "used": 53
+   }
+  ]
+ },
+ {
+  "section": "Mathlib.Combinatorics.Matroid",
+  "n": 1339,
+  "arrows": 3958,
+  "H4_flow_clusters": {
+   "flow": 0.1024584419083622,
+   "unit": 0.10548730757562047,
+   "diff": -0.003028865667258261,
+   "lo": -0.011531818916845887,
+   "hi": 0.006072346054542678
+  },
+  "H4_unit_clusters": {
+   "flow": 0.07932581470757395,
+   "unit": 0.05998627334038813,
+   "diff": 0.019339541367185836,
+   "lo": 0.004458588986233454,
+   "hi": 0.043147179010370094
+  },
+  "examples": [
+   {
+    "centre": "Matroid.E",
+    "K": 181,
+    "C": 1025,
+    "F": 84,
+    "both": [
+     "Matroid.E"
+    ],
+    "F_outside": [
+     "IndepMatroid.indep_maximal",
+     "Matroid.Coindep.indep",
+     "Matroid.Dep.not_indep",
+     "Matroid.Dep.subset_ground",
+     "Matroid.ExchangeProperty.antichain",
+     "Matroid.Finitary",
+     "Matroid.Indep",
+     "Matroid.Indep.finite_of_subset_isRkFinite"
+    ]
+   },
+   {
+    "centre": "Matroid.Indep",
+    "K": 95,
+    "C": 773,
+    "F": 61,
+    "both": [
+     "Matroid.Indep"
+    ],
+    "F_outside": [
+     "IndepMatroid.indep_maximal",
+     "Matroid.Dep.not_indep",
+     "Matroid.Dep.subset_ground",
+     "Matroid.E",
+     "Matroid.Indep.not_dep",
+     "Matroid.Indep.subset_isBasis_of_subset",
+     "Matroid.IsBase",
+     "Matroid.IsBase.subset_ground"
+    ]
+   },
+   {
+    "centre": "Matroid.IsBase",
+    "K": 57,
+    "C": 196,
+    "F": 26,
+    "both": [
+     "Matroid.IsBase"
+    ],
+    "F_outside": [
+     "Matroid.Coindep.indep",
+     "Matroid.E",
+     "Matroid.ExchangeProperty.antichain",
+     "Matroid.Indep.diff",
+     "Matroid.Indep.exists_bijOn_of_map",
+     "Matroid.Indep.mem_closure_iff_of_notMem",
+     "Matroid.Indep.notMem_closure_iff",
+     "Matroid.IsBase.encard_eq_eRank"
+    ]
+   },
+   {
+    "centre": "Matroid.eRk",
+    "K": 56,
+    "C": 144,
+    "F": 19,
+    "both": [
+     "Matroid.eRank"
+    ],
+    "F_outside": [
+     "Matroid.Indep.mem_closure_iff'",
+     "Matroid.Indep.subset_isBasis'_of_subset",
+     "Matroid.IsBase.compl_isBase_of_dual",
+     "Matroid.IsBase.encard_eq_eRank",
+     "Matroid.IsBase.inter_isBasis_iff_compl_inter_isBasis_dual",
+     "Matroid.IsBasis'.indep",
+     "Matroid.IsBasis'.isBase_restrict",
+     "Matroid.IsBasis'.isRkFinite_of_finite"
+    ]
+   },
+   {
+    "centre": "Matroid.IsBasis.indep",
+    "K": 48,
+    "C": 359,
+    "F": 40,
+    "both": [
+     "Matroid.IsBasis.indep"
+    ],
+    "F_outside": [
+     "Matroid.Dep.subset_ground",
+     "Matroid.E",
+     "Matroid.Indep",
+     "Matroid.Indep.eq_empty_of_subset_loops",
+     "Matroid.Indep.exists_isBase_superset",
+     "Matroid.Indep.isBase_of_spanning",
+     "Matroid.Indep.not_dep",
+     "Matroid.Indep.subset_isBasis_of_subset"
+    ]
+   }
+  ],
+  "steps0": {
+   "clusters": 49,
+   "used": 49,
+   "lift": 0.17039505658904133,
+   "hit": 36.0,
+   "expected": 211.27373481746466,
+   "medK": 16.0,
+   "medC": 88.0,
+   "medF": 15.0,
+   "recallF": 0.030303030303030304,
+   "centre_in_F": 0.46938775510204084,
+   "F_share": 0.18778194791833233,
+   "clusters_above": 0.0,
+   "p_random": 1.0,
+   "lift_degree": 0.16663812217351656,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.6760975891512566,
+   "orient_q95": 0.7920039209328886,
+   "p_orient": 1.0
+  },
+  "steps2": {
+   "clusters": 59,
+   "used": 59,
+   "lift": 0.2538023890719118,
+   "hit": 55.0,
+   "expected": 216.70402789004643,
+   "medK": 14.0,
+   "medC": 77.0,
+   "medF": 13.0,
+   "recallF": 0.052132701421800945,
+   "centre_in_F": 0.576271186440678,
+   "F_share": 0.18462536089473772,
+   "clusters_above": 0.06779661016949153,
+   "p_random": 1.0,
+   "lift_degree": 0.2541084719764557,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.7126502438713367,
+   "orient_q95": 0.813520870669566,
+   "p_orient": 1.0
+  },
+  "sens": [
+   {
+    "steps": 10,
+    "lam": 0.3,
+    "theta": 0.2,
+    "lift": 0.7317689743021076,
+    "p_random": 1.0,
+    "lift_degree": 0.7220425138632163,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7832144242707119,
+    "p_orient": 0.845771144278607,
+    "used": 38
+   },
+   {
+    "steps": 0,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.19444170139203507,
+    "p_random": 1.0,
+    "lift_degree": 0.19651471641658586,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6604499259485184,
+    "p_orient": 1.0,
+    "used": 49
+   },
+   {
+    "steps": 0,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.24650628586608672,
+    "p_random": 1.0,
+    "lift_degree": 0.25074061347870097,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7769006863466472,
+    "p_orient": 1.0,
+    "used": 49
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.19310333858146764,
+    "p_random": 1.0,
+    "lift_degree": 0.190508966212313,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6750474473200232,
+    "p_orient": 1.0,
+    "used": 49
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.34985558127649796,
+    "p_random": 1.0,
+    "lift_degree": 0.3801125133039379,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.9401800268679622,
+    "p_orient": 1.0,
+    "used": 46
+   },
+   {
+    "steps": 2,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.23198611879977196,
+    "p_random": 1.0,
+    "lift_degree": 0.22724359347869152,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6764572177068158,
+    "p_orient": 1.0,
+    "used": 59
+   },
+   {
+    "steps": 2,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.2763129729692125,
+    "p_random": 1.0,
+    "lift_degree": 0.2979710463826315,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.8088768052460478,
+    "p_orient": 1.0,
+    "used": 59
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.22018177810698916,
+    "p_random": 1.0,
+    "lift_degree": 0.2213317180000932,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.69944367574654,
+    "p_orient": 1.0,
+    "used": 59
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.3853987160861709,
+    "p_random": 1.0,
+    "lift_degree": 0.4110900345902901,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.9234300941308087,
+    "p_orient": 1.0,
+    "used": 58
+   }
+  ]
+ },
+ {
+  "section": "Mathlib.SetTheory.Ordinal",
+  "n": 1207,
+  "arrows": 3013,
+  "H4_flow_clusters": {
+   "flow": 0.12076550308403042,
+   "unit": 0.13944025495885612,
+   "diff": -0.018674751874825715,
+   "lo": -0.03690354697700148,
+   "hi": 1.5103453032760202e-05
+  },
+  "H4_unit_clusters": {
+   "flow": 0.07003182264730783,
+   "unit": 0.07215052929003796,
+   "diff": -0.0021187066427301292,
+   "lo": -0.017029184631856393,
+   "hi": 0.012834691846915262
+  },
+  "examples": [
+   {
+    "centre": "Ordinal.omega0",
+    "K": 60,
+    "C": 378,
+    "F": 47,
+    "both": [
+     "Ordinal.omega0"
+    ],
+    "F_outside": [
+     "ONote",
+     "ONote.NF",
+     "ONote.NF.mk",
+     "ONote.NFBelow",
+     "ONote.NFBelow.oadd'",
+     "ONote.NFBelow.zero",
+     "ONote.cmp",
+     "ONote.ctorIdx"
+    ]
+   },
+   {
+    "centre": "ONote.oadd",
+    "K": 50,
+    "C": 215,
+    "F": 28,
+    "both": [
+     "ONote.oadd"
+    ],
+    "F_outside": [
+     "ONote",
+     "ONote.NF",
+     "ONote.NF.mk",
+     "ONote.NFBelow",
+     "ONote.NFBelow.oadd'",
+     "ONote.NFBelow.zero",
+     "ONote.cmp",
+     "ONote.ctorIdx"
+    ]
+   },
+   {
+    "centre": "Ordinal.opow_zero",
+    "K": 31,
+    "C": 329,
+    "F": 37,
+    "both": [
+     "Ordinal.zero_opow'"
+    ],
+    "F_outside": [
+     "ONote",
+     "ONote.NF",
+     "ONote.NF.mk",
+     "ONote.NFBelow",
+     "ONote.NFBelow.oadd'",
+     "ONote.NFBelow.zero",
+     "ONote.cmp",
+     "ONote.ctorIdx"
+    ]
+   },
+   {
+    "centre": "ONote",
+    "K": 30,
+    "C": 197,
+    "F": 28,
+    "both": [
+     "ONote"
+    ],
+    "F_outside": [
+     "ONote.NF",
+     "ONote.NF.mk",
+     "ONote.NFBelow",
+     "ONote.NFBelow.oadd'",
+     "ONote.NFBelow.zero",
+     "ONote.cmp",
+     "ONote.ctorIdx",
+     "ONote.lt_def"
+    ]
+   },
+   {
+    "centre": "Ordinal.log",
+    "K": 25,
+    "C": 79,
+    "F": 11,
+    "both": [],
+    "F_outside": [
+     "Ordinal.CNF.rec_zero",
+     "Ordinal.div_lt",
+     "Ordinal.div_one",
+     "Ordinal.log_def",
+     "Ordinal.log_of_left_le_one",
+     "Ordinal.lt_mul_succ_div",
+     "Ordinal.mod_lt",
+     "Ordinal.opow_pos"
+    ]
+   }
+  ],
+  "steps0": {
+   "clusters": 50,
+   "used": 50,
+   "lift": 0.3038267895285679,
+   "hit": 45.0,
+   "expected": 148.11070501657915,
+   "medK": 14.0,
+   "medC": 84.0,
+   "medF": 15.5,
+   "recallF": 0.045454545454545456,
+   "centre_in_F": 0.44,
+   "F_share": 0.17320166375649312,
+   "clusters_above": 0.06,
+   "p_random": 1.0,
+   "lift_degree": 0.2904312581482103,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.6452721543772241,
+   "orient_q95": 0.7586804847271517,
+   "p_orient": 1.0
+  },
+  "steps2": {
+   "clusters": 43,
+   "used": 43,
+   "lift": 0.4254945204403274,
+   "hit": 51.0,
+   "expected": 119.8605329798892,
+   "medK": 13.0,
+   "medC": 62.0,
+   "medF": 12.0,
+   "recallF": 0.0770392749244713,
+   "centre_in_F": 0.5116279069767442,
+   "F_share": 0.1741301361806009,
+   "clusters_above": 0.11627906976744186,
+   "p_random": 1.0,
+   "lift_degree": 0.41078346878448363,
+   "p_degree": 1.0,
+   "lift_orient_null": 0.677874017279623,
+   "orient_q95": 0.7526130950344069,
+   "p_orient": 1.0
+  },
+  "sens": [
+   {
+    "steps": 10,
+    "lam": 0.3,
+    "theta": 0.2,
+    "lift": 0.8015969775448092,
+    "p_random": 0.997002997002997,
+    "lift_degree": 0.7723610038387495,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7543963191951287,
+    "p_orient": 0.22388059701492538,
+    "used": 32
+   },
+   {
+    "steps": 0,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.35339661167817965,
+    "p_random": 1.0,
+    "lift_degree": 0.3101786310783082,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6100119494717628,
+    "p_orient": 1.0,
+    "used": 50
+   },
+   {
+    "steps": 0,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.32042060159926145,
+    "p_random": 1.0,
+    "lift_degree": 0.33835222466587717,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7136535564713978,
+    "p_orient": 1.0,
+    "used": 50
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.3298114411502818,
+    "p_random": 1.0,
+    "lift_degree": 0.2998800479808077,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6312198237832374,
+    "p_orient": 1.0,
+    "used": 50
+   },
+   {
+    "steps": 0,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.4930246024320555,
+    "p_random": 1.0,
+    "lift_degree": 0.5150462168138554,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.8433760822511133,
+    "p_orient": 1.0,
+    "used": 50
+   },
+   {
+    "steps": 2,
+    "lam": 0.1,
+    "theta": 0.2,
+    "lift": 0.4066044660887514,
+    "p_random": 1.0,
+    "lift_degree": 0.3782881079136027,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6301580202886723,
+    "p_orient": 1.0,
+    "used": 43
+   },
+   {
+    "steps": 2,
+    "lam": 1.0,
+    "theta": 0.2,
+    "lift": 0.451463835919094,
+    "p_random": 1.0,
+    "lift_degree": 0.46642528499375463,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.7684259376806993,
+    "p_orient": 1.0,
+    "used": 43
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.1,
+    "lift": 0.3530574474443252,
+    "p_random": 1.0,
+    "lift_degree": 0.34428573950811275,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.6435564155890348,
+    "p_orient": 1.0,
+    "used": 43
+   },
+   {
+    "steps": 2,
+    "lam": 0.3,
+    "theta": 0.5,
+    "lift": 0.4787408580489839,
+    "p_random": 1.0,
+    "lift_degree": 0.48892766879287525,
+    "p_degree": 1.0,
+    "lift_orient_null": 0.8155568707841273,
+    "p_orient": 1.0,
+    "used": 43
+   }
+  ]
+ }
+]

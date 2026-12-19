@@ -1,0 +1,12 @@
+model claude-haiku-5-5 answers 360 missing 0 unparsed 0
+all {'direct': 93.3, 'reason': 96.7, 'markup': 95.0}
+E {'direct': 95.0, 'reason': 100.0, 'markup': 100.0}
+I {'direct': 91.7, 'reason': 93.3, 'markup': 90.0}
+PRIMARY markup-reason implicit: -3.3 pp, 95% CI [-8.3; +0.0] 
+secondary markup-direct implicit: -1.7 pp, 95% CI [-6.7; +3.3] 
+direct full triples 32 / 40 errors {'К>И': 5, 'И>Г': 1, 'Г>К': 2}
+reason full triples 36 / 40 errors {'К>И': 3, 'И>Г': 1}
+markup full triples 35 / 40 errors {'К>И': 4, 'И>Г': 1, 'Г>И': 1}
+direct Anton-disputed 4 / 5
+reason Anton-disputed 5 / 5
+markup Anton-disputed 5 / 5

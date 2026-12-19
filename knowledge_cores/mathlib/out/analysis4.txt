@@ -1,0 +1,40 @@
+## A: n 7186 (dropped 3477), edges 17147, tests 1687, classes [4, 63, 146], sec 2117
+  NMI level 1: {'M1': np.float64(0.5638), 'M2': np.float64(0.5051), 'M3': np.float64(0.5598), 'M4': np.float64(0.5051)}  
+  NMI level 2: {'M1': np.float64(0.7035), 'M2': np.float64(0.7072), 'M3': np.float64(0.6891), 'M4': np.float64(0.6911)} random 0.0599
+  NMI level 3: {'M1': np.float64(0.7372), 'M2': np.float64(0.7324), 'M3': np.float64(0.7251), 'M4': np.float64(0.7216)}  
+  flow 10 steps, level 2: {'M2_10': np.float64(0.6689), 'M4_10': np.float64(0.6646)}
+  ARI level 2: {'M1': np.float64(0.3219), 'M2': np.float64(0.4523), 'M3': np.float64(0.2921), 'M4': np.float64(0.4238)}
+  ONMI level 2: {'M1': np.float64(0.2334), 'M2': np.float64(0.303), 'M3': np.float64(0.2021), 'M4': np.float64(0.2756), 'M3_over': np.float64(0.188), 'M4_over': np.float64(0.2527)} shared {'M3_over': np.float64(0.205), 'M4_over': np.float64(0.149)}
+  nesting: {'M1': np.float64(0.593), 'M2': np.float64(0.878), 'M3': np.float64(0.502), 'M4': np.float64(0.651)}
+  H1 M2-M1: +0.0037 ± 0.0028 fail
+  H2 M3-M1: -0.0144 ± 0.0011 fail
+  H2 M4-M2: -0.0161 ± 0.0018 fail
+  MRR: {'M1': np.float64(0.1632), 'M3': np.float64(0.1452), 'M3_over': np.float64(0.1452), 'flat_ppr_pop': np.float64(0.2397), 'popularity': np.float64(0.0358), 'M2': np.float64(0.1352), 'M4': np.float64(0.1204), 'M4_over': np.float64(0.115)}
+  H3 MRR M4_over - M1: -0.0482 [-0.0601; -0.0354]
+## B: n 11080 (dropped 443), edges 24416, tests 2377, classes [3, 80, 262], sec 4373
+  NMI level 1: {'M1': np.float64(0.0403), 'M2': np.float64(0.0476), 'M3': np.float64(0.0347), 'M4': np.float64(0.0424)}  
+  NMI level 2: {'M1': np.float64(0.7221), 'M2': np.float64(0.7514), 'M3': np.float64(0.6986), 'M4': np.float64(0.7021)} random 0.053
+  NMI level 3: {'M1': np.float64(0.7519), 'M2': np.float64(0.7586), 'M3': np.float64(0.7458), 'M4': np.float64(0.749)}  
+  flow 10 steps, level 2: {'M2_10': np.float64(0.6992), 'M4_10': np.float64(0.6895)}
+  ARI level 2: {'M1': np.float64(0.3271), 'M2': np.float64(0.6031), 'M3': np.float64(0.2678), 'M4': np.float64(0.3955)}
+  ONMI level 2: {'M1': np.float64(0.2787), 'M2': np.float64(0.4316), 'M3': np.float64(0.2307), 'M4': np.float64(0.3315), 'M3_over': np.float64(0.2265), 'M4_over': np.float64(0.2868)} shared {'M3_over': np.float64(0.182), 'M4_over': np.float64(0.154)}
+  nesting: {'M1': np.float64(0.668), 'M2': np.float64(0.881), 'M3': np.float64(0.554), 'M4': np.float64(0.743)}
+  H1 M2-M1: +0.0294 ± 0.0026 pass
+  H2 M3-M1: -0.0235 ± 0.0020 fail
+  H2 M4-M2: -0.0493 ± 0.0004 fail
+  MRR: {'M1': np.float64(0.1753), 'M3': np.float64(0.1371), 'M3_over': np.float64(0.1508), 'flat_ppr_pop': np.float64(0.2591), 'popularity': np.float64(0.0448), 'M2': np.float64(0.1502), 'M4': np.float64(0.1174), 'M4_over': np.float64(0.1282)}
+  H3 MRR M4_over - M1: -0.0471 [-0.0571; -0.0375]
+## C: n 8269 (dropped 380), edges 16581, tests 1541, classes [4, 87, 244], sec 2409
+  NMI level 1: {'M1': np.float64(0.6468), 'M2': np.float64(0.6762), 'M3': np.float64(0.6439), 'M4': np.float64(0.6749)}  
+  NMI level 2: {'M1': np.float64(0.7257), 'M2': np.float64(0.7324), 'M3': np.float64(0.7136), 'M4': np.float64(0.7219)} random 0.0813
+  NMI level 3: {'M1': np.float64(0.773), 'M2': np.float64(0.7731), 'M3': np.float64(0.7668), 'M4': np.float64(0.7645)}  
+  flow 10 steps, level 2: {'M2_10': np.float64(0.718), 'M4_10': np.float64(0.7164)}
+  ARI level 2: {'M1': np.float64(0.3305), 'M2': np.float64(0.4199), 'M3': np.float64(0.3003), 'M4': np.float64(0.3915)}
+  ONMI level 2: {'M1': np.float64(0.2281), 'M2': np.float64(0.3182), 'M3': np.float64(0.1823), 'M4': np.float64(0.2925), 'M3_over': np.float64(0.1708), 'M4_over': np.float64(0.2651)} shared {'M3_over': np.float64(0.163), 'M4_over': np.float64(0.099)}
+  nesting: {'M1': np.float64(0.721), 'M2': np.float64(0.911), 'M3': np.float64(0.611), 'M4': np.float64(0.775)}
+  H1 M2-M1: +0.0066 ± 0.0032 pass
+  H2 M3-M1: -0.0121 ± 0.0007 fail
+  H2 M4-M2: -0.0105 ± 0.0006 fail
+  MRR: {'M1': np.float64(0.1846), 'M3': np.float64(0.177), 'M3_over': np.float64(0.1681), 'flat_ppr_pop': np.float64(0.2823), 'popularity': np.float64(0.0398), 'M2': np.float64(0.1614), 'M4': np.float64(0.1498), 'M4_over': np.float64(0.1521)}
+  H3 MRR M4_over - M1: -0.0326 [-0.0455; -0.0194]
+## criteria (all three chunks needed): {'H1 M2-M1': (np.int64(2), 'FAIL'), 'H2 M3-M1': (np.int64(0), 'FAIL'), 'H2 M4-M2': (np.int64(0), 'FAIL'), 'H3 M4over-M1': (np.int64(0), 'FAIL')}
