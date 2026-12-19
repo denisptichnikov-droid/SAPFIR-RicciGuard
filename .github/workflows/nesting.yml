@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: Check protocol and retrieve MathlibGraph
         working-directory: knowledge_cores/mathlib
         run: |
@@ -46,7 +46,7 @@ jobs:
       fail-fast: false
       matrix:
         graph: [A, B, C]
-        methods: [RK, UJG]
+        methods: [RK, U, JG]
     timeout-minutes: 45
     runs-on: ubuntu-latest
     steps:
@@ -55,16 +55,45 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - uses: actions/download-artifact@v4
         with:
           name: graphs
           path: graphs
       - run: |
           pip install --only-binary=:all: -r nesting/requirements.txt
+      - run: pip freeze
       - run: python -u nesting/reconstruct.py ${{ matrix.graph }} ${{ matrix.methods }}
       - uses: actions/upload-artifact@v4
         with:
           name: labels-${{ matrix.graph }}-${{ matrix.methods }}
           path: labels/*.npz
+          if-no-files-found: error
+  score:
+    runs-on: ubuntu-latest
+    needs: labels
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          name: graphs
+          path: graphs
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: labels-*
+          merge-multiple: true
+          path: labels
+      - run: pip install numpy==2.5.1 scipy==1.18.0
+      - run: python -m unittest discover -v -s nesting/tests
+      - run: python nesting/audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores
+          path: nesting/results/*.csv
           if-no-files-found: error

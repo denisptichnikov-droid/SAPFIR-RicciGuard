@@ -6,6 +6,7 @@ import json
 import multiprocessing as mp
 import pickle
 import sys
+import tempfile
 import zlib
 from pathlib import Path
 
@@ -41,6 +42,17 @@ def prepare():
             if flag == "True" and a != b and a in meta and b in meta:
                 edges.add((a, b))
     assert k == 8436366, k
+    # Keep any full explore.py cache intact on local reruns.
+    with tempfile.TemporaryDirectory() as tmp:
+        original = chunks.D
+        try:
+            chunks.D = Path(tmp)
+            save_graphs(meta, edges)
+        finally:
+            chunks.D = original
+
+
+def save_graphs(meta, edges):
     with (chunks.D / "explicit.pkl").open("wb") as dst:
         pickle.dump((meta, edges), dst)
     Path("graphs").mkdir(exist_ok=True)
@@ -106,10 +118,11 @@ def recover(tag, methods):
         share(tag+"T", np.vstack([truth, deg]))
         share(tag+"E", P)
     if "R" in methods:
-        k0, lengths = flowfast.evolve(n, und, 2, log=True)
-        l1 = np.maximum(1 - k0, flowfast.FLOOR)
-        weights["K"] = np.exp(-(l1/l1.mean())**2)
-        weights["R"] = np.exp(-lengths**2)
+        lengths = np.ones(len(P))
+        for method in "KR":
+            lengths = np.maximum(lengths*flowfast.step(n, P, lengths), flowfast.FLOOR)
+            lengths = lengths/lengths.mean()
+            weights[method] = np.exp(-lengths**2)
     tasks = [(m, s, l) for m in methods for s in clust.SEEDS for l in (0, 1)]
     with mp.get_context("fork").Pool(4) as pool:
         parts = dict(pool.imap_unordered(partition, tasks))

@@ -1,0 +1,1 @@
+Run `python -m unittest discover -v -s nesting/tests` from the repository root with NumPy and SciPy installed. The tests check the fixed-size null by enumeration, pair inclusion-exclusion, matched comparisons and the inclusive 90% boundary.
