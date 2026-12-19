@@ -1,0 +1,49 @@
+name: Dense RAG and matched-budget sparse graphs
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-graphs.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  graphs:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load complete corpus and filter previously used questions
+        run: |
+          python benchmark_rag/score.py
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - name: Install CPU dependencies
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip freeze
+      - run: python benchmark_rag/passage_graph.py
+      - run: python benchmark_rag/run_graphs.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphs-${{ matrix.dataset }}
+          path: ranks/*.json
+          if-no-files-found: error
