@@ -1,4 +1,4 @@
-name: Check all pairwise contrasts on the archived responses
+name: Verify published graph benchmark and all 40 pairwise estimates
 on:
   push:
     branches: [research/graphrag-benchmark]
