@@ -1,0 +1,68 @@
+name: Mathlib partition reconstruction
+on:
+  push:
+    branches: [research/nesting-audit]
+    paths: ['.github/workflows/nesting.yml', 'nesting/reconstruct.py', 'nesting/requirements.txt']
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check protocol and retrieve MathlibGraph
+        working-directory: knowledge_cores/mathlib
+        run: |
+          head -n 4 out/protocol4.sha | sha256sum -c -
+          base=https://huggingface.co/datasets/CloK-Lab/MathlibGraph/resolve/8c706461fe266802197b62af324de12a3f1aa7fb
+          mkdir -p data
+          curl -fsSL --retry 4 "$base/mathlib_edges.csv" -o data/mathlib_edges.csv
+          curl -fsSL --retry 4 "$base/v2/declaration/metrics.csv" -o data/metrics.csv
+          echo "5e1426b2304a97924cca1e48fa22d76620e1cb7bbb496a1bd9dd742cc6906922  data/mathlib_edges.csv" | sha256sum -c -
+          echo "0c88b5044db57d48ba150fbe0a3550d47684739ca9b97dbb141564c5ce7a5658  data/metrics.csv" | sha256sum -c -
+          head -1 data/metrics.csv
+      - run: pip install --only-binary=:all: -r nesting/requirements.txt && pip freeze
+      - run: python -u nesting/reconstruct.py prepare
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphs
+          path: graphs/*.npz
+          if-no-files-found: error
+  labels:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        graph: [A, B, C]
+        methods: [RK, UJG]
+    timeout-minutes: 45
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: graphs
+          path: graphs
+      - run: pip install --only-binary=:all: -r nesting/requirements.txt
+      - run: python -u nesting/reconstruct.py ${{ matrix.graph }} ${{ matrix.methods }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labels-${{ matrix.graph }}-${{ matrix.methods }}
+          path: labels/*.npz
+          if-no-files-found: error
