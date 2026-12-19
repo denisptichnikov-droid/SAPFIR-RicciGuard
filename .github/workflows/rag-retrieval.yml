@@ -1,0 +1,57 @@
+name: Check retrieval and score alignment independently of generation
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-retrieval.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: reader
+          path: dist
+          github-token: ${{ github.token }}
+          run-id: 50539391505
+      - name: Install common CPU reader
+        run: pip install 'numpy==1.26.4' dist/*.whl
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: graphs-*
+          path: artifacts
+          github-token: ${{ github.token }}
+          run-id: 50539470239
+      - name: Evaluate retrieval on complete ranked corpora without QA
+        run: |
+          for dataset in hotpotqa 2wikimultihopqa musique
+          do
+            python benchmark_rag/load_sets.py --dataset $dataset --out corpus
+            ln -s "artifacts/graphs-$dataset" ranks
+            python benchmark_rag/evaluate.py --group graphs --retrieval-only
+            unlink ranks
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: independent-retrieval
+          path: scores/*.csv
+          if-no-files-found: error
