@@ -1,0 +1,37 @@
+name: Measure the full-corpus counterpart of the previous link pilot
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-topology.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  topology:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Evaluate support connectivity at equal edge counts
+        run: |
+          pip install "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+          for dataset in hotpotqa 2wikimultihopqa musique
+          do
+            python benchmark_rag/load_sets.py --dataset $dataset --out corpus
+            python benchmark_rag/topology.py
+          done
