@@ -1,4 +1,4 @@
-name: Recompute published tables from the anonymous scores without models
+name: Check all pairwise contrasts on the archived responses
 on:
   push:
     branches: [research/graphrag-benchmark]
@@ -32,3 +32,4 @@ jobs:
           echo '9bce0c7dc6922f5a00f01c38d1be36ba3937f23d8d03bd1d20667c6c568645c9  benchmark_rag/results/paired_scores.zip' | sha256sum -c
           pip install 'numpy==1.26.4' 'scipy==1.15.3'
           python benchmark_rag/replay.py
+          python benchmark_rag/pairwise.py
