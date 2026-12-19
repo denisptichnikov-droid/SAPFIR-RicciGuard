@@ -1,0 +1,57 @@
+name: Check QA inputs and CPU runtime
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/qa-probe.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check public research inputs
+        run: |
+          nproc
+          free -h
+          python - <<'PY'
+          import json, urllib.request as u
+          for name in ['OSU-NLP-Group/HippoRAG/git/trees/b144c46df14cabe5f5822d8caded4bec5f709461', 'OSU-NLP-Group/HippoRAG/git/trees/d5c8329422e0a0b834a15874545cb6a74b4f9b26']:
+            try:
+              listing=json.load(u.urlopen('https://api.github.com/repos/'+name+'?recursive=1'))
+              print([(r['path'],r.get('size')) for r in listing['tree'] if r.get('size',0)>1000000 or 'openie_results' in r['path']][:60])
+            except Exception as e: print(e)
+          for key in ["models/sentence-transformers/all-MiniLM-L6-v2","datasets/osunlp/HippoRAG_2"]:
+            try:
+              dat=json.load(u.urlopen("https://huggingface.co/api/"+key))
+              print(key,dat["sha"],[x['rfilename'] for x in dat['siblings']][:60])
+            except Exception as e: print(e)
+          PY
+      - name: Test local generation and time one long context
+        run: |
+          pip install 'numpy<2' https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+          curl -fLsS --retry 3 https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/df5bf01389a39c743ab467d734bf501681e041c5/qwen2.5-0.5b-instruct-q4_k_m.gguf -o q.gguf
+          echo '74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db  q.gguf' | sha256sum -c -
+          python - <<'PY'
+          from llama_cpp import Llama
+          import time
+          m=Llama(model_path="q.gguf",n_ctx=1600,n_batch=512,n_threads=4,n_threads_batch=4,verbose=False)
+          t=time.monotonic()
+          r=m('What comes after the string?\n'+'abc efg hij klm no p q. '*75,max_tokens=20,temperature=0)
+          print("test result",r['usage'],time.monotonic()-t)
+          PY
+  corpus:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out test
