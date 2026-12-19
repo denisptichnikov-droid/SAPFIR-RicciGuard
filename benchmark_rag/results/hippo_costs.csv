@@ -1,0 +1,4 @@
+dataset,graph_nodes,graph_edges,facts,entities,recognition_calls,recognition_input_tokens,recognition_output_tokens,recognition_missing_header,recognition_limit_hits,parse_warnings,recognition_seconds,ppr_seconds,dense_fallback_count,dense_fallback_rate
+hotpotqa,91375,370171,98709,82154,915,2685742,57325,0,17,79,3211.826454,37.93698263,79,0.08633879781
+2wikimultihopqa,48778,183814,50670,42659,1000,2939306,73046,0,37,170,3594.092903,18.4681251,170,0.17
+musique,103342,384185,107445,91686,1000,2934270,59423,0,9,58,3316.887025,46.22578239,58,0.058

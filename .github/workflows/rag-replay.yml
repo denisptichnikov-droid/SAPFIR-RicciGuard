@@ -1,0 +1,34 @@
+name: Recompute published tables from the anonymous scores without models
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-replay.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check archive and reproduce the tables
+        run: |
+          echo '9bce0c7dc6922f5a00f01c38d1be36ba3937f23d8d03bd1d20667c6c568645c9  benchmark_rag/results/paired_scores.zip' | sha256sum -c
+          pip install 'numpy==1.26.4' 'scipy==1.15.3'
+          python benchmark_rag/replay.py

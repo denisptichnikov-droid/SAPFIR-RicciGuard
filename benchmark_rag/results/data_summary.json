@@ -1,0 +1,60 @@
+[
+  {
+    "corpus": 9221,
+    "dataset": "hotpotqa",
+    "duplicate_id": 56,
+    "excluded_prior": 29,
+    "fully_covered": 915,
+    "hops": {
+      "2": 915
+    },
+    "input_sha256": "0d4ceb386bb0ec4c65909f85f5f7428445a76852586177212c412a2c5498e262",
+    "missing_groups": 0,
+    "prior_pool": 200,
+    "queries": 915,
+    "raw_questions": 1000,
+    "redundant_groups": 0,
+    "source_revision": "b144c46df14cabe5f5822d8caded4bec5f709461",
+    "support_groups": 1830,
+    "unique_docs": 9221
+  },
+  {
+    "corpus": 11656,
+    "dataset": "musique",
+    "excluded_prior": 0,
+    "fully_covered": 1000,
+    "hops": {
+      "2": 518,
+      "3": 316,
+      "4": 166
+    },
+    "input_sha256": "f3e4aa02d5a9d53324c5993533e4ce6b14250a5b6bc037cff45495e5c1d76ffe",
+    "missing_groups": 0,
+    "prior_pool": 0,
+    "queries": 1000,
+    "raw_questions": 1000,
+    "redundant_groups": 0,
+    "source_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "support_groups": 2648,
+    "unique_docs": 11656
+  },
+  {
+    "corpus": 6119,
+    "dataset": "2wikimultihopqa",
+    "excluded_prior": 0,
+    "fully_covered": 1000,
+    "hops": {
+      "2": 765,
+      "4": 235
+    },
+    "input_sha256": "7fe6f4afda470e1977493629e6d9c3a6ceb9520bbf0d555321a7e08d14b6a1a3",
+    "missing_groups": 0,
+    "prior_pool": 1465,
+    "queries": 1000,
+    "raw_questions": 1000,
+    "redundant_groups": 0,
+    "source_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "support_groups": 2470,
+    "unique_docs": 6119
+  }
+]

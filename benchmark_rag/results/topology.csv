@@ -1,0 +1,13 @@
+dataset,method,n,edges,components,isolates,largest_component,connected_induced,same_component,two_supports,direct_pair
+hotpotqa,knn,915,14499,56,0,8922,446,892,915,446
+hotpotqa,global,915,14499,3883,3244,3179,278,361,915,278
+hotpotqa,protect,915,14499,1097,0,2015,374,498,915,374
+hotpotqa,hybrid,915,14499,626,0,4912,429,583,915,429
+2wikimultihopqa,knn,1000,9386,56,0,5857,398,965,765,397
+2wikimultihopqa,global,1000,9386,2611,2109,2222,296,333,765,296
+2wikimultihopqa,protect,1000,9386,876,0,1792,374,443,765,374
+2wikimultihopqa,hybrid,1000,9386,401,0,4087,393,666,765,392
+musique,knn,1000,18839,48,0,11456,160,974,518,158
+musique,global,1000,18839,5489,4873,4708,113,264,518,110
+musique,protect,1000,18839,1191,0,5238,140,371,518,138
+musique,hybrid,1000,18839,312,0,10406,173,801,518,171
