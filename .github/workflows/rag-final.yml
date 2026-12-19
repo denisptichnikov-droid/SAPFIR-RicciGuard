@@ -1,0 +1,72 @@
+name: Final paired analysis of all 2,915 questions
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-final.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install 'numpy==1.26.4' 'scipy==1.15.3'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-*
+          path: scores
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 50540250279
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-*
+          path: scores
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 50541603154
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-*
+          path: scores
+          merge-multiple: true
+          github-token: ${{ github.token }}
+          run-id: 50541764613
+      - uses: actions/download-artifact@v4
+        with:
+          name: independent-retrieval
+          path: independent
+          github-token: ${{ github.token }}
+          run-id: 50540371371
+      - name: Validate pairing and compute per-corpus and macro statistics
+        run: |
+          python benchmark_rag/summarize.py --self-test
+          python benchmark_rag/diagnostics.py --self-test
+          python benchmark_rag/summarize.py scores results
+          python benchmark_rag/diagnostics.py scores results
+          python benchmark_rag/audit.py --log-archive
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            results/*.csv
+            paired_scores.zip
+          retention-days: 90
+          if-no-files-found: error
