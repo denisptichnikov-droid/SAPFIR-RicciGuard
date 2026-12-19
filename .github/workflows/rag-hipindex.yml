@@ -1,0 +1,61 @@
+name: HippoRAG 2 index and recognition checks
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-hipindex.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  index:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load complete corpus and filter previously used questions
+        run: |
+          python benchmark_rag/score.py
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: OSU-NLP-Group/HippoRAG
+          ref: d5c8329422e0a0b834a15874545cb6a74b4f9b26
+          path: upstream
+      - name: Install CPU dependencies
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install "numpy==1.26.4" "python-igraph==0.11.8" "pyarrow==19.0.1" "pandas==2.2.3" "pydantic>=2.10.4,<3" "openai==1.93.0" "litellm==1.73.1" "transformers==4.49.0" "tokenizers==0.21.4" boto3 tiktoken einops nest_asyncio tqdm tenacity
+          pip install "numpy<2" https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+          pip freeze
+      - name: Index published triples and test recognition
+        run: |
+          python benchmark_rag/run_hippo.py --build --smoke > run.log 2>&1 || { tail -c 3600 run.log; exit 1; }
+          grep -E 'INDEX |RANKS |OpenIE content matches' run.log | tail -c 1600
+          tar -cf index.tar cache/hippo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: index-${{ matrix.dataset }}
+          path: index.tar
+          retention-days: 2
+          if-no-files-found: error
