@@ -106,11 +106,17 @@ class _Recognizer:
         self.calls = 0
         self.seconds = 0.0
         self.error = None
+        self.no_header = 0
+        self.limit_hits = 0
 
     def infer(self, messages, max_new_tokens=512, **kwargs):
         start = time.perf_counter()
         try:
-            answer = self.generator.complete(messages, max_tokens=min(max_new_tokens, 128))
+            before = self.generator.output_tokens
+            limit = min(max_new_tokens, 128)
+            answer = self.generator.complete(messages, max_tokens=limit)
+            self.limit_hits += int(self.generator.output_tokens - before >= limit)
+            self.no_header += int("[[ ## fact_after_filter ## ]]" not in answer)
         except Exception as exc:
             self.error = exc  # DSPyFilter normally catches inference failures.
             raise
@@ -202,6 +208,8 @@ def retrieve(passages, questions, encoder, top_k, source_dir, *, dataset, genera
         fallback = sum(not r.graph_seeds for r in results)
         report.update(recognition_calls=recognizer.calls, recognition_seconds=recognizer.seconds,
                       recognition_input_tokens=generator.input_tokens-before_in,
+                      recognition_missing_header=recognizer.no_header,
+                      recognition_limit_hits=recognizer.limit_hits,
                       recognition_output_tokens=generator.output_tokens-before_out,
                       dense_fallback_count=fallback, dense_fallback_rate=fallback/max(1, len(results)),
                       ppr_seconds=rag.ppr_time)

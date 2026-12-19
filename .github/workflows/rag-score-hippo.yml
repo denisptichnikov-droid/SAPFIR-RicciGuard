@@ -1,0 +1,78 @@
+name: QA and retrieval (hippo)
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-score-hippo.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  score:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load complete corpus and filter previously used questions
+        run: |
+          python benchmark_rag/score.py
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - uses: actions/download-artifact@v4
+        with:
+          name: reader
+          path: dist
+          github-token: ${{ github.token }}
+          run-id: 50539391505
+      - name: Install common CPU reader
+        run: pip install 'numpy==1.26.4' dist/*.whl
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: OSU-NLP-Group/HippoRAG
+          ref: d5c8329422e0a0b834a15874545cb6a74b4f9b26
+          path: upstream
+      - uses: actions/download-artifact@v4
+        with:
+          name: index-${{ matrix.dataset }}
+          path: .
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.dataset == 'hotpotqa' && '50539861055' || '50539588979' }}
+      - name: Load index and CPU dependencies
+        run: |
+          tar xf index.tar
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install "numpy==1.26.4" "python-igraph==0.11.8" "pyarrow==19.0.1" "pandas==2.2.3" "pydantic>=2.10.4,<3" "openai==1.93.0" "litellm==1.73.1" "transformers==4.49.0" "tokenizers==0.21.4" boto3 tiktoken einops nest_asyncio tqdm tenacity
+      - name: Retrieve with the official HippoRAG 2 index
+        run: |
+          python benchmark_rag/run_hippo.py --shard ${{ matrix.shard }} --parts 8 > hip.log 2>&1 || { tail -c 3800 hip.log; exit 1; }
+          grep 'RANKS hippo' hip.log | tail -c 1600
+          mkdir scores
+          python -c "import glob,json; r=json.load(open(glob.glob('ranks/hippo-*.json')[0])); print(json.dumps(dict(r['stats'], parse_warnings=open('hip.log',errors='ignore').read().count('Error parsing field fact_after_filter'))))" > scores/cost-${{ matrix.dataset }}-${{ matrix.shard }}.json
+      - name: Generate answers and evaluate paired questions
+        run: python benchmark_rag/evaluate.py --group hippo --shard ${{ matrix.shard }} --parts 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-hippo-${{ matrix.dataset }}-${{ matrix.shard }}
+          path: scores/
+          if-no-files-found: error
+          retention-days: 30
