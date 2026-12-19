@@ -1,0 +1,56 @@
+name: LinearRAG full retrieval
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-linear.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  linear:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load complete corpus and filter previously used questions
+        run: |
+          python benchmark_rag/score.py
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          repository: DEEP-PolyU/LinearRAG
+          ref: bcc94e66c221f798801255efba09311d6fbcd8d6
+          path: upstream
+      - name: Install CPU dependencies
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install "numpy<2" "spacy==3.7.5" "pandas==2.2.3" "pyarrow==19.0.1" "igraph==0.11.8" "openai==1.99.9" httpx tqdm https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+          pip freeze
+      - run: python benchmark_rag/run_linear.py > run.log 2>&1 || { tail -c 2500 run.log; exit 1; }
+      - run: grep RANKS run.log | tail -c 1600
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linear-${{ matrix.dataset }}
+          path: ranks/*.json
+          if-no-files-found: error

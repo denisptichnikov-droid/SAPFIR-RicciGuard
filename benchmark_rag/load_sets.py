@@ -9,10 +9,11 @@ import unicodedata
 import urllib.request
 
 REV = "d5c8329422e0a0b834a15874545cb6a74b4f9b26"
-BASE = "https://raw.githubusercontent.com/OSU-NLP-Group/HippoRAG/" + REV + "/reproduce/dataset/"
+LEGACY = "b144c46df14cabe5f5822d8caded4bec5f709461"
+BASE = "https://raw.githubusercontent.com/OSU-NLP-Group/HippoRAG/"
 BLOBS = {
-    "hotpotqa": "dcb199ffd41a96b5880c08c2948d07ecf4e09e44",
-    "hotpotqa_corpus": "69b0e793004d8f5ff1760f4ed363ab6f23aaa7d8",
+    "hotpotqa": "885594857a412c98260802cb81df550a0b63db85",
+    "hotpotqa_corpus": "174adf8e813adfed3114283d65cb78091f1dcdc0",
     "2wikimultihopqa": "c87b01db53166b2b85b82d8773c6ed685bab2c16",
     "2wikimultihopqa_corpus": "d2e236375a97ee41d27287b9efb3ef9036d1e072",
     "musique": "fc0fcba05225d0975f0437deb3814418bf570942",
@@ -21,9 +22,11 @@ BLOBS = {
 
 
 def fetch(name):
+    # The legacy HotpotQA release is paired with the public OpenIE artifacts.
+    prefix = LEGACY + "/data/" if name.startswith("hotpotqa") else REV + "/reproduce/dataset/"
     for attempt in range(5):
         try:
-            with urllib.request.urlopen(BASE + name + ".json", timeout=100) as response:
+            with urllib.request.urlopen(BASE + prefix + name + ".json", timeout=100) as response:
                 body = response.read()
             sha = hashlib.sha1(f"blob {len(body)}\0".encode() + body).hexdigest()
             if sha != BLOBS[name]:
@@ -41,8 +44,11 @@ def prior(dataset, root=Path("data")):
         return [json.loads(s) for s in (root/name).read_text(encoding="utf-8-sig").splitlines() if s]
     if dataset == "hotpotqa":
         ids = {x["id"] for name in ("features","exclusions") for x in rows(f"hotpot/{name}.jsonl")}
-        ids.update((root/"ms_hotpot/ids.txt").read_text().splitlines())
         assert len(ids) == 200
+        # Some branches contain this 83-ID subset of the original 106 questions.
+        ms = root/"ms_hotpot/ids.txt"
+        if ms.exists():
+            assert set(ms.read_text().splitlines()) <= ids
         return ids
     if dataset == "2wikimultihopqa":
         return {x[1] for name in ("twowiki","heldwiki") for x in rows(f"{name}/evidence.jsonl")}
@@ -67,6 +73,9 @@ def evidence(row, dataset):
 
 
 def prepare(dataset, corpus, samples, old):
+    if isinstance(corpus, dict):
+        assert dataset == "hotpotqa"
+        corpus = [dict(title=t, text="".join(s)) for t,s in corpus.items()]
     docs = [x["title"]+"\n"+x["text"] for x in corpus]
     equiv = defaultdict(list)
     for idx,x in enumerate(corpus):
@@ -107,7 +116,8 @@ def prepare(dataset, corpus, samples, old):
         questions.append(dict(id=qid, question=row["question"], answers=answers, support=support, hops=n))
     questions.sort(key=lambda q: hashlib.sha256(("rag-v1|"+dataset+"|"+q["id"]).encode()).hexdigest())
     assert questions and docs and not seen.intersection(old)
-    report = dict(dataset=dataset, source_revision=REV, corpus=len(docs), unique_docs=len(set(docs)),
+    report = dict(dataset=dataset, source_revision=LEGACY if dataset=="hotpotqa" else REV,
+                  corpus=len(docs), unique_docs=len(set(docs)),
                   raw_questions=len(samples), prior_pool=len(old), queries=len(questions),
                   excluded_prior=stats.pop("excluded_prior",0), hops=dict(hops), **stats)
     return {"docs":docs,"questions":questions}, report
