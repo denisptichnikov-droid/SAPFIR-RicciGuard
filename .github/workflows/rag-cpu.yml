@@ -1,0 +1,42 @@
+name: Build portable CPU reader and time the shared prompt
+on:
+  push:
+    branches: [research/graphrag-benchmark]
+    paths: ['.github/workflows/rag-cpu.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build optimized AVX2 reader
+        run: |
+          export CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_OPENMP=ON -DGGML_AVX512=OFF -DGGML_VULKAN=OFF -DGGML_CUDA=OFF"
+          export CMAKE_BUILD_PARALLEL_LEVEL=4
+          pip wheel --no-deps --wheel-dir dist "llama-cpp-python==0.3.38"
+          pip install "numpy<2" dist/*.whl
+          sha256sum dist/*.whl
+      - run: python benchmark_rag/generate.py qwen.gguf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reader
+          path: dist/*.whl
+          if-no-files-found: error
