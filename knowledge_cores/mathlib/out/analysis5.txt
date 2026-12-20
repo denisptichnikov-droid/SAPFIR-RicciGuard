@@ -1,0 +1,50 @@
+## D: n 13260, edges 31207, classes [2, 80, 371], sec 13693
+  nest: {'U': np.float64(0.6191), 'R': np.float64(0.8858), 'K': np.float64(0.7988), 'J': np.float64(0.7317), 'G': np.float64(0.8347)}
+  dp2: {'U': np.float64(0.2984), 'R': np.float64(0.4651), 'K': np.float64(0.3854), 'J': np.float64(0.3807), 'G': np.float64(0.4738)}
+  dp3: {'U': np.float64(0.2729), 'R': np.float64(0.2535), 'K': np.float64(0.2697), 'J': np.float64(0.2475), 'G': np.float64(0.2579)}
+  nmi2: {'U': np.float64(0.6813), 'R': np.float64(0.6754), 'K': np.float64(0.6865), 'J': np.float64(0.662), 'G': np.float64(0.6966)}
+  nmi3: {'U': np.float64(0.7514), 'R': np.float64(0.7482), 'K': np.float64(0.7509), 'J': np.float64(0.7386), 'G': np.float64(0.756)}
+  ent2: {'U': np.float64(0.8694), 'R': np.float64(0.702), 'K': np.float64(0.7652), 'J': np.float64(0.7886), 'G': np.float64(0.6937)}
+  ent3: {'U': np.float64(0.974), 'R': np.float64(0.9111), 'K': np.float64(0.9381), 'J': np.float64(0.9525), 'G': np.float64(0.9415)}
+  k2: {'U': np.float64(79.4), 'R': np.float64(79.8), 'K': np.float64(79.6), 'J': np.float64(79.6), 'G': np.float64(79.2)}
+  k3: {'U': np.float64(371.2), 'R': np.float64(371.2), 'K': np.float64(370.8), 'J': np.float64(371.2), 'G': np.float64(370.2)}
+  P1 nest R>U: +0.2667 ± 0.0070 pass
+  P2 nest R>J: +0.1541 ± 0.0093 pass
+  P2 nest R>G: +0.0511 ± 0.0120 pass
+  P3 dp2 R>U: +0.1667 ± 0.0037 pass
+  P3 dp2 R>J: +0.0843 ± 0.0050 pass
+  P3 dp2 R>G: -0.0087 ± 0.0116 fail
+## E: n 10623, edges 33580, classes [3, 23, 215], sec 12143
+  nest: {'U': np.float64(0.4577), 'R': np.float64(0.9581), 'K': np.float64(0.9497), 'J': np.float64(0.9489), 'G': np.float64(0.9851)}
+  dp2: {'U': np.float64(0.3179), 'R': np.float64(0.2596), 'K': np.float64(0.3045), 'J': np.float64(0.2535), 'G': np.float64(0.2547)}
+  dp3: {'U': np.float64(0.1523), 'R': np.float64(0.1196), 'K': np.float64(0.1363), 'J': np.float64(0.1017), 'G': np.float64(0.1142)}
+  nmi2: {'U': np.float64(0.3845), 'R': np.float64(0.1375), 'K': np.float64(0.1501), 'J': np.float64(0.1631), 'G': np.float64(0.1082)}
+  nmi3: {'U': np.float64(0.6383), 'R': np.float64(0.6389), 'K': np.float64(0.6416), 'J': np.float64(0.6159), 'G': np.float64(0.6499)}
+  ent2: {'U': np.float64(0.6649), 'R': np.float64(0.0976), 'K': np.float64(0.1092), 'J': np.float64(0.1326), 'G': np.float64(0.0626)}
+  ent3: {'U': np.float64(0.9729), 'R': np.float64(0.9489), 'K': np.float64(0.9605), 'J': np.float64(0.9469), 'G': np.float64(0.957)}
+  k2: {'U': np.float64(23.2), 'R': np.float64(23.0), 'K': np.float64(23.6), 'J': np.float64(23.2), 'G': np.float64(22.8)}
+  k3: {'U': np.float64(214.6), 'R': np.float64(214.6), 'K': np.float64(214.6), 'J': np.float64(215.4), 'G': np.float64(214.8)}
+  P1 nest R>U: +0.5003 ± 0.0517 pass
+  P2 nest R>J: +0.0092 ± 0.0029 pass
+  P2 nest R>G: -0.0270 ± 0.0031 fail
+  P3 dp2 R>U: -0.0582 ± 0.0064 fail
+  P3 dp2 R>J: +0.0062 ± 0.0028 pass
+  P3 dp2 R>G: +0.0049 ± 0.0040 fail
+## F: n 14158, edges 28669, classes [1, 110, 238], sec 17119
+  nest: {'U': np.float64(0.4521), 'R': np.float64(0.6952), 'K': np.float64(0.5999), 'J': np.float64(0.5916), 'G': np.float64(0.6037)}
+  dp2: {'U': np.float64(0.1887), 'R': np.float64(0.2191), 'K': np.float64(0.2074), 'J': np.float64(0.196), 'G': np.float64(0.2067)}
+  dp3: {'U': np.float64(0.1223), 'R': np.float64(0.1394), 'K': np.float64(0.1355), 'J': np.float64(0.1227), 'G': np.float64(0.1327)}
+  nmi2: {'U': np.float64(0.5425), 'R': np.float64(0.5507), 'K': np.float64(0.5533), 'J': np.float64(0.5202), 'G': np.float64(0.5559)}
+  nmi3: {'U': np.float64(0.6339), 'R': np.float64(0.633), 'K': np.float64(0.635), 'J': np.float64(0.6106), 'G': np.float64(0.6382)}
+  ent2: {'U': np.float64(0.9519), 'R': np.float64(0.8594), 'K': np.float64(0.8986), 'J': np.float64(0.8794), 'G': np.float64(0.8891)}
+  ent3: {'U': np.float64(0.9705), 'R': np.float64(0.917), 'K': np.float64(0.9423), 'J': np.float64(0.9332), 'G': np.float64(0.9339)}
+  k2: {'U': np.float64(110.2), 'R': np.float64(109.8), 'K': np.float64(109.4), 'J': np.float64(110.0), 'G': np.float64(110.4)}
+  k3: {'U': np.float64(238.0), 'R': np.float64(238.2), 'K': np.float64(237.4), 'J': np.float64(238.0), 'G': np.float64(238.2)}
+  P1 nest R>U: +0.2431 ± 0.0157 pass
+  P2 nest R>J: +0.1036 ± 0.0198 pass
+  P2 nest R>G: +0.0915 ± 0.0104 pass
+  P3 dp2 R>U: +0.0303 ± 0.0014 pass
+  P3 dp2 R>J: +0.0231 ± 0.0024 pass
+  P3 dp2 R>G: +0.0124 ± 0.0025 pass
+## per comparison, chunks passed: {'P1 nest R>U': np.int64(3), 'P2 nest R>J': np.int64(3), 'P2 nest R>G': np.int64(2), 'P3 dp2 R>U': np.int64(2), 'P3 dp2 R>J': np.int64(3), 'P3 dp2 R>G': np.int64(1)}
+## criteria (all three chunks): {'P1': ('PASS', np.int64(3)), 'P2': ('FAIL', np.int64(2)), 'P3': ('FAIL', np.int64(1))}
