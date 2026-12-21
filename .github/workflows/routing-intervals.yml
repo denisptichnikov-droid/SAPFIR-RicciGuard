@@ -1,0 +1,47 @@
+name: Independent paired evidence checks with grouped resampling
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-intervals.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          path: records
+          pattern: scores-*
+          run-id: 50924620207
+          github-token: ${{ github.token }}
+      - name: Confirm complete pairs and resample
+        run: |
+          pip install "numpy==1.26.4" "scipy==1.15.3"
+          python benchmark_rag/paired22.py --self-test
+          python benchmark_rag/archive22.py --folder records --emit --methods contrastBoost simple simpleMasked context maskedQuery boostMasked contrast permutedBoost weighted node nodeMasked edge path boostlocal rawWindow window tree permuted anchor walk residual project twostep gate rrf bm25 dense knn knnLocal knn32 oldHybrid foreign_contrastBoost foreign_context foreign_contrast foreign_tree
+      - uses: actions/upload-artifact@v4
+        with:
+          name: confirmed-retrieval
+          path: |
+            tables/*.csv
+            retrieval.npz
+          if-no-files-found: error
