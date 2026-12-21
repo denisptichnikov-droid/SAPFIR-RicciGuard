@@ -1,0 +1,49 @@
+name: Cache discovery embeddings for the frozen questions
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-cache.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare pinned inputs
+        run: |
+          pip install "pyarrow==19.0.1" "numpy==1.26.4"
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - name: Encode corpus
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install "numpy==1.26.4" https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+          python benchmark_rag/cache22.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-${{ matrix.dataset }}
+          path: arrays/*.npz
+          retention-days: 7
+          if-no-files-found: error
