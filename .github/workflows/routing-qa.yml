@@ -1,0 +1,58 @@
+name: Locked paired answer test - two corpora
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-qa.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [2wikimultihopqa, musique]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          name: reader
+          run-id: 50539391505
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: frozen
+          name: scores-${{ matrix.dataset }}
+          run-id: 50924620207
+          github-token: ${{ github.token }}
+      - name: Run common fixed reader on locked rankings
+        run: |
+          pip install "numpy==1.26.4" "pyarrow==19.0.1" dist/*.whl
+          python benchmark_rag/fresh22.py --dataset ${{ matrix.dataset }} --out corpus
+          ln -s frozen/ranks ranks
+          python benchmark_rag/qa22.py --methods contrastBoost simple weighted --shard ${{ matrix.shard }} --parts 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ matrix.dataset }}-${{ matrix.shard }}
+          path: scores/*.csv
+          if-no-files-found: error
+          retention-days: 30
