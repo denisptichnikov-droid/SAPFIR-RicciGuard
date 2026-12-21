@@ -1,4 +1,4 @@
-name: Cycle 4 - masked windows and dependency forest
+name: Audit the alias length and match masked query access for the simple control
 on:
   push:
     branches: [research/evidence-routing]

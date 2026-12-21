@@ -23,7 +23,8 @@ def windows(G,docs):
             for j,_,a in G.match(s):
                 if i==j: continue
                 left=s[max(0,a-10):a][::-1]
-                end=a+len(G.title[j])
+                from windows22 import span
+                end=a+span(s,a,G.title[j])
                 right=s[end:end+10]
                 out.setdefault((i,j),[]).append(([stem(t) for t in left],[stem(t) for t in right]))
     return out

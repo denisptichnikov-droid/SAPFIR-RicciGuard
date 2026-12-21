@@ -114,7 +114,12 @@ def evaluate(A,tr,te,shuffled=False):
         p=scores["contrast"]
         out["contrastBoost"]=select(p,edges)
         out["tree"]=select(p,edges,True)
-        out["boostlocal"]=select(scores["context"],conditional(A,tr,te,False))
+        noembed=conditional(A,tr,te,False)
+        out["boostlocal"]=select(scores["context"],noembed)
+        out["boostMasked"]=select(scores["maskedQuery"],noembed)
+        cols=list(range(24))+[56,57]
+        lightweight=predict(fit(X[tr][:,:,cols],A["Y"][tr]),X[te][:,:,cols])
+        out["simpleMasked"]=np.array([top(v) for v in lightweight])
     return out
 
 if __name__=="__main__":

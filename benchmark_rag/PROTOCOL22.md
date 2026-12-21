@@ -1,0 +1,19 @@
+# Protocol for the independent retrieval check
+
+This protocol precedes scoring any new question. The development runs and public corpus checks are already visible. The exact model name is fixed below. No re-selection on these two pools.
+
+## Selection and primary endpoint
+
+The primary contrast is contrastBoost minus simple, a supervised ranker receiving the original node features plus degree, unweighted and weighted one-step mass, and the weighted score and its rank. Both fit on the same development questions and judge the same 64 candidates, with common seeds, documents and MiniLM. The target uses more computation. The secondary simpleMasked model also receives the cosine between a document and the title-masked query and its change. We also compare weighted, which uses no labels, and node, an independently trained pointwise ranker with no link features but access to the common candidate pool.
+
+Primary endpoint is exact inclusion of all annotated passages among at most five complete documents and 1,024 reader tokens. Take the equal-weight mean of the two corpus proportions. A material retrieval effect must reach +3 percentage points against simple, with both paired 95% resampling intervals (questions and groups linked via shared support) strictly above zero and no per-corpus loss larger than two points. This test addresses the total effect of the package versus simple. It does not isolate a contribution from differential geometry, individual link features or the extra stage. In particular we will compare with context, edge, the permuted window control, and the strongest simpler development competitors. A failure will be recorded even if a different baseline is weaker.
+
+Only the primary contrast and endpoint are confirmatory. Report all controls, diagnostics and the direct contrast against simpleMasked. Two-sided McNemar tests with Holm correction are supplementary. Use 5,000 paired bootstrap draws within each dataset. Group by connected components of questions sharing at least one exact support passage. Check robustness on questions with no exact support in common with development and those with no support seen anywhere in the old corpus. No claims of independence between data sources or template families. The selected questions are from previously unused parts of public development releases, not hidden leaderboards.
+
+## Training and evaluation
+
+The original 1,000 questions per domain supply binary support labels. Dev comparisons use three question folds and where needed, nested folds. No answer string, ID, evidence label, question-specific distractor set, number of hops or reference decomposition may enter candidate construction or scoring. Each public development set contributes one global shuffled index of deduplicated title and body pairs from all selected questions, including distractors. Fresh selection checks old IDs and normalized questions using fresh22.py, with a deterministic cap of 1,600 for 2Wiki. Expected counts are 1,600 and 1,411 respectively. Token costs are calculated with the pinned Qwen tokenizer for each position. The main question sets remain fixed even if their documents appear in the older index.
+
+Secondary downstream check on every question using contrastBoost and simple, with the original Qwen2.5 0.5B Q4_K_M greedy reader, same prompts, up to 32 generated tokens, and the same packed context limits. Include the label-free weighted method in the answer comparison. Use EM and answer token F1, not a surrogate. Report inference limitations. No paid inference or query-time generation in the retrievers.
+
+A cross-domain variant uses only labels from the other corpus. Within-source permutation redistributes mention-window vectors across targets for each source at both train and application time. Lexical evidence already present in the other features remains intact. No comparison to an external system on the fresh sets unless it was actually run there.
