@@ -1,4 +1,4 @@
-name: Cycle 3 - nested validation of conditional link probabilities
+name: Cycle 4 - masked windows and dependency forest
 on:
   push:
     branches: [research/evidence-routing]
@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dataset: [hotpotqa, 2wikimultihopqa, musique]
+        dataset: [2wikimultihopqa, musique]
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
@@ -41,13 +41,21 @@ jobs:
           name: dev-${{ matrix.dataset }}
           run-id: 50920585168
           github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: views
+          name: views-dev-${{ matrix.dataset }}
+          run-id: 50923501258
+          github-token: ${{ github.token }}
+      - run: python benchmark_rag/tree22.py --self-test
       - name: Retrieve and evaluate
-        run: python benchmark_rag/conditional22.py
+        run: python benchmark_rag/views22.py
       - uses: actions/upload-artifact@v4
         with:
           name: scores-${{ matrix.dataset }}
           path: |
             scores22.csv
-            pair_train.npz
+            regular.npz
+            shuffled.npz
           if-no-files-found: error
           retention-days: 30
