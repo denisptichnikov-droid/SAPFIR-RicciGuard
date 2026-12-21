@@ -1,0 +1,51 @@
+name: Cycle 1 - lexical and geometric title transitions
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-dev.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [hotpotqa, 2wikimultihopqa, musique]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Load the pinned split
+        run: |
+          pip install "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1" 
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.dataset }} --out corpus
+      - uses: actions/download-artifact@v4
+        with:
+          path: arrays
+          name: dev-${{ matrix.dataset }}
+          run-id: 50920585168
+          github-token: ${{ github.token }}
+      - name: Retrieve and evaluate
+        run: python benchmark_rag/route22.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-${{ matrix.dataset }}
+          path: scores22.csv
+          if-no-files-found: error
+          retention-days: 30
