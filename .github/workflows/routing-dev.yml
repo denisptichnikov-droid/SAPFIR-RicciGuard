@@ -1,4 +1,4 @@
-name: Cycle 1 - lexical and geometric title transitions
+name: Cycle 2 - cross-fitted directional message ranking
 on:
   push:
     branches: [research/evidence-routing]
@@ -42,10 +42,12 @@ jobs:
           run-id: 50920585168
           github-token: ${{ github.token }}
       - name: Retrieve and evaluate
-        run: python benchmark_rag/route22.py
+        run: python benchmark_rag/learn22.py
       - uses: actions/upload-artifact@v4
         with:
           name: scores-${{ matrix.dataset }}
-          path: scores22.csv
+          path: |
+            scores22.csv
+            train.npz
           if-no-files-found: error
           retention-days: 30
