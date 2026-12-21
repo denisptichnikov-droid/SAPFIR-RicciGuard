@@ -1,0 +1,48 @@
+name: Mask mentions and encode link windows without evidence labels
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-views.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        dataset: [2wikimultihopqa, musique]
+        pool: [dev, fresh]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Encode corpus-conditioned text views
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install "pyarrow==19.0.1" "numpy==1.26.4"
+          if [[ "${{ matrix.pool }}" == "dev" ]]; then script=load_sets; else script=fresh22; fi
+          python benchmark_rag/$script.py --dataset ${{ matrix.dataset }} --out corpus
+          python benchmark_rag/windows22.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: views-${{ matrix.pool }}-${{ matrix.dataset }}
+          path: windows.npz
+          retention-days: 7
+          if-no-files-found: error
