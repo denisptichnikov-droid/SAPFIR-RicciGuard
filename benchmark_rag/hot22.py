@@ -16,7 +16,7 @@ def context(r):
     c=r["context"]
     return list(zip(c["title"],c["sentences"]))
 
-def main():
+def main(offset=0):
     raw=subprocess.check_output(["curl","-fsSL","--retry","5","--max-time","300",URL])
     assert hashlib.sha256(raw).hexdigest()==SHA
     rows=pq.read_table(io.BytesIO(raw)).to_pylist()
@@ -35,7 +35,11 @@ def main():
         if qid(r) in banned or k in old_text or k in seen:continue
         seen.add(k)
         chosen.append(r)
-        if len(chosen)==N:break
+        if len(chosen)==N+offset:break
+    previous=chosen[:offset]
+    chosen=chosen[offset:]
+    assert not set(map(qid,previous)).intersection(map(qid,chosen))
+    assert not set(map(question_key,previous)).intersection(map(question_key,chosen))
     assert len(chosen)==N==len(set(qid(r) for r in chosen))
     keys=sorted(set((t,"".join(s)) for r in chosen for t,s in context(r)))
     corpus=[dict(title=t,text=s) for t,s in keys]

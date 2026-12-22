@@ -15,10 +15,10 @@ def pieces(row):
 def supports(row):
     return {p for group in f.groups(row,"musique") for p in group}
 
-def main():
+def main(third=False):
     parser=argparse.ArgumentParser()
     parser.add_argument('partition',choices=['A','B'])
-    a=parser.parse_args()
+    a=argparse.Namespace(partition="C") if third else parser.parse_args()
     old=fetch("musique")
     dev=f.download("musique")
     f.SOURCES["musique"]=TRAIN
@@ -30,25 +30,32 @@ def main():
     old_sources=set().union(*(supports(r) for r in dev))
     pool=[[],[]]
     count=[Counter(),Counter()]
+    if third:
+        pool.append([])
+        count.append(Counter())
     for row in sorted(train,key=lambda r:f.sha("rg-mu23|"+f.qid(r))):
         i=f.qid(row)
         key=f.question_key(row)
         if i in ids or key in texts:continue
         hops=len(row["question_decomposition"])
         dest=0 if count[0][hops]<QUOTA[hops] else 1
+        if third and count[dest][hops]>=QUOTA[hops]:dest=2
         if count[dest][hops]>=QUOTA[hops]:continue
         ids.add(i)
         texts.add(key)
         count[dest][hops]+=1
         pool[dest].append(row)
     assert count[0]==count[1]==QUOTA
-    chosen=pool[int(a.partition=="B")]
+    if third:assert count[2]==QUOTA
+    chosen=pool[2] if third else pool[int(a.partition=="B")]
     for r in chosen:
         gold={p["idx"] for p in r["paragraphs"] if p["is_supporting"]}
         assert gold=={x["paragraph_support_idx"] for x in r["question_decomposition"]}
     obj,m=f.prepare("musique",chosen,old,fetch("musique_corpus"),set())
     assert m["fully_covered"]==m["queries"]==1411
-    other=pool[int(a.partition=="A")]
+    other=pool[0]+pool[1] if third else pool[int(a.partition=="A")]
+    assert not set(map(f.qid,other)).intersection(map(f.qid,chosen))
+    assert not set(map(f.question_key,other)).intersection(map(f.question_key,chosen))
     shared=set().union(*(pieces(r) for r in other))
     seen=set().union(*(supports(r) for r in other))
     rows={f.qid(r):r for r in chosen}
