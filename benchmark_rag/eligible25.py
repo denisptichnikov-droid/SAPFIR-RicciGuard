@@ -17,6 +17,7 @@ def collect():
             home=Path.cwd()
             try:
                 os.chdir(t)
+                Path("data").symlink_to(Path(__file__).resolve().parents[1]/"data",target_is_directory=True)
                 main(tag)
                 docs,qs,info=data()
                 g=TitleGate(docs)
