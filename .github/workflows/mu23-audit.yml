@@ -1,0 +1,34 @@
+name: Recompute stricter exclusions, link attribution and frozen-policy effects
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/mu23-audit.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Evaluate additional controls
+        run: |
+          pip install "numpy==1.26.4" "scipy==1.15.3"
+          python benchmark_rag/audit23.py --folder benchmark_rag/results23 --emit
+          python benchmark_rag/link_stats23.py
