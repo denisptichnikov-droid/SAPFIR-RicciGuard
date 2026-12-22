@@ -1,0 +1,63 @@
+name: Read 2,822 paired questions with identical Qwen settings
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/mu23-reader.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [A, B]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          name: reader
+          run-id: 50539391505
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: ranks
+          name: ranks-${{ matrix.part }}-old
+          run-id: 51003480082
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: ranks
+          name: ranks-${{ matrix.part }}-similar
+          run-id: 51003480082
+          github-token: ${{ github.token }}
+      - name: Evaluate greedy short answers
+        run: |
+          pip install "numpy==1.26.4" dist/*.whl
+          python benchmark_rag/data23.py ${{ matrix.part }}
+          python benchmark_rag/qa22.py --methods old23 new23 --shard ${{ matrix.shard }} --parts 10
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa23-${{ matrix.part }}-${{ matrix.shard }}
+          path: scores/*.csv
+          if-no-files-found: error
+          retention-days: 10
