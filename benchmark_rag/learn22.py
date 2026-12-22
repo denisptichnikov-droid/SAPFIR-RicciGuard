@@ -21,7 +21,7 @@ def ranks(v):
 def fraction(total,weights,terms):
     return sum(weights[t] for t in weights.keys() & terms)/total
 
-def features(G,D,q,d,b,idf):
+def features(G,D,q,d,b,idf,*,candidate_ids=None):
     rrf,exact,base=anchors(G,q,d,b)
     mass=step(G,D,q,d,base,idf)
     scores={name:base+v for name,v in mass.items()}
@@ -41,8 +41,8 @@ def features(G,D,q,d,b,idf):
     ids=list(dict.fromkeys([int(j) for key in ("anchor","weighted","residual","project","dense","bm25")
                                        for j in plain[key]]+
                             top(mixed+.35*second,K).tolist()))[:K]
-    ids=np.array(ids)
-    assert len(set(ids))==K
+    ids=np.array(ids if candidate_ids is None else candidate_ids)
+    assert ids.shape==(K,) and len(set(ids))==K
     weights={w:float(idf.get(w,0.)) for w in set(words(q))}
     total=sum(weights.values())+1.e-6
     def cov(terms):return fraction(total,weights,terms)

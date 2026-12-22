@@ -66,6 +66,7 @@ class Paths:
         T.data[:]=1.
         self.titles=T
         X.data[:]=1.
+        self.trans=X.T.tocsr()
         self.occ=X
         # A document can point to another through a rare third term or phrase.
         H=(X+.75*T).tocsr()
@@ -99,7 +100,7 @@ class Paths:
         w=weights/(weights.sum()+1.e-6)
         hit=self.occ[seeds][:,qi].toarray()
         impact=self.lookup[qi].toarray()
-        covers=self.occ[:,qi].toarray().T
+        covers=self.trans[qi].toarray()
         left=hit@w
         residual=(1-hit)*w
         right=residual@covers
@@ -142,6 +143,8 @@ class Paths:
         residual_score=(strength*remaining).max(0)
         bridged=rho.max(0)
         raw_score=(strength*edge*(.08+np.maximum(d,0))).max(0)
+        purely_dense=(strength*sem*(.08+np.maximum(d,0))).max(0)
+        pure_terms=(strength*hidden*(.08+np.maximum(d,0))).max(0)
         prf_rank=order(.5*unit(dc)+.5*prf)
         residual_rank=order(residual_score)
         link_rank=order(bridged)
@@ -153,6 +156,9 @@ class Paths:
                "dense":mix(core,[16,16],dense_rank,bm_rank),
                "feedback":mix(core,[16,16],plain,prf_rank),
                "residual":mix(core,[16,16],plain,residual_rank),
+               "semantic":mix(core,[16,16],plain,order(purely_dense)),
+               "words":mix(core,[16,16],plain,order(pure_terms)),
+               "similar32":mix(core,[32],raw_rank),
                "similar":mix(core,[16,16],plain,raw_rank),
                "bridge":mix(core,[16,16],plain,link_rank),
                "bridge32":mix(core,[32],link_rank),

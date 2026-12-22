@@ -1,0 +1,62 @@
+name: Build feature banks for old MuSiQue training and model selection
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/mu23-extract.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        pool: [dev, fresh]
+        policy: [old, feedback, semantic, words, similar, bridge]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          path: arrays
+          name: ${{ matrix.pool }}-musique
+          run-id: ${{ matrix.pool == 'dev' && '50920585168' || '50920812438' }}
+          github-token: ${{ github.token }}
+      - name: Rebuild previous development data
+        run: |
+          if [ "${{ matrix.pool }}" = dev ]; then python benchmark_rag/load_sets.py --dataset musique --out corpus; else python benchmark_rag/fresh22.py --dataset musique --out corpus; fi
+      - uses: actions/download-artifact@v4
+        with:
+          path: views
+          name: views-${{ matrix.pool }}-musique
+          run-id: 50923501258
+          github-token: ${{ github.token }}
+      - name: Extract a fixed set of 64 candidates
+        run: |
+          mode=""
+          if [ "${{ matrix.pool }}" = dev ]; then mode=--train; fi
+          python benchmark_rag/features23.py ${{ matrix.policy }} $mode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank-${{ matrix.pool }}-${{ matrix.policy }}
+          path: features23.npz
+          if-no-files-found: error
+          retention-days: 10
