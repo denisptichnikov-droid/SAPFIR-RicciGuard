@@ -1,0 +1,53 @@
+name: Factorial test on disjoint science fact pairs
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/qasc27-study.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: bank27-*
+          merge-multiple: true
+          path: bank
+          run-id: 51124734436
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: bank26-train-0
+          path: bank
+          run-id: 51121432505
+          github-token: ${{ github.token }}
+      - name: Frozen pair interventions and component bootstrap
+        run: python benchmark_rag/science27.py bank
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study27
+          path: |
+            study27.npz
+            *27.csv
+          if-no-files-found: error
