@@ -25,7 +25,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A random set of $r$ items is required in full. A selector sees the exact probabilities that each $t$-set is included, then chooses $k$ items. We determine the leading constant in the worst-case expected ratio to a selector knowing the entire distribution, for fixed $1\le t<r$ and every $r\le k=o(n)$. Each extra order of joint information improves the guaranteed scale by a factor of order $n/k$. For individual marginals we determine the order of the relative error, including a change at $k=r^2-1$, and its leading coefficient for fixed $k$ above that threshold. We give an exact finite moment program for equal marginals and an explicit example showing that equal marginals need not be least favourable. All results allow unlimited computation. We discuss the implications and limitations for retrieving multiple supporting documents.
+A random set of $r$ items is required in full. A selector sees the exact probabilities that each $t$-set is included, then chooses $k$ items. We determine the leading constant in the worst-case expected ratio to a selector knowing the entire distribution, for fixed $1\le t<r$ and every $r\le k=o(n)$. Each extra order of joint information improves the guaranteed scale by a factor of order $n/k$. For individual marginals we determine the order of the relative error, including a change at $k=r^2-1$, and its leading coefficient for fixed $k$ at or above that threshold. We give an exact finite moment program for equal marginals and an explicit example showing that equal marginals need not be least favourable. All results allow unlimited computation. We discuss the implications and limitations for retrieving multiple supporting documents.
 \end{abstract}
 
 \section{Decision problem}
@@ -207,7 +207,7 @@ Fill the remaining slots uniformly from the complement of $A$. Counting edges en
  +\frac{\C{k-j}{r-1}}{\C{n-a}{r-1}}
  \left(\frac{rj}{k}-o(\eps)\right).
 \]
-This first forces $a=\Omega(n^{r/(r+1)})$. Expanding the second term and dividing by $L$ gives the lower coefficient in \eqref{minc} with $c=a/n^{r/(r+1)}$ bounded away from zero and infinity. Minimizing proves the claim.
+Since $\C n{r-1}/\C{n-a}{r-1}\ge1$, we obtain $\fall jr/(La^r)\le (1+o(1))\eps$ and hence $a=\Omega(n^{r/(r+1)})$. The binomial ratio is $1+(r-1)a/n+O((a/n)^2+a/n^2)$. Dividing by $L$ now gives the lower coefficient in \eqref{minc} with $c=a/n^{r/(r+1)}$ bounded away from zero and infinity. Minimizing proves the claim.
 \end{proof}
 \section{Equal marginals and a finite separation}
 Denote the minimax ratio restricted to $m_D$ constant over $D$ by $R_{\rm flat}$. Put $b=n-k$ in this section.
@@ -254,7 +254,10 @@ Split the vertices into groups of eight and six. Draw $T$ uniformly given its co
 6/13&4&(49/12,15/4,-)&(0,16/5,11/20)
 \end{array}
 \]
-Every world has degrees 16 on $A$ and 15 on $B$. Expected total weights by type are $(427,810,180)/13$. The mean payoffs for outputs with $0,\ldots,5$ vertices of $A$ are $(120,139.5,152.5,159,159,152.5)/13$. The mean optimum is at least the mean weight of $T$, equal to $517/13$. A guarantee on every world cannot exceed the ratio of these expectations. The gap to the flat value is at least $1/6721$. This gives an upper bound on the unrestricted value only.
+Every world has degrees 16 on $A$ and 15 on $B$. Expected total weights by type are $(427,810,180)/13$. The mean payoffs for outputs with $0,\ldots,5$ vertices of $A$ are 
+\[
+ \frac{1}{13}\,(120,139.5,152.5,159,159,152.5).
+\] The mean optimum is at least the mean weight of $T$, equal to $517/13$. A guarantee on every world cannot exceed the ratio of these expectations. The gap to the flat value is at least $1/6721$. This gives an upper bound on the unrestricted value only.
 \end{proof}
 
 \section{Cut queries}
@@ -276,6 +279,22 @@ For a fully specified hypergraph the objective is the densest $k$-subhypergraph 
 The accompanying \texttt{theory26.py} expands 403 small instances with two hidden sets each. It checks 27,896 individual marginals, 398,902 candidate outputs and 592,128 cut values on relevant odd ranks. It also checks 1,820 triangular systems and 1,830 pairs of finite bounds. The two-class example is enumerated over all $476\cdot2002$ combinations with integer weights scaled by 60.
 The independent \texttt{flat26.py} evaluates the reduced program for 1,682 choices of parameters. In 373 cases it also solves the full edge program, requiring agreement to $10^{-8}$. For $(n,k,r,t)=(14,5,4,2)$ the reduced program gives $0.064935$ while the general flat lower bound is $0.045455$. The size condition in Theorem~\ref{flat} matters.
 For fixed $k$ the script checks the scaling of the explicit \emph{upper construction} in Theorem~\ref{second} at 261 parameter points. These numerical checks do not determine the unrestricted finite minimax ratio.
+
+For $k=5$ the table shows the explicit upper bound from \eqref{upper} divided by $L$. It uses the partition size of Theorem~\ref{main} without finite-size optimization. The slow convergence for some ranks cautions against applying the asymptotic formula to 14 candidates.
+\begin{center}
+\begin{tabular}{ccrrr}
+\toprule
+$r$ & $t$ & $n=10^3$ & $n=10^6$ & $n=10^9$\\
+\midrule
+2 & 1 & 1.25700 & 1.02565 & 1.00256\\
+3 & 1 & 1.82190 & 1.10162 & 1.01703\\
+3 & 2 & 1.11098 & 1.00343 & 1.00011\\
+4 & 1 & 3.54528 & 1.31414 & 1.06858\\
+4 & 2 & 1.29298 & 1.01533 & 1.00096\\
+4 & 3 & 1.04852 & 1.00074 & 1.00001\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Scope for retrieval.}
 Here $X$ is a single required set of known size and costs are equal. A retrieval system may observe text, a query, aliases, variable lengths, and approximate scores. Our theorem does not impose its worst case on such a system. A degree computed \emph{after} scoring document pairs can encode pair identity through the scoring rule. It is not necessarily a calibrated singleton marginal. The empirical interventions in studies 26 and 27 distinguish these stages. Neither empirical gains nor generation accuracy follow from the theorem. Open problems include sharp corrections for general $t>1$ and nonuniform costs.
