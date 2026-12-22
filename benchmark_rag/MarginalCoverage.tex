@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=26mm]{geometry}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{R_{n,k,r,t}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\title{Complete evidence recovery from low-order marginals\\[3pt]
+\large Sharp minimax ratios for weighted uniform hypergraphs}
+\author{RicciGuard research note}
+\date{22 December 2026 \quad Working draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A random set of $r$ items is required in full. A selector sees the exact probabilities that each $t$-set is included, then chooses $k$ items. We determine the leading constant in the worst-case expected ratio to a selector knowing the entire distribution, for fixed $1\le t<r$ and every $r\le k=o(n)$. Each extra order of joint information improves the guaranteed scale by a factor of order $n/k$. For individual marginals we determine the order of the relative error, including a change at $k=r^2-1$, and its leading coefficient for fixed $k$ above that threshold. We give an exact finite moment program for equal marginals and an explicit example showing that equal marginals need not be least favourable. All results allow unlimited computation. We discuss the implications and limitations for retrieving multiple supporting documents.
+\end{abstract}
+
+\section{Decision problem}
+Let $X$ be one random $r$-subset of $[n]$. A nonzero nonnegative weight vector $w$ on the $r$-subsets specifies its law up to scale. For a $k$-set $S$ write
+\[
+ U_w(S)=\sum_{e\subseteq S} w_e,\qquad
+ \opt(w)=\max_{|S|=k}U_w(S),\qquad
+ m_D=\sum_{e\supseteq D} w_e\quad (|D|=t).
+\]
+We take $w$ of total mass one unless specified. In that case $U_w(S)=\Pr(X\subseteq S)$.
+The selector sees only the entire labelled vector $m=m_t(w)$. This also determines every lower order by double counting. Its private randomness is drawn after the adversary fixes $w$. Define
+\[
+ \R=\sup_{\pi}\inf_{w}\frac{\E_{S\sim\pi(m_t(w))} U_w(S)}{\opt(w)} .
+\]
+All policies may randomize and optimize without computational restrictions. For $t=r$ the ratio is one. Throughout, $1\le t<r\le k\le n$, $d=r-t$, and out-of-range binomial coefficients are zero.
+
+If the utility were instead $\E|X\cap S|$, the $k$ largest individual marginals would always be optimal. Requiring all documents changes the information needed. Even perfect calibration of each individual inclusion probability leaves uncertainty about which items must be recovered together.
+
+\section{Sharp leading term}
+Set
+\[
+ M=\max_{t\le i\le k-d}\C it\C{k-i}d,\quad
+ j=\left\lfloor\frac{t(k+1)}r\right\rfloor,\quad
+ L=\frac{\C rt M}{\C kt\C nd}.
+\]
+The ratio of consecutive terms shows that $j$ is the largest maximizer. In fact the step from $i-1$ to $i$ is nondecreasing exactly when $ri\le t(k+1)$ within the feasible range. The sum of the terms over $i=0,\ldots,k$ is $\C{k+1}{r+1}$ by splitting at the $(t+1)$st element. Each term is at most $\C kr$. Thus $L=\Theta_r((k/n)^d)$ uniformly.
+
+\begin{theorem}\label{main}
+For fixed $r,t$ as $k/n\to0$, uniformly in $k\ge r$,
+\[
+ L\,\frac{\C nd}{\C{n-j}d}\ \le\ \R\
+ \le\ L\left(1+O_r\left((k/n)^{t/(r+1)}\right)\right).
+\]
+If also $k\to\infty$, the equivalent is
+$\C rt(t/r)^t(1-t/r)^d(k/n)^d$.
+\end{theorem}
+\begin{proof}
+\textit{A selector.}
+Choose a $j$-set $J$ maximizing $\sum_{D\subseteq J, |D|=t}m_D$.
+A uniformly sampled $j$-subset of an optimal $k$-set gives the comparison
+\[
+ \sum_e \C{|e\cap J|}t w_e\ \ge\
+ \frac{\C jt}{\C kt}\C rt\,\opt(w).
+\]
+Complete $J$ uniformly without replacement. If $h=|e\cap J|\ge t$, the chance of covering $e$ is
+$P_h=\C{k-j}{r-h}/\C{n-j}{r-h}$. For $n\ge(t+1)k$,
+\[
+ \frac{P_{h+1}}{P_h}
+ =\frac{n-j-r+h+1}{k-j-r+h+1}
+ \ \ge\ t+1\ \ge\ \frac{h+1}{h+1-t}
+ \qquad(t\le h<r).
+\]
+Hence $P_h\ge\C ht P_t$. Summation proves the lower bound. For $t=1$ the core consists of the $j$ highest degrees. For $t>1$ finding the best core can itself be expensive.
+
+\textit{Indistinguishable inputs.}
+Split the vertices into $A,B$ of sizes $a,b=n-a$, where $a=\lceil n(k/n)^{t/(r+1)}\rceil$. For sufficiently small $k/n$ we have $a\ge k+t$ and $b\ge r$.
+Hide a uniform $k$-set $T\subset A$. Give the edges of $T$ weight $1/\C{k-t}d$ each, of total weight $W=\C kt/\C rt$. Every $t$-set inside $T$ has weight one in its marginal.
+
+For each $U\subset A$ of size $h\le t$, add a total mass $x_U$ spread uniformly over all edges whose intersection with $A$ is exactly $U$. First set
+$x_U=1-\ind_{\{U\subseteq T\}}$ for $|U|=t$.
+For $l=t-1,t-2,\ldots,0$, define for every $l$-set $U\subset A$
+\[
+ M_U=\sum_{h=l+1}^t\C{r-h}{t-l}
+       \sum_{\substack{V\supset U,\ V\subset A\\|V|=h}}x_V,
+ \qquad
+ x_U=\frac{\max_{U'\subset A,\ |U'|=l} M_{U'}-M_U}{\C{r-l}{t-l}} .
+\]
+These masses are nonnegative. For any $t$-set $D$ with $D\cap A=U$, each higher layer contributes its mass times the probability of containing $D\cap B$. Thus its final marginal equals $\max M_{U'}/\C b{t-l}$. The maximum is independent of $T$ by permutation symmetry within $A$. Subsequent layers leave it unchanged. The pure $A$ marginals are one. This proves equality of all observed inputs, including total mass since $\sum_D m_D=\C rt\sum_e w_e$.
+
+Induction gives $x_U=O_r(a^{t-l})$ and mixed marginals $O_r((a/b)^{t-l})<1$ for small $k/n$. Summing the marginals inside any $k$-set bounds its weight by $W$, attained by $T$. Normalizing all worlds by their common mass changes no ratio.
+
+\textit{Payoff.}
+Every decision is independent of $T$. For a fixed output with $i$ vertices in $A$, its expected ratio is
+\begin{equation}\label{upper}
+ \frac{\C ir}{\C ar}+
+ \frac1W\sum_{h=0}^t
+ \frac{\C ih\C{k-i}{r-h}}{\C b{r-h}}\,\E_T x_{U_h},
+\end{equation}
+where $U_h$ is any fixed $h$-set in $A$. This is still an upper bound if some mixed marginal exceeds one, since $T$ is feasible. Some world has ratio at most the maximum of this display over feasible $i$.
+The $h=t$ term is at most $L\C nd/\C bd=L(1+O_r(a/n))$.
+For $h<t$ the term is $O_r((k/n)^d(a/n)^{t-h})$. The first term is at most $(k/a)^r$. Dividing by $L$ bounds the relative excess by
+$O_r(a/n+(k/a)^r/(k/n)^d)$. Our choice of $a$ balances these terms. The final equivalent follows from $j/k\to t/r$.
+\end{proof}
+\section{How fast does the degree guarantee converge?}
+In this section $t=1$. Write $x=k/n$, $j=\lfloor(k+1)/r\rfloor$, and $\fall uv=u(u-1)\cdots(u-v+1)$. The worst case has a change of regime when an optimal core first fits an entire edge.
+
+\begin{theorem}\label{second}
+For fixed $r$ and $x\to0$, uniformly for $k>r$,
+\[
+ \frac{R_{n,k,r,1}}{L}-1=
+ \begin{cases}
+  \Theta_r(x^{1/r})& r<k<r^2-1,\\
+  \Theta_r(x^{1/(r+1)})& k\ge r^2-1.
+ \end{cases}
+\]
+If $k\ge r^2-1$ is fixed, let
+$\ell=(rj/k)\fall{k-j}{r-1}$,
+$c_*=[r\fall jr/((r-1)\ell)]^{1/(r+1)}$.
+Then
+\[
+ \frac{R_{n,k,r,1}}L
+ =1+(r-1)(1+1/r)c_* n^{-1/(r+1)}+o(n^{-1/(r+1)}).
+\]
+In particular $r=2,\ k=5$ gives
+$R=(2.4/n)(1+\tfrac32\sqrt[3]{5/n}+o(n^{-1/3}))$.
+\end{theorem}
+\begin{proof}
+\textit{Upper bounds.}
+In the proof of Theorem~\ref{main} the degree construction has $x_\varnothing=0$. Its payoff for an output with $i$ elements in $A$ is bounded by
+\begin{equation}\label{up2}
+ \frac{\C ir}{\C ar}
+ +\frac{ri}{k}\frac{\C{k-i}{r-1}}{\C{n-a}{r-1}}(1-k/a).
+\end{equation}
+For $j<r$, $k$ is bounded in terms of $r$. Take $a=\lceil C_r n x^{1/r}\rceil$. For $i<r$ the first term vanishes. For $i\ge r$ the second term has a strict leading gap below $L$, uniform over the finitely many $k,i$. The first term is at most $O_r(C_r^{-r}L)$, absorbed by that gap for large enough $C_r$. This proves the first upper bound. For $j\ge r$ the order bound follows from Theorem~\ref{main}. For fixed $k$ in this regime take $a\sim c n^{r/(r+1)}$. Only leading maximizers of the second term matter, and the largest one has the largest first term. Dividing by $L\sim\ell n^{1-r}$, the coefficient of $n^{-1/(r+1)}$ is at most
+\begin{equation}\label{minc}
+ (r-1)c+\frac{\fall jr}{\ell c^r}.
+\end{equation}
+Its minimum is at $c_*$.
+
+\textit{Minimax reduction.}
+Fix a feasible vector of degrees of a probability distribution. On this compact fibre, $\opt(w)\ge\C kr/\C nr>0$ by uniform selection. Apply finite-dimensional minimax to the simplex of actions and the compact convex hull of $w/\opt(w)$ over the fibre. Its value is the minimum of $\opt(q)$ over that hull. If $q=\sum_i\lambda_i w_i/\opt(w_i)$, put $H=\sum_i\lambda_i/\opt(w_i)$. A random world $g=Hw_i$ with probability $\lambda_i/(H\opt(w_i))$ has
+\[
+ \E g=q,\qquad \E\opt(g)=1,\qquad
+ d_v=\sum_{e\ni v}g_e\quad\text{common to all worlds}.
+\]
+It suffices to prove a uniform lower bound on $z=\opt(q)=(1+\eps)L$ for these mixtures. Policies can be chosen separately on each fibre. In studying the infimum we may restrict to $\eps=o(1)$ by the upper bounds.
+
+\textit{Where the mass must be.}
+Let $D_v=kd_v/r$ sorted in descending order. For an optimal $k$-set $T$ of $g$, $\E\sum_{v\in T}D_v\ge k$. Completing the $j$ highest degrees uniformly gives
+\[
+ \sum_{v\le j}D_v\le j(1+\eps),\qquad \sum_{v\le k}D_v\ge k,\qquad
+ \sum_{v\le k}(D_v-1)_+=O_r(k\eps).
+\]
+For the last bound, if $D_j\ge1$ use the average of the top $j$ for the remaining terms. Otherwise $D_j\ge1-j\eps/(k-j)$, and the deficit among the first $j$ is at most $j^2\eps/(k-j)$. Consequently $\E\sum_{v\in T}(1-D_v)_+=O_r(k\eps)$.
+
+Write $W_0=\sum_e q_e$. Use the \emph{smallest} maximizing core size $j_0$ here, so $k-j_0\ge r$ for $k>r$. Indeed $j_0=\lceil(k+1)/r\rceil-1\le k-r$. Let $P_s$ denote the probability of completion for an edge meeting that core in $s$ vertices. For the top $j_0$ core $J_0$, the mass outside it is at least $W_0-d(J_0)$ where $d(J)=\sum_{v\in J}d_v$. Therefore
+\[
+ z\ge P_1d(J_0)+P_0(W_0-d(J_0))
+ \ge L+P_0(W_0-d(J_0)).
+\]
+Here $d(J_0)\ge rj_0/k$, $d(J_0)=O_r(1)$ and $P_0=\Theta_r(x^r)$. This gives
+$W_0=O_r(1+\eps/x)$.
+
+Set $A=\{v:D_v\ge1-C_r\eps\}$ with a sufficiently large fixed $C_r$. For $\eps>0$ small, $a=|A|\le 2kW_0$.
+The expected number of vertices of $T$ outside $A$ is $O_r(k/C_r)$. Edges in $T$ lost on deleting them have expected total mass at most $(r/k)O_r(k/C_r)\le1/2$. Thus $U_q(A)\ge1/2$. Theorem~\ref{main}'s lower bound ensures $\eps>0$. Eventually $a\ge k$, since otherwise $z\ge1/2$.
+A random $k$-subset of $A$ gives $z\ge\C kr/(2\C ar)$, whence
+\[
+ x+\eps\ \gtrsim_r\ a/n\ \gtrsim_r\ x^{1/r}.
+\]
+For $j\ge r$, use a random $j$-core $J$ in $A$ and complete in $[n]\setminus J$. Now $P_s\ge sP_1+\frac12\ind_{\{s=r\}}$ for $1\le s\le r$ and small $x$. This gives
+\[
+ z\ge(1-C_r\eps)L+\frac14\frac{\C jr}{\C ar},
+ \qquad \eps(x+\eps)^r\gtrsim_r x.
+\]
+Together these give both lower bounds in order.
+
+\textit{Sharp coefficient for fixed $k$ and $j\ge r$.}
+We may assume $\eps=O(n^{-1/(r+1)})$ along a minimizing sequence. Enlarge $A$ by taking the threshold $1-\tau$ with $\tau=\sqrt{\eps}$. Again $a/n=O(\eps)$ by the bound on $W_0$. For any $j$-set $J$ in $A$, use the previous completion within all $n$ vertices. For $s\ge2$,
+$P_s-sP_1\ge c_{r,k} n^{2-r}$ with $c_{r,k}>0$. Since $P_1d(J)\ge(1-\tau)L$, the total $q$-mass of edges meeting $J$ at least twice is $O(\tau/n)$. Every pair in $A$ extends to such a $J$. For each $v\in A$ the mass through $v$ also meeting $A\setminus\{v\}$ is therefore $O(\tau a/n)=o(\eps)$.
+
+Let $v_e=\E[g_e\ind_{\{e\subseteq T\cap A\}}]$, $V=\sum_e v_e$. The expected number of discarded vertices is $O(\eps/\tau)=o(1)$, so $V=1-o(1)$. Put $B_0=\E|T\cap A|=k-o(1)$ and, on $A$,
+\[
+ p_i=\Pr(i\in T)/B_0,\qquad \rho_i=\frac{\sum_{e\ni i}v_e}{rV}.
+\]
+Both are probability vectors. As $\max_i D_i\le1+O(\eps)$ for fixed $k$ and $\sum_{e\ni i} v_e\le d_i\Pr(i\in T)$, we have $p_i\ge(1-o(1))\rho_i$ uniformly. Moreover $\max_i\rho_i=o(1)$ by the preceding pair bound and $v_e\le q_e$. Hence $\max_i p_i=o(1)$ by summing the inequality over all other vertices. Removing only vertices with $D_i<1$ implies
+$\sum p_i(D_i-1)\ge0$ and $\sum p_i|D_i-1|=O(\eps)$.
+
+Draw $j$ independent samples from $p$ conditional on distinctness to form $J$. Conditional on any fixed distinct tuple of at most $j$ entries, the probability of a collision involving another draw is $O_{k}(\max p_i)$. Thus each one-point probability is distorted by a factor $1+o(1)$. Applying this to the centred values $D_i-1$ gives $\E d(J)\ge(rj/k)(1-o(\eps))$. Each distinct $r$-tuple likewise gives
+\[
+ \E U_q(J)\ge(1-o(1))\fall jr \sum_e v_e\prod_{i\in e}\rho_i
+ \ge(1-o(1))\fall jr/a^r .
+\]
+Indeed, Jensen's inequality for the logarithm with weights $v_e/V$ bounds the mean product from below by
+$\exp(r\sum_i\rho_i\log\rho_i)\ge a^{-r}$, with zero weights omitted.
+
+Fill the remaining slots uniformly from the complement of $A$. Counting edges entirely in $J$ and edges meeting $A$ in exactly one selected vertex yields
+\[
+ z\ge(1-o(1))\frac{\fall jr}{a^r}
+ +\frac{\C{k-j}{r-1}}{\C{n-a}{r-1}}
+ \left(\frac{rj}{k}-o(\eps)\right).
+\]
+This first forces $a=\Omega(n^{r/(r+1)})$. Expanding the second term and dividing by $L$ gives the lower coefficient in \eqref{minc} with $c=a/n^{r/(r+1)}$ bounded away from zero and infinity. Minimizing proves the claim.
+\end{proof}
+\section{Equal marginals and a finite separation}
+Denote the minimax ratio restricted to $m_D$ constant over $D$ by $R_{\rm flat}$. Put $b=n-k$ in this section.
+\begin{theorem}\label{flat}
+Let $D^*$ maximize $y_r$ over $y_h\ge0$, $\max(0,r-b)\le h\le r$, subject to
+\[
+ \sum_h\C hs y_h=\frac{\C ks\C rs}{\C ns},\qquad 0\le s\le t .
+\]
+Then $R_{\rm flat}=\C kr/(\C nr D^*)$ for every $n$. If $b-t+1\ge k(r-t)$, then
+\[
+ R_{\rm flat}=\frac{\C{k-t}{r-t}}{\C{n-t}{r-t}} .
+\]
+For $k=r$ under the same condition this is also the unrestricted value $\R=1/\C{n-t}{r-t}$.
+\end{theorem}
+\begin{proof}
+A uniform output gives expected utility $\C kr/\C nr$. Conversely a uniform permutation of any world with constant marginals hides the permutation completely and enforces this mean for every policy. It remains to maximize the optimum over these worlds. Fix a candidate $k$-set $T$ by symmetry and take $y_h=\Pr(|X\cap T|=h)$. Counting $s$-subsets gives the equations, including normalization. Conversely, after sampling $h$, draw uniformly within that layer. For a $t$-set containing $l$ items of $T$, the probability of inclusion is the expectation of
+$\C hl\C{r-h}{t-l}/(\C kl\C b{t-l})$. Its numerator is a polynomial of degree at most $t$. The moment equations match its expectation under a uniform $X$ for every feasible $l$. This proves sufficiency and the program.
+
+To attain the upper bound on $D^*$ from the last moment, work with unnormalized $t$-marginals one. Put weight $1/\C{k-t}d$ on each edge in $T$, zero on every other edge meeting $T$ in at least $t$ vertices, and weight $\alpha_h$ per edge with $h<t$ vertices in $T$. For $l=t-1,\ldots,0$ the equations are
+\[
+ \sum_{s=0}^{t-1-l}\C{k-l}s\C{b-t+l}{d-s}\alpha_{l+s}=1.
+\]
+Write $\beta_l=\C{b-t+l}d\alpha_l$, $c_l=(k-l)!(b-t+l)!$.
+Dividing by $c_l$ gives $\sum_s\C ds\beta_{l+s}/c_{l+s}=1/c_l$. Inverting the triangular system by the power series of $(1+z)^{-d}$ gives
+\[
+ \beta_l=\sum_{s=0}^{t-1-l}(-1)^s\C{d+s-1}s\frac{c_l}{c_{l+s}} .
+\]
+Successive absolute terms have ratio
+$(d+s)(k-l-s)/[(s+1)(b-t+l+s+1)]\le dk/(b-t+1)\le1$.
+Thus every weight is nonnegative. The weight inside $T$ is $\C kt/\C rt$ and the total is $\C nt/\C rt$. Substitution gives the stated value. For $k=r$ choose a largest $t$-marginal and complete it uniformly. That marginal dominates the heaviest edge, giving the matching bound for arbitrary inputs.
+\end{proof}
+
+For $k=o(n)$ the ratio $\R/R_{\rm flat}$ is asymptotic to $M/\C kr$. This is the maximum chance of exactly $t$ marked items in a uniform sample of $r$ from $k$, optimized over the number marked. Equal marginals can be easier even at the shortlist size used in our experiments.
+
+\begin{proposition}
+For $n=14,k=5,r=2,t=1$ the unrestricted ratio is at most $159/517$, strictly below $R_{\rm flat}=4/13$.
+\end{proposition}
+\begin{proof}
+Split the vertices into groups of eight and six. Draw $T$ uniformly given its composition in the following table. Within each of $T$ and its complement the three entries are per-edge weights for types $AA,AB,BB$. A dash denotes an absent type. All edges across the partition $T,T^c$ have weight zero.
+\[
+\begin{array}{cccc}
+\Pr& |T\cap A| & T & T^c\\ \hline
+7/13&5&(4,-,-)&(0,8/3,7/5)\\
+6/13&4&(49/12,15/4,-)&(0,16/5,11/20)
+\end{array}
+\]
+Every world has degrees 16 on $A$ and 15 on $B$. Expected total weights by type are $(427,810,180)/13$. The mean payoffs for outputs with $0,\ldots,5$ vertices of $A$ are $(120,139.5,152.5,159,159,152.5)/13$. The mean optimum is at least the mean weight of $T$, equal to $517/13$. A guarantee on every world cannot exceed the ratio of these expectations. The gap to the flat value is at least $1/6721$. This gives an upper bound on the unrestricted value only.
+\end{proof}
+
+\section{Cut queries}
+\begin{corollary}
+For a known uniform rank $r$ and access to every two-way cut weight, the expected minimax ratio is one for even $r$. For odd $r\ge3$ it is $R_{n,k,r,r-1}$, in particular $1/(n-r+1)$ for $k=r$ and sufficiently large $n$.
+\end{corollary}
+\begin{proof}
+For cut indicator vector $x$, the multilinear polynomial is
+\[
+ \sum_e w_e\Big(1-\prod_{i\in e}x_i-\prod_{i\in e}(1-x_i)\Big).
+\]
+Its nonempty coefficients below rank $r$ are $(-1)^{|D|+1}m_D$ and those at rank $r$ are $-(1+(-1)^r)w_e$. All coefficients are determined by Boolean evaluations via inclusion-exclusion. The parity distinction therefore gives precisely the information claimed.
+\end{proof}
+
+\section{Relation to previous work and checks}
+For a fully specified hypergraph the objective is the densest $k$-subhypergraph problem \cite{dk}. Our limits concern what can be inferred even with unlimited computation. Differences of weights preserving marginals are closely related to classical null designs \cite{design}. Reconstruction of random hypergraphs from pair projections \cite{bresler} asks about typical instances and a different loss. The parity phenomenon for cuts was studied by Chakrabarty and Liao \cite{cut}. Aksoy et al.\ \cite{aksoy} give lower bounds for approximation via cuts on general hypergraphs. Our focus is the sharp expected ratio for a prescribed uniform rank and a specified order of information. We make no priority claim for the parity identity, indistinguishability by itself, or the underlying optimization problem.
+
+\paragraph{Reproducible checks.}
+The accompanying \texttt{theory26.py} expands 403 small instances with two hidden sets each. It checks 27,896 individual marginals, 398,902 candidate outputs and 592,128 cut values on relevant odd ranks. It also checks 1,820 triangular systems and 1,830 pairs of finite bounds. The two-class example is enumerated over all $476\cdot2002$ combinations with integer weights scaled by 60.
+The independent \texttt{flat26.py} evaluates the reduced program for 1,682 choices of parameters. In 373 cases it also solves the full edge program, requiring agreement to $10^{-8}$. For $(n,k,r,t)=(14,5,4,2)$ the reduced program gives $0.064935$ while the general flat lower bound is $0.045455$. The size condition in Theorem~\ref{flat} matters.
+For fixed $k$ the script checks the scaling of the explicit \emph{upper construction} in Theorem~\ref{second} at 261 parameter points. These numerical checks do not determine the unrestricted finite minimax ratio.
+
+\paragraph{Scope for retrieval.}
+Here $X$ is a single required set of known size and costs are equal. A retrieval system may observe text, a query, aliases, variable lengths, and approximate scores. Our theorem does not impose its worst case on such a system. A degree computed \emph{after} scoring document pairs can encode pair identity through the scoring rule. It is not necessarily a calibrated singleton marginal. The empirical interventions in studies 26 and 27 distinguish these stages. Neither empirical gains nor generation accuracy follow from the theorem. Open problems include sharp corrections for general $t>1$ and nonuniform costs.
+
+\begin{thebibliography}{9}
+\bibitem{dk} E. Chlamt\'a\v c, M. Dinitz, C. Konrad, G. Kortsarz, and G. Rabanca.
+\href{https://arxiv.org/abs/1605.04284}{The Densest $k$-Subhypergraph Problem}. APPROX/RANDOM, 2016.
+\bibitem{design} R. L. Graham, S.-Y. R. Li, and W.-C. W. Li.
+\href{https://mathweb.ucsd.edu/~ronspubs/80_02_t_designs.pdf}{On the Structure of $t$-Designs}. SIAM J. Algebraic Discrete Methods, 1980.
+\bibitem{bresler} G. Bresler, C. Guo, Y. Polyanskiy, and A. Yao.
+\href{https://proceedings.mlr.press/v291/bresler25a.html}{Partial and Exact Recovery of a Random Hypergraph from its Graph Projection}. COLT, 2025.
+\bibitem{cut} D. Chakrabarty and H. Liao.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2026.150}{Query Complexity of Hypergraph Connectivity and Learnability Using CUT Oracles}. ESA, 2026.
+\bibitem{aksoy} S. G. Aksoy, E. Friedman, N. Veldt, and S. J. Young.
+\href{https://arxiv.org/abs/2610.17581}{Query Complexity of Densest Sub(hyper)graph Problems}. Preprint, 2026.
+\end{thebibliography}
+\end{document}

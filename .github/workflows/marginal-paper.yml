@@ -1,0 +1,34 @@
+name: Build the marginal coverage research note
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/marginal-paper.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install TeX
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install --no-install-recommends -y texlive-latex-base texlive-latex-recommended poppler-utils >/dev/null
+      - name: Build and verify
+        working-directory: benchmark_rag
+        run: |
+          export SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct -- MarginalCoverage.tex)
+          pdflatex -halt-on-error -interaction=nonstopmode MarginalCoverage.tex > pass1 || (tail -40 pass1 && exit 1)
+          pdflatex -halt-on-error -interaction=nonstopmode MarginalCoverage.tex > pass2 || (tail -40 pass2 && exit 1)
+          grep -E 'Warning|Overfull|Output written' pass2 || true
+          pdfinfo MarginalCoverage.pdf
+          pdftotext -layout MarginalCoverage.pdf check.txt
+          python -c "from pathlib import Path; print([len(p.strip()) for p in Path('check.txt').read_text().split(chr(12))]);from emit22 import emit;emit(Path('MarginalCoverage.pdf'))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marginal-coverage
+          path: benchmark_rag/MarginalCoverage.pdf
+          if-no-files-found: error
