@@ -12,8 +12,11 @@ def analyze(path,folder,out):
         z=np.load(folder/("audit"+p+".npz"))
         assert np.array_equal(d["qid"][1411*j:1411*(j+1)],z["qid"])
         data.append(z["values"].astype(float))
+        # The second raw field spans both the new index and its searches.
+        seconds=z["timing"].copy()
+        seconds[1]-=seconds[0]
         times.append(dict(partition=p,old_matched=int(z["same22"]),**dict(zip(
-            ("new_index_s","new_search_s","old_index_s","old_search_s"),z["timing"]))))
+            ("new_index_s","new_search_s","old_index_s","old_search_s"),seconds))))
     audit=dict(zip(z["fields"],np.vstack(data).T))
     def score(method,feature="complete"):
         return d["x"][list(d["metrics"]).index(feature),list(d["names"]).index(method)]

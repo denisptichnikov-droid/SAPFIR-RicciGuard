@@ -1,0 +1,66 @@
+{
+  "study23.npz": [
+    625570,
+    "3ec7cdc1f14c9e24ee4b95b0883cd30804879c221c750a34637720821b53bf84"
+  ],
+  "coverage23.csv": [
+    2473,
+    "c7d2f18f9d457d5c80712c9ce1315bdf1e7254026348adeccce773d3901b0ead"
+  ],
+  "metrics23.csv": [
+    92542,
+    "2c24568eea94059292dc842c1b879a1d21d7c5913ad4cd74955780058160a0da"
+  ],
+  "paired23.csv": [
+    31905,
+    "174a4bc902bb53f66f6c1b13870335a4b328947d075ebd9d700f84c0647173b2"
+  ],
+  "musique23.json.gz": [
+    41750,
+    "b57c6dfda0984b240278f654ffc50bece48634202b58f01472de1eeab7ef62a9"
+  ],
+  "auditB.npz": [
+    19557,
+    "1accac1e09a59f7e4eb4d514e4debeb5eb78455162813e3e2d7acc2e5bc11367"
+  ],
+  "auditA.npz": [
+    19581,
+    "62bcd49192229129b10c4e1f14947f1542e46b97f33a73636fd0881cb2804b45"
+  ],
+  "linksA.npz": [
+    25675,
+    "074b7012a95bb734b4f7859ff33d107843570316a3c2d000b122d8ea0b8d7042"
+  ],
+  "linksB.npz": [
+    25567,
+    "e7423c5841104f1ca72b2e9d9a165bc3130f5cccd9632a04dd80fac9a349e4b3"
+  ],
+  "audit23.csv": [
+    16948,
+    "943b28bc849fe74ddfb4075d9d0817036a747b07d392789669b4111342d1263b"
+  ],
+  "cost23.csv": [
+    185,
+    "8bdf2bc326fc9a31e7c741669ae71a86dd4689a91f966962150c9a3e8f850eac"
+  ],
+  "links23.csv": [
+    2196,
+    "7d264ecee3006db6af8695837becf269896f2f66dcc1eec1a1508a2c8530ea13"
+  ],
+  "links_ci23.csv": [
+    425,
+    "97837f22bd85e8dabe628ef7802206c0e661ac9af2ba978bf7e65c344e6e7c4e"
+  ],
+  "qa23.npz": [
+    57158,
+    "bbcd4e4751a87a9172c8db78f6eb7562055d56fb4ab396313905ca2abd0ff6dd"
+  ],
+  "answers23.csv": [
+    2509,
+    "a231dbab74f7a63d8f2b814c919bdb4bfa6c2730d8fa6edfbb16433a084b5a94"
+  ],
+  "qa_paired23.csv": [
+    3487,
+    "e20f50f7af0b6cd04b3a38b0d6067831150a7c8f19e47c37ae326b386d22ec02"
+  ]
+}

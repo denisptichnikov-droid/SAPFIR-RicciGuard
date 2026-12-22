@@ -12,9 +12,10 @@ from base import data,save
 
 def test(policy):
     start=time.perf_counter()
-    os.chdir("train")
+    work=Path.cwd()
+    os.chdir(work/"train")
     models=train(policy)
-    os.chdir("../test")
+    os.chdir(work/"test")
     a=bank("../train/bank-dev-"+policy+"/features23.npz")
     b=bank("features23.npz")
     assert str(b["policy"])==policy and "Y" not in b
