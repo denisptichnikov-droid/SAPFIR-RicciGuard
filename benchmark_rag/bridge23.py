@@ -77,7 +77,7 @@ class Paths:
         self.inv=(X+1.5*T).T.tocsr()
         self.n=n
 
-    def search(self,q,d,b,idf,wrong=None):
+    def search(self,q,d,b,idf,wrong=None,trace=None):
         G,D=self.G,self.D
         _,_,base=anchors(G,q,d,b)
         s=step(G,D,q,d,base,idf)
@@ -173,6 +173,15 @@ class Paths:
                 v=strength*x[:,j]
                 extras.extend([v.max(0),v.sum(0),v[0]])
             return np.column_stack(node+extras).astype(np.float32)
+        if trace is not None:
+            # Log the contributing source for each of the 16 replacements, not the label.
+            sim=strength*sem
+            for key,score in (("similar",strength*edge),("words",strength*hidden),
+                              ("semantic",sim),("bridge",rho)):
+                dest=pools[key][-16:]
+                src=seeds[score[:,dest].argmax(0)]
+                src=np.where(score[:,dest].max(0)>0,src,-1)
+                trace[key]=np.column_stack([dest,src,seeds[sim[:,dest].argmax(0)]])
         return pools,describe,seeds
 
 def run():
