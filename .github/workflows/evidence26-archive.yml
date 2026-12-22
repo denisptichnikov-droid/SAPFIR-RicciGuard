@@ -1,0 +1,61 @@
+name: Audit evidence retrieval, exact witnesses, numeric programs and paper
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/evidence26-archive.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - name: Replay archived results
+        run: |
+          python benchmark_rag/summary26.py
+          python benchmark_rag/science27.py
+          python benchmark_rag/sensitivity27.py
+      - name: Verify the retrieval adapter
+        run: python benchmark_rag/test_pair26.py
+      - name: Compare mathematical tables and validate PDF
+        run: |
+          echo "f0fbfc9d595f61327d4366cbd8af3f56877533c71d6177927da7aa768f9c19d5  benchmark_rag/MarginalCoverage.pdf" | sha256sum --check
+          python benchmark_rag/theory26.py
+          python benchmark_rag/flat26.py
+          python - <<'PY'
+          from pathlib import Path
+          import csv, re, numpy as np
+          base=Path('benchmark_rag')
+          for file in ('bounds26.csv','flat26.csv','correction26.csv'):
+              a=base/'results26'/'theory'/file
+              for path in (a,Path(file)):
+                  assert path.is_file()
+              assert a.read_text().splitlines()[0]==Path(file).read_text().splitlines()[0]
+              read=lambda p:np.loadtxt(p,delimiter=',',skiprows=1)
+              l,r=read(a),read(file)
+              assert l.shape==r.shape and np.allclose(l,r,rtol=1.e-11,atol=1.e-12)
+              print('Verified',file,l.shape)
+          for file in ('REPORT26.md','REPORT27.md'):
+              for rel in re.findall(r'\]\(([^)]+)\)',(base/file).read_text()):
+                  if '://' not in rel:assert (base/rel).exists(),rel
+              print('Links checked',file)
+          PY
