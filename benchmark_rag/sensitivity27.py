@@ -48,7 +48,7 @@ def main():
         wins=int(sum(d[orig]>0));loss=int(sum(d[orig]<0))
         v=binomtest(wins,wins+loss).pvalue
         row=[label,n,len(ids),k,int(d@lo),int(d@hi),float(d@lo/k),float(d@hi/k),
-             float(d@weights/weights.sum()),wins,loss,v,min(1,7*v)]
+             format(float(d@weights/weights.sum()),".12f"),wins,loss,v,min(1,7*v)]
         rows.append(row)
         print("RANGE",row)
     out=Path("sensitivity27.csv")

@@ -29,7 +29,7 @@ jobs:
           python-version: '3.11'
       - name: Install CPU dependencies
         run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
-      - name: Replay archived results
+      - name: Replay archived results with deterministic CSV formatting
         run: |
           python benchmark_rag/summary26.py
           python benchmark_rag/science27.py

@@ -70,3 +70,5 @@ $$
 [Метрики и структура выборок](results27/science27.csv) · [Интервалы](results27/paired27.csv) · [31 порядок](results27/orders27.csv) · [Исходы по вопросам](results27/study27.npz) · [Подготовка 12 частей](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions/runs/51124734436) · [Основной расчёт](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions/runs/51125650709) · [Проверка состава](https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/actions/runs/51128958839)
 
 Для воспроизведения по архиву достаточно [окружения из отчёта 26](REPORT26.md). Выполните `python benchmark_rag/science27.py` и `python benchmark_rag/sensitivity27.py`. Второй скрипт создаёт в рабочем каталоге файл sensitivity27.csv и сверяет его с репозиторием. Основная и дополнительная проверки разделены.
+
+Первый повтор дополнительной проверки на другом процессоре дал те же целые результаты и p-значения. Двоичное суммирование изменило последние разряды двух взвешенных средних менее чем на $10^{-16}$. Для побайтовой сверки только этот столбец теперь записывается с 12 знаками после запятой. Первичные таблицы оставлены без изменений.
