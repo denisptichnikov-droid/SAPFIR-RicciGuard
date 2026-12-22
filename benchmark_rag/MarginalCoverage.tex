@@ -1,6 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=26mm]{geometry}
+\usepackage[margin=25mm]{geometry}
 \usepackage{booktabs}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
 \newtheorem{theorem}{Theorem}
@@ -170,7 +170,7 @@ Here $d(J_0)\ge rj_0/k$, $d(J_0)=O_r(1)$ and $P_0=\Theta_r(x^r)$. This gives
 $W_0=O_r(1+\eps/x)$.
 
 Set $A=\{v:D_v\ge1-C_r\eps\}$ with a sufficiently large fixed $C_r$. For $\eps>0$ small, $a=|A|\le 2kW_0$.
-The expected number of vertices of $T$ outside $A$ is $O_r(k/C_r)$. Edges in $T$ lost on deleting them have expected total mass at most $(r/k)O_r(k/C_r)\le1/2$. Thus $U_q(A)\ge1/2$. Theorem~\ref{main}'s lower bound ensures $\eps>0$. Eventually $a\ge k$, since otherwise $z\ge1/2$.
+The expected number of vertices of $T$ outside $A$ is $O_r(k/C_r)$. Edges in $T$ lost on deleting them have expected total mass at most $(r/k)O_r(k/C_r)\le1/2$. Thus $U_q(A)\ge1/2$. The lower bound of Theorem~\ref{main} ensures $\eps>0$. Eventually $a\ge k$, since otherwise $z\ge1/2$.
 A random $k$-subset of $A$ gives $z\ge\C kr/(2\C ar)$, whence
 \[
  x+\eps\ \gtrsim_r\ a/n\ \gtrsim_r\ x^{1/r}.
@@ -299,7 +299,9 @@ $r$ & $t$ & $n=10^3$ & $n=10^6$ & $n=10^9$\\
 \paragraph{Scope for retrieval.}
 Here $X$ is a single required set of known size and costs are equal. A retrieval system may observe text, a query, aliases, variable lengths, and approximate scores. Our theorem does not impose its worst case on such a system. A degree computed \emph{after} scoring document pairs can encode pair identity through the scoring rule. It is not necessarily a calibrated singleton marginal. The empirical interventions in studies 26 and 27 distinguish these stages. Neither empirical gains nor generation accuracy follow from the theorem. Open problems include sharp corrections for general $t>1$ and nonuniform costs.
 
+\small
 \begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
 \bibitem{dk} E. Chlamt\'a\v c, M. Dinitz, C. Konrad, G. Kortsarz, and G. Rabanca.
 \href{https://arxiv.org/abs/1605.04284}{The Densest $k$-Subhypergraph Problem}. APPROX/RANDOM, 2016.
 \bibitem{design} R. L. Graham, S.-Y. R. Li, and W.-C. W. Li.

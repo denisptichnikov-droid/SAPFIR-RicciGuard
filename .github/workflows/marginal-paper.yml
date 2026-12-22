@@ -17,7 +17,7 @@ jobs:
         run: |
           sudo apt-get -qq update
           sudo apt-get -qq install --no-install-recommends -y texlive-latex-base texlive-latex-recommended poppler-utils >/dev/null
-      - name: Build and verify
+      - name: Build and check layout
         working-directory: benchmark_rag
         run: |
           export SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct -- MarginalCoverage.tex)
@@ -25,7 +25,7 @@ jobs:
           pdflatex -halt-on-error -interaction=nonstopmode MarginalCoverage.tex > pass2 || (tail -40 pass2 && exit 1)
           grep -E 'Warning|Overfull|Output written' pass2 || true
           if grep -qE 'Overfull|undefined references' pass2; then exit 1; fi
-          pdftoppm -scale-to 720 -png MarginalCoverage.pdf checkpage
+          pdftoppm -scale-to 740 -png MarginalCoverage.pdf checkpage
           python -c "from pathlib import Path;from emit22 import emit;[emit(p) for p in sorted(Path('.').glob('checkpage-*.png'))]"
           pdfinfo MarginalCoverage.pdf
           pdftotext -layout MarginalCoverage.pdf check.txt
