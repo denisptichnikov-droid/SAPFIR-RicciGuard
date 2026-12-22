@@ -29,5 +29,5 @@ jobs:
           python-version: '3.11'
       - name: Install CPU dependencies
         run: pip install numpy==1.26.4
-      - name: Check combinatorial identities and finite games
+      - name: Check combinatorial identities and finite games using fractions
         run: python benchmark_rag/theory26.py --emit

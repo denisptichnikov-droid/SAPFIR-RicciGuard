@@ -49,7 +49,7 @@ def uniform(n,k,r,t):
     alpha={}
     for j in reversed(range(t)):
         u=b-t+j
-        residual=1-sum(c(k-j,s)*c(u,d-s)*alpha[j+s] for s in range(1,t-j))
+        residual=Q(1)-sum(c(k-j,s)*c(u,d-s)*alpha[j+s] for s in range(1,t-j))
         exact=sum((-1)**s*C(d+s-1,s)*Q(factorial(k-j)*factorial(u),
             factorial(k-j-s)*factorial(u+s)) for s in range(t-j))
         assert residual==exact and 0<=exact<=1
@@ -93,7 +93,7 @@ def expand(n,k,r,t,a=None):
                     if i>>j&1:inner[i]+=inner[i^(1<<j)]
             cut=[inner[-1]-v-inner[~i] for i,v in enumerate(inner)]
         outputs.append((marg,cut,opt))
-    assert outputs[0]==outputs[1]
+    assert outputs[0]==outputs[1],(n,k,r,t,a,[p==q for p,q in zip(*outputs)])
     return len(marg)*2,2*C(n,k),len(outputs[0][1] or [])*2
 
 def example():
