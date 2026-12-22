@@ -3,6 +3,8 @@ One line per document: {"title":"...", "text":"..."}.
 Run from the root with PYTHONHASHSEED=0 for repeatable term summation.
 """
 import argparse
+from contextlib import redirect_stdout
+import sys
 import gzip
 import json
 from pathlib import Path
@@ -96,5 +98,6 @@ if __name__=="__main__":
     p.add_argument("--weights",type=Path,default=Path(__file__).parent/"results22"/"pooled.json.gz")
     args=p.parse_args()
     docs=[json.loads(line) for line in args.documents.read_text(encoding="utf-8").splitlines() if line.strip()]
-    idx=Index([r["title"].strip()+"\n"+r["text"] for r in docs],args.weights)
+    with redirect_stdout(sys.stderr):
+        idx=Index([r["title"].strip()+"\n"+r["text"] for r in docs],args.weights)
     print(json.dumps([{**docs[j],"index":j} for j in idx.search([args.question])[0]],ensure_ascii=False))
