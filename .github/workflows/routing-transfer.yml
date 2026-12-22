@@ -1,4 +1,4 @@
-name: Transfer the lighter scorer without HotpotQA training labels
+name: Verify the pooled CPU model on independent HotpotQA
 on:
   push:
     branches: [research/evidence-routing]
@@ -45,6 +45,7 @@ jobs:
           pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
           pip install "numpy==1.26.4" https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.38/llama_cpp_python-0.3.38-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
           pip install "pyarrow==19.0.1"
+          PYTHONPATH=benchmark_rag python -c "import transfer22,portable22"
           python benchmark_rag/hot22.py
           python benchmark_rag/cache22.py
           python benchmark_rag/transfer22.py

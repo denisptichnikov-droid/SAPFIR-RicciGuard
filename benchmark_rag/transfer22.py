@@ -4,10 +4,10 @@ import json
 from pathlib import Path
 import time
 import numpy as np
-from conditional22 import collect,fit,predict,conditional
+from conditional22 import collect,fit,predict
 from route22 import top,report,record
 from windows22 import mask_question
-from views22 import select
+from views22 import select,conditional
 from paired22 import write,bootstrap
 from base import encoder
 from emit22 import emit
@@ -58,6 +58,10 @@ def main():
     print("TRANSFER_FIT_SECONDS",round(time.perf_counter()-t,2))
     names=["boostMasked","simple","simpleMasked","node","maskedQuery","context","weighted","anchor","dense"]
     mat=np.array([[ids[i,selections[m][i]] if m in selections else r[m] for m in names] for i,r in enumerate(rank)])
+    from portable22 import Index
+    engine=Index(docs,Path(__file__).parent/"results22"/"pooled.json.gz",D=D)
+    public=engine.search([q["question"] for q in qs],Q,R)
+    print("MATCH_PORTABLE",sum(x==y for x,y in zip(public,mat[:,0].tolist())),len(public))
     print("RANK_HASH",hashlib.sha256(mat.astype("<i4").tobytes()).hexdigest())
     # No relevance information was used during the above indexing and scoring.
     rows=[]
