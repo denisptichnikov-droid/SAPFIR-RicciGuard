@@ -1,4 +1,4 @@
-name: Recompute estimates from archived per-question results
+name: Verify all nine tables offline and independently restore the three source pools
 on:
   push:
     branches: [research/evidence-routing]
@@ -33,4 +33,8 @@ jobs:
           python benchmark_rag/score.py
           python benchmark_rag/paired22.py --self-test
           python benchmark_rag/tree22.py --self-test
-          python benchmark_rag/replay22.py --emit-new-table
+          python benchmark_rag/replay22.py
+      - name: Check public corpus fingerprints without Actions caches
+        run: |
+          pip install "pyarrow==19.0.1"
+          python benchmark_rag/rerun22.py clean-inputs --check-pools
