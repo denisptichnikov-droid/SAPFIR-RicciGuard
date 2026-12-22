@@ -1,0 +1,26 @@
+{
+  "study26.npz": [
+    266553,
+    "a323675dedc98accc3092f780e782ed48914b510684f277b283104b704b10b79"
+  ],
+  "pair26.json.gz": [
+    10007,
+    "dc9e21c3e7843fe5c9b535b0aa95441dcb5baa849de6e4766a983980fa315746"
+  ],
+  "audit26.csv": [
+    1202,
+    "ce3d2cb0fe68b2b01ada38aadeccef5a59db42beb65c7c60c0f5eb1b1b66b743"
+  ],
+  "metrics26.csv": [
+    11760,
+    "04b48fd6bbe7c610240f43ba1edd3b13cc4e9a6b39f9b42af6a52177b6117879"
+  ],
+  "paired26.csv": [
+    27536,
+    "e82a540db7c17d538be972eac244ded8b3967dc74035c7783ed8e6eb1ddb025a"
+  ],
+  "slices26.csv": [
+    9166,
+    "d9740c9a4bddfd3e2a1b800a23cc05a3b7404368564fcb7ea9f68902420f5314"
+  ]
+}
