@@ -1,0 +1,103 @@
+[
+  {
+    "corpus": 9727,
+    "dataset": "2wikimultihopqa",
+    "documents_seen_in_osu": 1073,
+    "eligible_before_cap": 11576,
+    "excluded_osu_id": 1000,
+    "fully_covered": 1600,
+    "hops": {
+      "2": 1260,
+      "4": 340
+    },
+    "input_sha256": "7cb10b7d59b40fcecb6c5a25bb2b4a90086a6197922df5808c8e18b6fa56938f",
+    "largest_component": 11,
+    "missing_groups": 0,
+    "old_support_set": 18,
+    "osu_pool": 1000,
+    "osu_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "osu_text_overlap": 1000,
+    "pool_sizes": {
+      "10": 1600
+    },
+    "prior_pool": 1465,
+    "queries": 1600,
+    "raw_questions": 12576,
+    "redundant_groups": 0,
+    "seed": "20261222",
+    "some_old_corpus": 235,
+    "some_old_support": 223,
+    "source_file": "dev.parquet",
+    "source_repo": "xanhho/2WikiMultihopQA",
+    "source_revision": "6ef4eb1bc94ca4a768bb86809fafe777ad795995",
+    "source_sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+    "support_components": 1400,
+    "support_groups": 3880,
+    "unique_docs": 9727
+  },
+  {
+    "corpus": 14803,
+    "dataset": "musique",
+    "documents_seen_in_osu": 5373,
+    "duplicate_text": 2,
+    "eligible_before_cap": 1411,
+    "excluded_old_text": 4,
+    "excluded_osu_id": 1000,
+    "fully_covered": 1411,
+    "hops": {
+      "2": 731,
+      "3": 442,
+      "4": 238
+    },
+    "input_sha256": "c29f4dab6d115f95bd3561d54f452e97a0503171ebd5b4fc31bf1788806f6c07",
+    "largest_component": 53,
+    "missing_groups": 0,
+    "old_support_set": 88,
+    "osu_pool": 1000,
+    "osu_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "osu_text_overlap": 1004,
+    "pool_sizes": {
+      "17": 1,
+      "18": 3,
+      "19": 5,
+      "20": 1402
+    },
+    "prior_pool": 0,
+    "queries": 1411,
+    "raw_questions": 2417,
+    "redundant_groups": 0,
+    "seed": "20261222",
+    "some_old_corpus": 1168,
+    "some_old_support": 1134,
+    "source_file": "musique_ans_v1.0_dev.jsonl",
+    "source_repo": "dgslibisey/MuSiQue",
+    "source_revision": "763b65f844118a148e92bb88e7de5cb191b4c5dc",
+    "source_sha256": "15fa63794d18a94ce12411aca6e2327e65b6e83b0b1490efab3f1962e48abf3b",
+    "support_components": 424,
+    "support_groups": 3740,
+    "unique_docs": 14803
+  },
+  {
+    "dataset": "hotpotqa",
+    "source_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "corpus": 15526,
+    "unique_docs": 15526,
+    "raw_questions": 1600,
+    "prior_pool": 1115,
+    "queries": 1600,
+    "excluded_prior": 0,
+    "hops": {
+      "2": 1600
+    },
+    "support_groups": 3200,
+    "missing_groups": 0,
+    "fully_covered": 1600,
+    "redundant_groups": 4,
+    "sampling": "sha256(transfer22|id)",
+    "source_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "groups": 1556,
+    "largest": 3,
+    "release_rows": 7405,
+    "input_sha256": "a682a88351f4eb8c42210ec71d94030e3f6a17ff8462149925545a21a64415ee"
+  }
+]

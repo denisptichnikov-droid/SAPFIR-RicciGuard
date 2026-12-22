@@ -1,0 +1,66 @@
+{
+  "2wikimultihopqa.json.gz": [
+    29171,
+    "75f3c38a3eb83fcbcd74926949a6b84ae57439895b1772ad859219258ef8cdfd"
+  ],
+  "musique.json.gz": [
+    31590,
+    "a7a026b9dc2f85df7a625a4b4e97776d8ac3489aaaaa2b7684788f7300d112d9"
+  ],
+  "pooled.json.gz": [
+    31058,
+    "38597edda411031a9ebbb9ef26f9f2ca9ec98d98ce9de5351e7b79dd649246c3"
+  ],
+  "musique-alignment.npz": [
+    42058,
+    "921a2179d75706c83a8c3d41ffb0f7ed1ac7fb1072c71fed7e0279d7a1cd1e81"
+  ],
+  "2wikimultihopqa-alignment.npz": [
+    55974,
+    "17a5e7fb02bf7bec1f128b2377e96671abd544c930a65bec312ef7d487a0d8cf"
+  ],
+  "summary.csv": [
+    14561,
+    "93526703d3fc6d6f0abb0fb42e5262ed606538766a165bb967352d1dd18101f9"
+  ],
+  "contrasts.csv": [
+    34138,
+    "b231deb291b27e8cd1aa3e30230e870967e5636f9efc7bfc226f2ec3e6068956"
+  ],
+  "diagnostics.csv": [
+    85583,
+    "74d336c2b03c19a95550e96109f578a6d65be0b32546d1d664f79415a0b5410d"
+  ],
+  "retrieval.npz": [
+    500333,
+    "d639ddf55048f7dacfd25257f6bcece9c2fb35bf1d47df679dcb147d3da6f494"
+  ],
+  "answers.npz": [
+    119232,
+    "a1cd54a8945169b9a2e5fedbc6852411ad3a3c03755322c9b85bcf003d459397"
+  ],
+  "answer_contrasts.csv": [
+    1419,
+    "289df369f8f0251215a27f13fa628cd65c617ddf208f419293e050b17928eea9"
+  ],
+  "answers.csv": [
+    708,
+    "a5faeeecbb45f80f67606da428cf154fd074dcb3879f3e1f918a8f5368eac8ec"
+  ],
+  "transfer.csv": [
+    2547,
+    "2f22d0ccc09b376455ce7c3995a28f762cd2d81c73f1a34362d4c27921fdad05"
+  ],
+  "transfer.npz": [
+    56359,
+    "337bfed89be7874395748a58b20d4126234b83b29f6138454020dfc217f18382"
+  ],
+  "alignment.csv": [
+    1115,
+    "291482e2c1dcb3b33ac625899dbffb589b800031208346348ca2ef5f7a79a920"
+  ],
+  "connectivity.csv": [
+    938,
+    "b68f71fedf417279263d00385c41a90db28ca1216ee45f7dcb772ed7ce244706"
+  ]
+}

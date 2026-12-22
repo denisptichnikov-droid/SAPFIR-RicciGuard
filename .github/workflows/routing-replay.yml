@@ -1,0 +1,36 @@
+name: Recompute estimates from archived per-question results
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/routing-replay.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run reference tests and reproduce the tables
+        run: |
+          pip install "numpy==1.26.4" "scipy==1.15.3"
+          python benchmark_rag/score.py
+          python benchmark_rag/paired22.py --self-test
+          python benchmark_rag/tree22.py --self-test
+          python benchmark_rag/replay22.py --emit-new-table
