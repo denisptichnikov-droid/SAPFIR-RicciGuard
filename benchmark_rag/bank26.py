@@ -81,7 +81,21 @@ def run(tag,j):
         sl=slice(j*len(qs)//4,(j+1)*len(qs)//4)
         Q,R=blocks[0]["Q"][sl],blocks[1]["R"][sl]
     assert len(D)==len(docs)==len(S) and len(Q)==len(qs[sl])
-    A,ids=make(docs,[q["question"] for q in qs[sl]],D,Q,R,S,train)
+    texts=[q["question"] for q in qs[sl]]
+    A,ids=make(docs,texts,D,Q,R,S,train)
+    if train is None:
+        from gate24 import TitleGate
+        from route22 import pack
+        prior=Base(docs,Path(__file__).parent/"results22"/"musique.json.gz",D=D)
+        old=prior.search(texts,Q,R)
+        gate=TitleGate(docs)
+        A["keep"]=np.array([gate.variants(q,row)[1] for q,row in zip(texts,old)])
+        t=prior.v.transform(texts)
+        t.data[:]=prior.idf[t.indices]
+        b=(t@prior.bm).toarray()
+        dense=[top(q@D.T) for q in Q]
+        lex=[top(v) for v in b]
+        ids0=np.array([old,dense,lex])
     print("LOCKED",tag,j,sha,hashlib.sha256(ids.tobytes()+A["p"].tobytes()).hexdigest())
     # Represent each support group by a bit, including cases with aliases.
     gold=np.zeros(ids.shape,np.int32)
@@ -93,6 +107,12 @@ def run(tag,j):
             keep=np.isin(ids[i],g)
             assert not gold[i,keep].any()
             gold[i,keep]=1<<bit
+    if train is None:
+        from score import retrieval
+        def measure(q,row):
+            y=retrieval(q,row,pack(row,S)[0])
+            return [y["complete"],y["recall"]]
+        A["other"]=np.array([[measure(q,model[i]) for model in ids0] for i,q in enumerate(qs[sl])])
     keys=[" ".join(["p"+str(x) for group in q["support"] for x in group]+
                    ["a"+str(x) for x in q.get("atoms",[])]) for q in qs]
     refs=[hashlib.sha256(q["id"].encode()).hexdigest()[:16] for q in qs[sl]]

@@ -1,0 +1,170 @@
+[
+  {
+    "dataset": "musique",
+    "source_repo": "dgslibisey/MuSiQue",
+    "source_revision": "763b65f844118a148e92bb88e7de5cb191b4c5dc",
+    "source_file": "musique_ans_v1.0_train.jsonl",
+    "source_sha256": "83a75b1e11e4e9bb8f8308e72ac40ca617ae4431b3a0d955b61cab259248490a",
+    "osu_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "seed": "20261222",
+    "corpus": 17566,
+    "unique_docs": 17566,
+    "documents_seen_in_osu": 504,
+    "raw_questions": 1411,
+    "eligible_before_cap": 1411,
+    "prior_pool": 0,
+    "osu_pool": 1000,
+    "osu_text_overlap": 0,
+    "queries": 1411,
+    "hops": {
+      "2": 750,
+      "3": 442,
+      "4": 219
+    },
+    "pool_sizes": {
+      "17": 1,
+      "18": 1,
+      "19": 2,
+      "20": 1407
+    },
+    "support_components": 623,
+    "largest_component": 42,
+    "support_groups": 3702,
+    "missing_groups": 0,
+    "redundant_groups": 0,
+    "fully_covered": 1411,
+    "old_support_set": 0,
+    "some_old_support": 0,
+    "some_old_corpus": 214,
+    "split": "train",
+    "partition": "E",
+    "full_train": 19938,
+    "selection": "rg-mu23|id",
+    "shared_with_other": 1345,
+    "any_dev_component": 0,
+    "any_dev_support": 0,
+    "input_sha256": "7ff1a473c92986206e908ac41bc3cf5acb2d2deb2a98bd69e4006897b4618220"
+  },
+  {
+    "dataset": "2wikimultihopqa",
+    "source_repo": "xanhho/2WikiMultihopQA",
+    "source_revision": "6ef4eb1bc94ca4a768bb86809fafe777ad795995",
+    "source_file": "dev.parquet",
+    "source_sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+    "osu_revision": "d5c8329422e0a0b834a15874545cb6a74b4f9b26",
+    "seed": "20261222",
+    "corpus": 9712,
+    "unique_docs": 9712,
+    "documents_seen_in_osu": 1106,
+    "raw_questions": 12576,
+    "eligible_before_cap": 6776,
+    "prior_pool": 6265,
+    "osu_pool": 1000,
+    "osu_text_overlap": 1000,
+    "queries": 1600,
+    "hops": {
+      "2": 1243,
+      "4": 357
+    },
+    "pool_sizes": {
+      "10": 1600
+    },
+    "support_components": 1420,
+    "largest_component": 6,
+    "excluded_prior_id": 4800,
+    "excluded_osu_id": 1000,
+    "support_groups": 3914,
+    "missing_groups": 0,
+    "redundant_groups": 0,
+    "fully_covered": 1600,
+    "old_support_set": 16,
+    "some_old_support": 200,
+    "some_old_corpus": 223,
+    "input_sha256": "9d81e5a67a5e819a161b51358e96ced483ede10a7f05e11cd6824a4571ad762c"
+  },
+  {
+    "dataset": "hotpotqa",
+    "source_revision": "1908d6afbbead072334abe2965f91bd2709910ab",
+    "corpus": 10720,
+    "unique_docs": 10720,
+    "raw_questions": 1100,
+    "prior_pool": 1115,
+    "queries": 1100,
+    "excluded_prior": 0,
+    "hops": {
+      "2": 1100
+    },
+    "support_groups": 2200,
+    "missing_groups": 0,
+    "fully_covered": 1100,
+    "redundant_groups": 2,
+    "sampling": "sha256(transfer22|id)",
+    "source_sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+    "groups": 1076,
+    "largest": 2,
+    "release_rows": 7405,
+    "input_sha256": "b695847319e4e756589382e8e5bd11a42683607f626afbbcf76233e199d424e8"
+  },
+  {
+    "dataset": "qasc",
+    "corpus": 7671,
+    "queries": 926,
+    "files": {
+      "train-00000-of-00001.parquet": "b9a297b5ab55f1605c7682ffbb7042c26d7ecb9ff1e1aa5a820d4e791c8302d1",
+      "validation-00000-of-00001.parquet": "d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae"
+    },
+    "hops": {
+      "2": 926
+    },
+    "input_sha256": "77ca22a27f9a902416eb68833b36645269f1d56bb1fa57a0bff06af7a3e0dbd5"
+  },
+  {
+    "dataset": "news",
+    "corpus": 609,
+    "queries": 2255,
+    "files": {
+      "corpus.json": "20b61b5ab84de84a927420c5d265b7ec8d859ae49980699958a787ade9e4d28f",
+      "MultiHopRAG.json": "03cfb4926461f868684903aadc8024447bdda5bb3f6804741424cce338515bff"
+    },
+    "hops": {
+      "2": 1169,
+      "3": 774,
+      "4": 312
+    },
+    "duplicate_urls": 0,
+    "less_than_two": 301,
+    "input_sha256": "5b354230d474ca0676126f30106df81496e2712ba2a5ca3fc3f75b4a22cdc4b0"
+  },
+  {
+    "dataset": "frames",
+    "corpus": 2524,
+    "queries": 824,
+    "files": {
+      "test.tsv": "5a793c82a5fd400ffbed7cc1ccd25f5d2214246d8bf6d63a6c8eb82e4b73e92e",
+      "train-00000-of-00001.parquet": "90a3b5bcec47a4f10ffbbe884844e191b83f8c610a3cfcab4793f5beff8f680b"
+    },
+    "hops": {
+      "2": 311,
+      "3": 287,
+      "4": 134,
+      "5": 37,
+      "6": 18,
+      "7": 13,
+      "8": 7,
+      "9": 3,
+      "10": 3,
+      "11": 4,
+      "12": 1,
+      "13": 1,
+      "15": 1,
+      "17": 1,
+      "19": 1,
+      "20": 1,
+      "23": 1
+    },
+    "empty_text": 2,
+    "over_five": 55,
+    "missing_reference": 1,
+    "input_sha256": "8b0ddef96f1251e34b6feb16e6a2f3a869fed517050cdaff4cc5348cb20fd875"
+  }
+]
