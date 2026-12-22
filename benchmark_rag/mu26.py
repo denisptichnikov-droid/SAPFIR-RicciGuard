@@ -26,20 +26,37 @@ def main():
     texts={f.question_key(row) for row in dev+old}
     old_parts=set().union(*(pieces(r) for r in dev))
     old_sources=set().union(*(supports(r) for r in dev))
-    pool=[[] for _ in range(5)]
+    pool=[[] for _ in range(4)]
     count=[Counter() for _ in pool]
     for row in sorted(train,key=lambda r:f.sha("rg-mu23|"+f.qid(r))):
         i=f.qid(row)
         key=f.question_key(row)
         if i in ids or key in texts:continue
         hops=len(row["question_decomposition"])
-        dest=next((k for k in range(5) if count[k][hops]<QUOTA[hops]),None)
+        dest=next((k for k in range(4) if count[k][hops]<QUOTA[hops]),None)
         if dest is None:continue
         ids.add(i)
         texts.add(key)
         count[dest][hops]+=1
         pool[dest].append(row)
     assert all(c==QUOTA for c in count)
+    pool.append([])
+    remaining=[]
+    for row in sorted(train,key=lambda r:f.sha("rg-mu23|"+f.qid(r))):
+        i=f.qid(row)
+        key=f.question_key(row)
+        if i in ids or key in texts:continue
+        remaining.append(row)
+        ids.add(i);texts.add(key)
+    counts=Counter(len(r["question_decomposition"]) for r in remaining)
+    print("RESERVE",counts)
+    quota={k:min(counts[k],QUOTA[k]) for k in QUOTA}
+    quota[2]+=1411-sum(quota.values())
+    for row in remaining:
+        h=len(row["question_decomposition"])
+        if quota[h]>0:
+            pool[-1].append(row)
+            quota[h]-=1
     chosen=pool[-1]
     for r in chosen:
         gold={p["idx"] for p in r["paragraphs"] if p["is_supporting"]}
