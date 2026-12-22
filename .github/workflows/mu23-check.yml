@@ -1,0 +1,78 @@
+name: Locked test of candidate retrieval and evidence set selection
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/mu23-check.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [A, B]
+        policy: [similar, old, feedback, semantic, words, bridge]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          path: test
+          name: mu23-${{ matrix.part }}
+          run-id: 51001504061
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: test/views
+          name: mask-${{ matrix.part }}
+          run-id: 51003047255
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: train/bank-dev-${{ matrix.policy }}
+          name: bank-dev-${{ matrix.policy }}
+          run-id: 51002351299
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          path: train/arrays
+          name: dev-musique
+          run-id: 50920585168
+          github-token: ${{ github.token }}
+      - name: Gather data and apply frozen policies
+        run: |
+          python benchmark_rag/load_sets.py --dataset musique --out train/corpus
+          (cd test && python ../benchmark_rag/data23.py ${{ matrix.part }} && python ../benchmark_rag/features23.py ${{ matrix.policy }})
+          python benchmark_rag/locked23.py ${{ matrix.policy }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-${{ matrix.part }}-${{ matrix.policy }}
+          path: products/*.npz
+          if-no-files-found: error
+          retention-days: 10
+      - uses: actions/upload-artifact@v4
+        if: matrix.policy == 'similar' || matrix.policy == 'old'
+        with:
+          name: ranks-${{ matrix.part }}-${{ matrix.policy }}
+          path: test/ranks/*.json
+          if-no-files-found: error
+          retention-days: 10

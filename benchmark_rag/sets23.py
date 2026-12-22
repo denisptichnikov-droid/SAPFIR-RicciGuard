@@ -102,8 +102,8 @@ def candidates(folder,P,U,train):
         else:
             yield phi,ids,sizes[ids]
 
-def train():
-    a=bank("bank-dev-similar/features23.npz")
+def train(policy="similar"):
+    a=bank("bank-dev-"+policy+"/features23.npz")
     p,u=out_of_fold(a)
     xs=[];ys=[]
     rng=np.random.default_rng(SEED)
