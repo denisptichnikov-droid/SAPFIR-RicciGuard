@@ -1,0 +1,51 @@
+name: Freeze question-only QASC matching inputs and disjoint controls
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/qasc27.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: route26-qasc-*
+          merge-multiple: true
+          run-id: 51121739904
+          github-token: ${{ github.token }}
+      - name: Evaluate frozen candidates on remaining science questions
+        run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install "numpy==1.26.4" "scipy==1.15.3" "sentence-transformers==3.4.1" "transformers==4.49.0" "scikit-learn==1.6.1"
+          pip install pyarrow==19.0.1
+          python benchmark_rag/qasc27.py ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bank27-${{ matrix.part }}
+          path: bank27_*.npz
+          retention-days: 10
+          if-no-files-found: error
