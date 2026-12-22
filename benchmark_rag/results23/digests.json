@@ -62,5 +62,25 @@
   "qa_paired23.csv": [
     3487,
     "e20f50f7af0b6cd04b3a38b0d6067831150a7c8f19e47c37ae326b386d22ec02"
+  ],
+  "reader_audit23.csv": [
+    2327,
+    "82effa957a7aa487f16d41ff43f653108adafb21759b19ce866878cbe04affb0"
+  ],
+  "external_hotpotqa.npz": [
+    25693,
+    "2e728ce0bb9eda08623cd3c3add701ba5197d9c69e9741092a1fd575b69a5038"
+  ],
+  "external_hotpotqa.csv": [
+    492,
+    "32cd13eb42904ef27e15bdf75207afd40bf4db56d9b06595a3168abbcd97eb7e"
+  ],
+  "external_2wikimultihopqa.npz": [
+    26117,
+    "d13bb404937d30095148001e24b6a258b487c892779bbb6b1daa5a031d1997ec"
+  ],
+  "external_2wikimultihopqa.csv": [
+    550,
+    "1c6a4f79a80ee16954012b94b4f1414e14b6e3029cc65171fd179dba59d9f51b"
   ]
 }

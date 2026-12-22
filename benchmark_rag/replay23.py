@@ -8,6 +8,8 @@ from summary23 import summary
 from answers23 import score
 from audit23 import analyze
 from link_stats23 import summarize
+from reader_audit23 import diagnostics
+from external23 import compare
 
 def main():
     if not __debug__:raise RuntimeError("Run without -O")
@@ -24,8 +26,11 @@ def main():
         score(d,here/"qa23.npz",out)
         analyze(here/"study23.npz",here,out)
         summarize(here,out)
+        diagnostics(here,out)
+        for tag in ("hotpotqa","2wikimultihopqa"):
+            compare(here/("external_"+tag+".npz"),out)
         files=list(out.glob("*.csv"))
-        assert len(files)==9
+        assert len(files)==12
         for f in files:
             assert f.read_bytes()==(here/f.name).read_bytes(),f.name
             print("EXACT",f.name)
