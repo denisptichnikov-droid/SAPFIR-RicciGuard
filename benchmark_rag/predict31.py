@@ -1,7 +1,7 @@
 """Budget-aware search over all C(16,5) alternatives. Only whole documents count."""
 from graph31 import *
 
-def forward(m,A,controls=True):
+def components(m,A):
     p=score(m['base'],A['X'])
     seq,node,pair=graph(A,p)
     v=score(m['node'],node)
@@ -17,6 +17,10 @@ def forward(m,A,controls=True):
     seq=take(seq,order)
     v=take(v,order)
     adj=adj[np.arange(len(v))[:,None,None],order[:,:,None],order[:,None,:]]
+    return seq,v,adj,p
+
+def forward(m,A,controls=True):
+    seq,v,adj,p=components(m,A)
     sizes=take(A['sizes'],seq)
     # Optimize the value visible within the exact 1024-token prefix.
     sz=sizes[:,F,np.arange(5)]

@@ -13,3 +13,9 @@ if __name__=="__main__":
         assert (np.diff(np.sort(arr,axis=1),axis=1)>0).all()
         r,c=assess(dict(gold=np.zeros((n,64),int),n=np.zeros(n)+2,sizes=a["sizes"]),arr)
         assert not r.any() and (c<=1024).all()
+    from guard31 import choices
+    opt,prob,flag,pref=choices(fake,a)
+    assert opt.shape==(n,4,5)
+    assert np.all((flag>=0)&(flag<=4)) and np.allclose(prob.sum(1),1)
+    for k in range(4):assert np.all(np.diff(np.sort(opt[:,k],axis=1),axis=1)>0)
+    print("Conditional ranking shape and probabilities passed")
