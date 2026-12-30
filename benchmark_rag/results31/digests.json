@@ -1,0 +1,38 @@
+{
+  "model31.json.gz": [
+    122796,
+    "bfef55d3bcbb7dd53f6603e716fede787e9a6d9a929da1b249a2a65e26259fba"
+  ],
+  "r31_OSU_musique.npz": [
+    79876,
+    "b55278c0d060214579425825efdea3da2f217ae946d5c85a0ef0b274c98cfad0"
+  ],
+  "r31_OSU_2wikimultihopqa.npz": [
+    80322,
+    "26915602c28ee50ab704175c82fa7653d30a87b9df68f9661f93e3b5548e2099"
+  ],
+  "r31_OSU_hotpotqa.npz": [
+    63470,
+    "b0ed2d70db3464ce215260c7ee7531c5970da90fc6b32d6221a2c1fc515ac459"
+  ],
+  "r31_E_musique.npz": [
+    115308,
+    "6c8f7c543ad053e88ee9551751f3a7e7ac61a4bba27d24ea88525608e1ef321a"
+  ],
+  "r31_E_2wikimultihopqa.npz": [
+    126606,
+    "eae1aac456fb95bcbb98c7e22fbf6f1b86109827d9f6284fc2b7c94f77859544"
+  ],
+  "r31_E_hotpotqa.npz": [
+    78875,
+    "fa744a5f690579cbc14a1c94e74dd1bff89be82f242569790643c84e2578fd5d"
+  ],
+  "stats31.json": [
+    70595,
+    "865c42b19a87ce2624e13e4c3d045d99b98b978cbdbdadc9254c104247b928dd"
+  ],
+  "safe31.json": [
+    2144,
+    "76889379d3bdf57ed139cb46977e27049bb1dbcf5237fb6af2611805a2d53b45"
+  ]
+}
