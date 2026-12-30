@@ -1,0 +1,30 @@
+{
+  "degrees0.npz": [
+    265853,
+    "bef1e0e71aeadd00761b5e329159a245c4bf1974a730b1034f4bab0ee002ee14"
+  ],
+  "degrees1.npz": [
+    265772,
+    "9eed654fbca1551e31debaefbe0f976455312d227963ba862a24023382d38bbd"
+  ],
+  "degrees2.npz": [
+    265842,
+    "5d6059173a840ae17866f29a35c02a20fe033ccdda982aee893cc698a5595ae1"
+  ],
+  "truth30.npz": [
+    15859,
+    "a61b9dc500e13e89424a7f45f103c6fbc6463d592809bb603882fcb2caba47c4"
+  ],
+  "metrics30.json": [
+    1788,
+    "e369f4161b76556557720998bf168bf5e9cdb451220a07fa6c5f51d015188e8d"
+  ],
+  "outside30.json": [
+    10479,
+    "9e5f853fb796da27106ac9c425178ea3a54a948245d6b9e1c9b9088ee99bf604"
+  ],
+  "transfer30.npz": [
+    673313,
+    "92b63e44bdd957d976593b4dfe23a1bd349ca320d85f6ec76d92b45ddff46ba5"
+  ]
+}

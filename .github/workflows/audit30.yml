@@ -1,0 +1,48 @@
+name: Recheck finite graph proofs and replay one-draw comparisons
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/audit30.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - name: Verify the combinatorial certificates without the solver
+        run: python benchmark_rag/verify30.py
+      - name: Check inverse identities and finite counterexamples
+        run: python benchmark_rag/lemmas30.py
+      - name: Replay archived degree vectors across the corpora
+        run: |
+          python - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          path=Path('benchmark_rag/results30')
+          for name,(n,h) in json.loads((path/'digests.json').read_text()).items():
+              b=(path/name).read_bytes()
+              assert len(b)==n and hashlib.sha256(b).hexdigest()==h,name
+              print('Verified',name,n)
+          PY
+          python benchmark_rag/choice30.py
+          python benchmark_rag/transfer30.py
