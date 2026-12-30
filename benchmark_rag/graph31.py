@@ -33,7 +33,7 @@ def graph(A,prob):
     p=take(prob,order)
     X=take(A['X'],order)
     def square(k):
-        return A[k][np.arange(len(order))[:,None,None],order[:,None,:]].astype('f')
+        return A[k][np.arange(len(order))[:,None,None],order[:,:,None],order[:,None,:]].astype('f')
     s,h,l,c=map(square,['sem','lex','link','loc'])
     m=take(A['m'],order).astype('f')
     shared=(np.sqrt(m)@np.sqrt(m).transpose(0,2,1))

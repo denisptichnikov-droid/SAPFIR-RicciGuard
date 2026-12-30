@@ -1,4 +1,4 @@
-name: Fit graph baselines and joint scores using only disjoint D labels
+name: Fit on D and compare the fixed graph decision on OSU and E
 on:
   push:
     branches: [research/evidence-routing]
@@ -43,6 +43,8 @@ jobs:
           path: bank
           run-id: 52789501124
           github-token: ${{ github.token }}
+      - name: Verify shortlist indexing
+        run: python benchmark_rag/test31.py
       - name: Train and freeze
         run: python benchmark_rag/fit31.py
       - uses: actions/upload-artifact@v4
@@ -52,3 +54,14 @@ jobs:
             model31.json.gz
             training31.npz
           if-no-files-found: error
+      - name: Retrieve and score
+        run: python benchmark_rag/predict31.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired31
+          path: |
+            ranks/*.json
+            r31_*.npz
+          if-no-files-found: error
+      - name: Recompute paired comparisons
+        run: python benchmark_rag/stats31.py .
