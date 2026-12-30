@@ -34,5 +34,33 @@
   "safe31.json": [
     2144,
     "76889379d3bdf57ed139cb46977e27049bb1dbcf5237fb6af2611805a2d53b45"
+  ],
+  "matched31.npz": [
+    77321,
+    "b3496031fde4960b932355501cf24fb62bdae86e0c69b524646114e61dc51e99"
+  ],
+  "lodo31_OSU_musique.npz": [
+    13491,
+    "7a42518a26fd2dbb0d7e66337c21aa1eac9db4ea6e366bb68f29fdc8a650c4f7"
+  ],
+  "lodo31_OSU_2wikimultihopqa.npz": [
+    12884,
+    "50e25817ec4fb4374ae7f3e40d0ba74ec74c50c3d44429c8c3931ce3fe4c5f8a"
+  ],
+  "lodo31_OSU_hotpotqa.npz": [
+    11804,
+    "ad719ad51cd7721a5e4fb0f68ee5a471f155f92d5c1926c185683a9a833a126a"
+  ],
+  "lodo31_E_musique.npz": [
+    18722,
+    "34de71d12a2196ee1f0fe6741d03450b511947ff62cb71fe375c685b9b27377a"
+  ],
+  "lodo31_E_2wikimultihopqa.npz": [
+    20276,
+    "ffd4811956b8ee99c695ed66adea9f64a1a7254f245d90e4ab8ac48429ea8190"
+  ],
+  "lodo31_E_hotpotqa.npz": [
+    14001,
+    "793168b98ba8d6a392df0fa79201ae5ef2d60e1a2adabdf269eb6ebfc16b3ed8"
   ]
 }
