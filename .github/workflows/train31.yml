@@ -1,0 +1,54 @@
+name: Fit graph baselines and joint scores using only disjoint D labels
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/train31.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: capture31-*
+          merge-multiple: true
+          path: bank
+          run-id: 52789171847
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: capture31-*
+          merge-multiple: true
+          path: bank
+          run-id: 52789501124
+          github-token: ${{ github.token }}
+      - name: Train and freeze
+        run: python benchmark_rag/fit31.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frozen31
+          path: |
+            model31.json.gz
+            training31.npz
+          if-no-files-found: error
