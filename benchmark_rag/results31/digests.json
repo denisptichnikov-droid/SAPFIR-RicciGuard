@@ -62,5 +62,37 @@
   "lodo31_E_hotpotqa.npz": [
     14001,
     "793168b98ba8d6a392df0fa79201ae5ef2d60e1a2adabdf269eb6ebfc16b3ed8"
+  ],
+  "mixed31.json": [
+    6937,
+    "61d3559491ebfe332753e5c49ecde22fcf5bed4bd500fb6d12ca5dc38e83e847"
+  ],
+  "mixed31.npz": [
+    296648,
+    "3284390cc0d28419744288ac50df3b60ab1659839c30abf10f1bc1daddf2a124"
+  ],
+  "ceil31.json": [
+    417,
+    "bd0e7ce431f6d88666e876dbca7b61ceae6589de3b7864f76ee1e4ac0b503240"
+  ],
+  "guard31.json": [
+    1457,
+    "51795acbd9f471dac322a05e57fe8f712f32532428a9f8ade9ffd2cf0da6ad9b"
+  ],
+  "transfer_audit31.json": [
+    2109,
+    "c8cb1d03a8ef741b1c15a4ad99460c4fbc89c3ebc6e981140af2ef87a0343539"
+  ],
+  "answers31.zip": [
+    74472,
+    "f0d024f33765e47f7ddb215704fc60b04036c23703607ec8634a044fa1781509"
+  ],
+  "complete31.json": [
+    77003,
+    "bcef65177067a39036f6d41ac6ea9eb8d1e82b407077bdeff7ab8c52d83922fa"
+  ],
+  "joint31.json": [
+    4094,
+    "d6a403db0d40a79a1baeca5e4bceb0e0b5bfc5b640eda07cb65421c9ad598428"
   ]
 }
