@@ -40,6 +40,7 @@ jobs:
           python benchmark_rag/robust31.py
           python benchmark_rag/score.py
           python benchmark_rag/joint31.py
+          python benchmark_rag/family31.py
           python - <<'PY'
           import sys, re, json
           from pathlib import Path
@@ -50,7 +51,7 @@ jobs:
           from replay31 import compare
           p=root/'results31'
           stats(p/'mixed31.npz')
-          for name in ['mixed31.json','transfer_audit31.json','safe31.json','joint31.json']:
+          for name in ['mixed31.json','transfer_audit31.json','safe31.json','joint31.json','family31.json']:
               compare(json.loads((p/name).read_text()),json.loads(Path(name).read_text()))
           mm=compute(p/'matched31.npz')
           assert round(mm['macro'][0]*100,2)==70.88
