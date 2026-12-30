@@ -1,0 +1,55 @@
+name: Freeze common graphs for supervised ranking without prior weights
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/bank31.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [musique, 2wikimultihopqa, hotpotqa]
+        pool: [D, E]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ${{ matrix.pool == 'D' && 'route25' || matrix.pool == 'E' && 'route26' || 'osu31' }}-${{ matrix.tag }}-*
+          merge-multiple: true
+          run-id: ${{ matrix.pool == 'D' && '51012684742' || matrix.pool == 'OSU' && '52788927771' || matrix.tag == 'musique' && '51122117277' || '51121739904' }}
+          github-token: ${{ github.token }}
+      - name: Store graphs without model fitting
+        run: |
+          if [ "${{ matrix.pool }}" = D ]; then python benchmark_rag/data25.py ${{ matrix.tag }}
+          elif [ "${{ matrix.pool }}" = E ]; then python benchmark_rag/data26.py ${{ matrix.tag }}
+          else python benchmark_rag/load_sets.py --dataset ${{ matrix.tag }} --out corpus
+          fi
+          python benchmark_rag/bank31.py ${{ matrix.pool }} ${{ matrix.tag }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture31-${{ matrix.pool }}-${{ matrix.tag }}
+          path: bank31_*.npz
+          if-no-files-found: error
+          retention-days: 20
