@@ -81,7 +81,7 @@ def check_deletion():
     print("DELETION",count,forced,lp);print("STATES",states)
     assert count==120 and forced==30 and lp==110
     for (n,r,t,k,mode,ok,feasible),num in states.items():
-        blocked=mode=="forced" and t>=2 and n-r-t+3 < (r-t+2)*(r-t)
+        blocked=mode=="forced" and t>=2 and n-r-1 < (r-t+2)*(r-t)
         assert ok==feasible==(not blocked)
 
 
