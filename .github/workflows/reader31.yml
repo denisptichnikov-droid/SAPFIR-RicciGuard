@@ -1,0 +1,58 @@
+name: Run the same CPU Qwen reader on new locked OSU ranks
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/reader31.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        tag: [musique, 2wikimultihopqa, hotpotqa]
+        shard: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: reader
+          merge-multiple: true
+          path: dist
+          run-id: 50539391505
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: paired31
+          merge-multiple: true
+          path: .
+          run-id: 52790383202
+          github-token: ${{ github.token }}
+      - name: Evaluate the same greedy Qwen model
+        run: |
+          pip install 'numpy==1.26.4' dist/*.whl
+          python benchmark_rag/load_sets.py --dataset ${{ matrix.tag }} --out corpus
+          python benchmark_rag/reader31.py ${{ matrix.tag }} ${{ matrix.shard }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ans31-${{ matrix.tag }}-${{ matrix.shard }}
+          path: scores/*.csv
+          if-no-files-found: error
