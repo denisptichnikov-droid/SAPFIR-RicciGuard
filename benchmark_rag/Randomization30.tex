@@ -1,0 +1,399 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{blue}{HTML}{18526E}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={How many possible answers does robust set retrieval need?}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{blue}RicciGuard \quad / \quad Research note 30}
+\fancyhead[R]{\small\color{blue}Randomization in set retrieval}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\cvr}{\mathcal C}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Hh}{\mathsf H}
+\newcommand{\F}{\mathcal F}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Lr}{L}
+\newcommand{\N}{\mathcal N}
+\newcommand{\fracbin}[4]{\frac{\C{#1}{#2}}{\C{#3}{#4}}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\title{\color{blue}How many possible answers does\\robust set retrieval need?\\[3pt]
+\large Covering thresholds, entropy and the cost of the first correction}
+\author{RicciGuard research note \quad\textbar\quad Working draft}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A selector sees all order-$t$ inclusion probabilities of an unknown random $r$-set and returns one $k$-set. Its objective is to contain the entire required set. We restrict how many different answers it can randomize over. For fixed $t<r\le k$ and large $n$, the exact threshold for any positive worst-case ratio is a covering number. The threshold for attaining the optimal leading constant can be strictly larger. We compute the least worst-input Shannon entropy for attaining a fixed fraction $0<\lambda<1$ of the optimum to additive $o(1)$. We obtain a staircase of leading constants and its continuous limit as the output size grows. For singleton information a further range has relative correction proportional to the support size. With only singleton marginals at 14 items, five slots and two required items, three possible answers guarantee zero and four guarantee exactly one fifth of the optimum. The finite upper bound has an integer certificate. A separate experiment measures the cost of this guarantee on frozen retrieval scores.
+\end{abstract}
+
+\section{One output, several possible choices}
+For a probability distribution $w$ on the $r$-subsets of $[n]$, write
+\[
+ m_D=\sum_{e\supseteq D}w_e\quad (|D|=t),\qquad
+ U_w(S)=\sum_{e\subseteq S}w_e,\qquad
+ \opt(w)=\max_{|S|=k}U_w(S).
+\]
+A policy observes only the labelled vector $m=m_t(w)$. It draws one $k$-set from a law $\pi_m$ after the adversary has fixed $w$. We study
+\[
+ R_s=\sup_{\pi:\,|\supp\pi_m|\le s\ \forall m}\ \inf_w
+       \frac{\E_{S\sim\pi_m}U_w(S)}{\opt(w)}.
+\]
+There are no restrictions on computation. The support bound $s$ counts alternative outputs for the same input. A user receives exactly one of them. The denominator permits a decision knowing the entire distribution. In proofs we use unnormalized weights when their total is common to all indistinguishable worlds.
+
+Here $1\le t<r\le k$, $d=r-t$. The ranks $t,r$ are fixed. Unless stated otherwise $k=o(n)$, possibly growing. Put $D=\C{n-t}d$ and let $\cvr(v,q,d)$ be the minimum number of $q$-subsets covering the $d$-subsets of a $v$-set. Define
+\[
+ M_i=\C it\C{k-i}d,\quad M=\max_i M_i,\quad j=\min\arg\max_i M_i,\quad
+ W=\frac{\C kt}{\C rt},\qquad L=\frac M{W\C nd}.
+\]
+An out-of-range binomial is zero. Comparing consecutive terms gives $j=\lceil t(k+1)/r\rceil-1$. Write
+\[
+ H_i=\frac{\C{n-i}d}{\C{k-i}d}\qquad(t\le i\le k-d).
+\]
+The unrestricted game has $R_\infty\sim L$ \cite{prev}. We give independent leading-order bounds below. Because $\sum_i M_i=\C{k+1}{r+1}$ and $M_i\le\C kr$, we have $L=\Theta_r((k/n)^d)$.
+
+\begin{thm}[Two support thresholds]\label{main}
+Let $s_+$ be the least $s$ with $R_s>0$.
+\begin{enumerate}
+\item For fixed $k$ and all sufficiently large $n$,
+$s_+=\cvr(n-t,k-t,d)$. For $k=o(n)$ we have $s_+\sim H_t$.
+\item A sequence of support budgets with $R_s/R_\infty\to1$ must have $s\ge(1-o(1))H_j$. There is such a sequence with $s\sim H_j$.
+\end{enumerate}
+\end{thm}
+
+For instance, take $t=1,r=2,k=10$. Positivity costs about $n/9$ possible outputs, whereas retaining the full leading constant costs about $n/5$. The next correction needs a still larger budget (Section~\ref{growth}).
+
+\paragraph{Related work and scope.}
+The case of deleting individual $r$-edges ($k=r$) in the positivity result follows by separation from Huang and Sudakov's Theorem 1.5 on nonnegative sums \cite{hs}. For larger $k$ our deletion objects are entire collections of $r$-subsets inside a $k$-set. A bound counting just the distinct deleted edges loses a factor up to $\C kr/\C{k-t}d$. Resilience of the rank of inclusion matrices \cite{rank} concerns linear independence. The relevant weights here must also be nonnegative. We use classical covering and design existence results \cite{cover,design}, and an explicit inverse for a complete inclusion matrix \cite{bapat}. Small supports for approximate zero-sum games \cite{ly} and the one-shot minimum entropy function \cite{vg} have been studied before. We seek sharp multiplicative guarantees in this particular family of games whose values can tend to zero. We make no priority claim for the matrix inversion, the general entropy objective or the unrestricted leading term.
+
+\section{Upper construction for the selector}\label{selector}
+Take a core $J$ of size $i\in[t,k-d]$ maximizing $\sum_{U\subseteq J, |U|=t} m_U$. Sampling the core inside an optimal output proves
+\[
+ \sum_e\C{|e\cap J|}t w_e\ge \frac{\C it}{W}\opt(w).
+\]
+Complete $J$ by a uniformly chosen member of a minimum $d$-cover on its complement with block size $k-i$. If $|e\cap J|=h\ge t$, then $e\setminus J$ belongs to at least
+$\C{n-i-r+h}{h-t}/\C{k-i-r+h}{h-t}$ blocks, by counting its extensions to size $d$. For $h=t$ this is one, and for $h>t$ it eventually exceeds $\C ht$ uniformly for $k=o(n)$. This gives
+\begin{equation}\label{core}
+ R_{\cvr(n-i,k-i,d)}\ge\frac{\C it}{W\cvr(n-i,k-i,d)} .
+\end{equation}
+For $i=t$, positivity for any $n$ also follows directly by covering every edge through the most likely $t$-set.
+
+We use $\cvr(N,K,d)\sim\C Nd/\C Kd$ for $d\le K=o(N)$.
+For fixed $K$ this is the covering theorem of R\"odl, see \cite{cover}. For growing $K$ partition the points into $\lceil N/\lfloor K/q\rfloor\rceil$ groups of size at most $\lfloor K/q\rfloor$, with $q\ge d$ fixed. Cover the $d$-subsets of groups by $q$-sets, expand to points and pad blocks to size $K$. Fewer than $d$ groups can always be extended to $d$. The limiting overhead is at most $q^d/(q(q-1)\cdots(q-d+1))$, tending to one as $q\to\infty$.
+For fixed $K$ the relative error can be taken $O_{K,d}(1/N)$. If $K=d$ use all $d$-sets. Otherwise enlarge $N$ by a bounded amount to $N'\equiv K$ modulo $d!\prod_{l=0}^{d-1}\C{K-l}{d-l}$. Then $\C{K-l}{d-l}$ divides $\C{N'-l}{d-l}$ for each $l<d$. Apply the existence theorem for designs \cite{design}, delete extra points and pad truncated blocks. These constructions give the required support upper bounds.
+
+\section{Tolerating deleted blocks}
+Let $Q$ denote the normalized inclusion map $(Qx)_U=D^{-1}\sum_{e\supseteq U}x_e$. A useful right inverse on the complete ground set, for $n\ge r+t$, is
+\begin{equation}\label{right}
+ R_{e,U}=(-1)^h\frac{d(d+1)\cdots(d+h-1)}{(n-r)(n-r-1)\cdots(n-r-h+1)},
+ \qquad h=|U\setminus e|.
+\end{equation}
+Empty products equal one. This form of inclusion inversion is standard \cite{bapat}. To check $QR=I$, for two rows at distance $l=|U\setminus V|$, sum the entries of column $U$ over edges extending $V$. For $l>0$ the sum is
+$\sum_{h=0}^l\C lh\C{n-t-l}{d-l+h}R_{e_h,U}$, where $e_h$ denotes the distance class. After cancellation the summands are a common constant times $(-1)^h\C lh$ times the falling product of length $l-1$ starting at $d+h-1$. This finite difference vanishes. The diagonal is immediate. The maximum absolute row sum of $R$ is $O_r(1)$ since each distance $h$ contributes $O_r(n^h)$ terms of size $O_r(n^{-h})$.
+
+\begin{lem}[Sparse deletions]\label{del}
+Delete a family of $r$-sets. Assume each $(t-1)$-set loses $o(1)$ of its extensions, uniformly. Suppose each active $t$-set retains at least a fixed proportion $\delta>0$ of its extensions. Inactive $t$-sets have no remaining extensions. Then for all large $n$ the surviving edges admit nonnegative weights with every active marginal equal to one.
+\end{lem}
+\begin{proof}
+Let $f_U$ be the deleted fraction at row $U$, including $f_U=1$ at inactive rows. For fixed $U$ the mean $f_V$ over every distance $l=|V\setminus U|\ge1$ is $o(1)$. Indeed average first over all extensions of a fixed $(t-l)$-set in $U$, using the hypothesis and double counting. Excluding the other elements of $U$ removes an $O_r(1/n)$ fraction.
+
+Write $Q_G$ for the active rows on surviving columns with the original denominator $D$, and $R_G$ for the corresponding restriction of $R$. Then
+\[
+ Q_G R_G=I-\operatorname{diag}(f)-E
+\]
+on the active rows. The diagonal of $E$ vanishes. Its row at $U$ has absolute sum $O_r(f_U)$ by \eqref{right} on deleted edges. For $V$ at distance $l\ge1$ its entry is $O_r(n^{-l})$. Indeed, among extensions of $U$, containing a specified $p$ of the $l$ new vertices has probability $O_r(n^{-p})$, while missing $l-p$ costs another $O_r(n^{-(l-p)})$ in \eqref{right}. Thus $\sum_V|E_{UV}| f_V=o(1)$ uniformly. Setting $Z=(I-\operatorname{diag}(f))^{-1}E$, we have $\|Z\|_\infty=O_{r,\delta}(1)$ and $\|Z^2\|_\infty=o(1)$. The identity $(I-Z)^{-1}=(I+Z)(I-Z^2)^{-1}$ bounds the inverse of $Q_G R_G$.
+
+Start on surviving edges with
+$x_e=1+\sum_{V\subseteq e,|V|=t} f_V/(1-f_V)$.
+The constant and the term indexed by $U$ give exactly one in row $U$ of $Q_G x$. The remaining contribution is $o(1)$ by the same distance averages and the lower bound $\delta$. Add $R_G(Q_G R_G)^{-1}(\mathbf 1-Q_G x)$. Its sup norm is $o(1)$ and $x_e\ge1$. Divide the corrected weights by $D$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Give the policy the flat vector of marginals and delete the $r$-subsets contained in any of its $s$ possible outputs. For $s=O(H_t)$ the $(t-1)$-row losses are bounded by
+\[
+ s\frac{\C{k-t+1}{d+1}}{\C{n-t+1}{d+1}}
+ =\frac{s}{H_t}\frac{k-t+1}{n-t+1}=o(1).
+\]
+For $s\le(1-\eps)H_t$ every $t$-row retains at least $\eps$ of its extensions. Lemma~\ref{del} gives a distribution with the specified flat input and zero payoff after normalization. This proves the asymptotic necessity.
+
+Now fix $k$ and take $s<\cvr(n-t,k-t,d)$. Each $t$-set has at least one surviving extension, since all blocks containing it would otherwise give a cover. Put $K=k-t$. We have $s/H_t\le 1+o(1)$. Two distinct rows $U,V$ cannot both have lost a fraction greater than $1-\delta$ with $\delta=d/(4K)$. Indeed count deleted extensions of $U$ avoiding a specified point of $V\setminus U$ and of $V$ avoiding a specified point of $U\setminus V$. Their combined number would exceed $2D(1-\delta-d/(n-t))$. Each output covers at most
+$\C Kd\max(1,2(1-d/K))$ of these, according as it contains one or both rows. This is a contradiction for large $n$.
+
+If there is no exceptional row, apply Lemma~\ref{del}. Otherwise give any surviving edge $e_0$ through that row weight one. Mark every $t$-set in $e_0$ inactive and remove all edges through them from the residual problem. Any active row loses only $O_r(1/n)$ extra, since such an edge needs an additional specified point. Each $(t-1)$-row also loses only $O_r(1/n)$ extra. Lemma~\ref{del} completes the weights. This proves the exact threshold for fixed $k$.
+\end{proof}
+
+\begin{cor}[A covering form of nonnegative sums]
+For fixed $t<r\le k$ and sufficiently large $n$, assign real weights to all $t$-subsets with nonnegative total. The $r$-subsets whose internal $t$-weight is nonnegative need at least $\cvr(n-t,k-t,d)$ covering $k$-sets. Equality is possible.
+\end{cor}
+\begin{proof}
+Otherwise the preceding flat construction would give a nonnegative weighted average of strictly negative sums. For equality give one $t$-set weight $\C nt-1$ and all others weight $-1$. The nonnegative edges are exactly its extensions.
+\end{proof}
+
+\section{An adversary with freely assignable completions}
+Write $x=k/n$, $\eta=x^{t/(r+1)}$. Split the vertices into $A,B$ of sizes $a=\lceil n\eta\rceil$ and $b=n-a$. The following freedom in the hidden instances is important. It permits an adversary to suppress the outputs most likely under the policy without changing the observation.
+
+\begin{lem}\label{hide}
+For any $C\ge1$ there is a single input admitting all the following choices. Hide any $k$-set $T\subset A$. Give its $r$-subsets weight $1/\C{k-t}d$ each, total $W$. For every $t$-set $U\subset A$ outside the family of subsets of $T$, put mass one on edges $U\cup V$ with $V\subset B$ of size $d$. This mass may be assigned independently for each $U$ with any probability vector bounded coordinatewise by $C/\C bd$. Remaining weights can all be placed on edges meeting $A$ in fewer than $t$ vertices. Their contribution to any output, divided by $W$, is $O_r(C\eta L)$.
+\end{lem}
+\begin{proof}
+The pure $A$ marginals are one. Work downwards from $l=t-1$ to zero. At level $l$, fix $U\subset A$ of size $l$ and put $p=r-l$, $q=t-l$. For a $q$-set $Z\subset B$ let $Y_Z$ be the current mass through $U\cup Z$. We maintain the bound $O_r(C a^{t-h}/b^{r-h})$ per mixed edge with $h$ vertices in $A$. At $h=t$ this holds by assumption. Edges in $T$ miss $Z$. There are at most $O_r(a^{h-l}b^{r-h-q})$ extensions at a higher mixed layer $h$ if $r-h\ge q$, and none otherwise. Hence $\|Y\|_\infty=O_r(C(a/b)^q)$.
+
+Use \eqref{right} on $B$ with parameters $p,q$. Choose a common $c_l$ of order $O_r(C(a/b)^q)$ bounding $\|R Y\|_\infty$ for all choices at once. On $U\cup P$, $|P|=p$, assign weight
+\[
+ \frac{c_l-(R Y)_P}{\C{b-q}{p-q}} .
+\]
+This is nonnegative, preserves the stated bound and makes all these marginals exactly $c_l$. Lower layers cannot affect them. Total mass is independent of every choice by summing the marginals. Finally a $k$-set contains $O_r(k^r)$ edges per layer and $W=\Theta_r(k^t)$. Summing the contributions for $l<t$ proves the claim.
+\end{proof}
+
+For the input of Lemma~\ref{hide} let a policy have output probabilities $p_S$. Write $i=|S\cap A|$, $f_i=M_i/M$, $h_i=\C{k-i}d$ for $i\ge t$ and $h_i=0$ otherwise. For any family $\F$ of outputs put $u=\sum_{S\in\F} h_i/\C bd$. If $u\le1-1/C$, remove all completions used by $\F$ in each row and choose uniformly among those left. Average over a uniform hidden $T$. Since its mass in an output divided by $W$ averages to $\C ir/\C ar\le(k/a)^r=O_r(\eta L)$, the guaranteed ratio $v$ of this policy satisfies
+\begin{equation}\label{erase}
+ \frac vL\le \frac{\C nd}{\C bd}
+ \frac{\sum_{S\notin\F}p_S f_i}{1-u}+O_r(C\eta).
+\end{equation}
+This only uses $\opt\ge W$. The same vector of observations is used for every admissible family at fixed $C$. Taking $\F$ empty and $C=1$ also gives $R_\infty\le L(1+O_r(\eta))$.
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Suppose $s\le(1-\eps)H_j$ on a subsequence and $v/L\to1$. Use $C=4/\eps$. Equation~\eqref{erase} with the empty family forces $\sum_S p_S(1-f_i)=o(1)$. For bounded $k$, outputs attaining $f_i=1$ have probability $1-o(1)$ and $h_i\le\C{k-j}d$. If $k\to\infty$, the normalized shape converges uniformly to a constant times $z^t(1-z)^d$, $z=i/k$, with unique maximum at $t/r$. Thus a family of mass $1-o(1)$ has $h_i\le(1+o(1))\C{k-j}d$. These two subsequence cases suffice. Delete this family in \eqref{erase}. Then $u\le1-\eps/2$ eventually and $v/L=o(1)$, a contradiction. Equation~\eqref{core} proves attainability.
+\end{proof}
+
+\section{The entropy price}
+Logs in this section are natural. Write $\Hh(p)=-\sum p_i\log p_i$ and $h(z)=-z\log z-(1-z)\log(1-z)$. We measure the worst-input entropy of the output distribution. The number of unbiased bits consumed by a particular sampler may be larger.
+
+\begin{thm}\label{entropy}
+Fix $k,r,t$. For fixed $0<\lambda<1$, the infimum of $\sup_m\Hh(\pi_m)$ over policies guaranteeing at least $\lambda R_\infty$ is
+\[
+ \lambda\log H_j+h(\lambda)+o(1).
+\]
+For $\lambda=1$ the same formula holds for the target $L$. We leave the entropy for the exact target $R_\infty$ open.
+\end{thm}
+\begin{proof}
+Put $H=H_j$, $z=\log H$, and take $C=2z^2$ in Lemma~\ref{hide}. Order probabilities in decreasing order. Let the head consist of the first $m_0=\lfloor H/z^3\rfloor$ outputs (padding by zero if necessary), and write $\beta$ for the remaining mass. Deleting the head costs $u=O_{r,k}(z^{-3})$. For fixed $k$, \eqref{core} and the enlarged design give $R_\infty/L\ge 1-O(1/n)$. For either target, \eqref{erase} gives
+\[
+ \sum_{\rm tail}p_S f_i\ge\lambda-O_{r,k}(z^{-3}),
+ \qquad \beta\ge\lambda-O_{r,k}(z^{-3}).
+\]
+If the entropy exceeds $\lambda z+h(\lambda)+1$ there is nothing to prove. Otherwise $p_S\le1/m_0$ on the tail yields $\beta\le\lambda+O(\log z/z)$. By the fixed gap below one for nonmaximizing $f_i$, their tail mass is $O(\log z/z)$.
+
+Take any $m\le(1-2/z^2)H$ maximizing outputs in the tail, meaning $f_i=1$. Delete them together with the head. Here $u\le m/H+O_{r,k}(z^{-3}+\eta)$ because $i\ge j$. Equation~\eqref{erase} bounds their total probability by $\beta-\lambda+\lambda m/H+O_{r,k}(z^{-3})$. For larger $m$ the bound $\beta$ suffices. Applying this to maximizing tail outputs above $\lambda/H$, and adding the nonmaximizers, gives
+\[
+ \sum_{\rm tail}(p_S-\lambda/H)_+=O_{r,k,\lambda}(\log z/z).
+\]
+Where $p_S>\lambda/H$, the quantity $p_S\log(p_S H/\lambda)$ is at most $(p_S-\lambda/H)(1+\log(2z^3/\lambda))$ by the derivative bound. Thus the tail entropy is at least $\beta\log(H/\lambda)-o(1)$. The head contributes at least $-(1-\beta)\log(1-\beta)$. Since $\beta\to\lambda$ and $\beta\ge\lambda-O(z^{-3})$, this proves the lower bound.
+
+For $\lambda<1$ mix the cover rule of Section~\ref{selector} with a fixed answer. The rule has entropy at most $\log H+O(1/n)$ and guarantee at least $L(1-O(1/n))$. A mixing probability $\lambda+O_{r,k}(\eta)$ for the rule suffices. The resulting entropy is at most the entropy of the mixing coin plus this probability times the rule's entropy.
+
+For target $L$ one can use an exact fractional design. Here $N=n-j$, $K=k-j$. If $K=d$ take all completions. Otherwise take the enlarged design from Section~\ref{selector} and keep only blocks on the original $N$ points. The uncovered $d$-sets form a family $F$ of maximum $(d-1)$-degree $O_{K,d}(1)$, since each $(d-1)$-set plus an added point determines a unique block. Give every retained block mass one and each uncovered $d$-set a unit of mass spread uniformly on its $K$-extensions. The resulting $d$-marginals are $1+Y$ with $\|Y\|_\infty=O(1/N)$. Indeed at distance $l\ge1$ there are $O(N^{l-1})$ uncovered sets and their separate contributions are $O(N^{-l})$. Multiply all weights by $1-\tau$ and add $[\tau\mathbf1-(1-\tau)RY]/\C{N-d}{K-d}$ using \eqref{right} with $K,d$ on $N$ points. For a sufficiently large constant times $1/N$ as $\tau$ this is nonnegative and gives exact unit marginals. Total mass is $H$. After normalization the retained blocks carry at least $1-O(1/N)$ of the mass on at most $H$ atoms. The rest on at most $\C NK$ atoms costs $O(\log N/N)$ extra entropy. The exact marginals and the counting argument of \eqref{core} give at least $L$.
+\end{proof}
+
+\section{How the leading guarantee changes with the budget}
+Write $h_i=\C{k-i}d$ for $t\le i\le k-d$.
+
+\begin{thm}[Leading staircase]\label{steps}
+For fixed $k$ suppose $s/\C nd\to\lambda$. For $t\le u<j$ and $1/h_u<\lambda<1/h_{u+1}$,
+\[
+ R_s/L\ \longrightarrow\ M_u/M .
+\]
+Below $1/h_t$ the value is eventually zero. Above $1/h_j$ the ratio tends to one. The statement leaves rounding at the transition points unspecified.
+
+If $k\to\infty$ with $k=o(n)$, put $\theta=s\C kd/\C nd$ and $z=\min(t/r,(1-\theta^{-1/d})_+)$. Then uniformly over $s\ge1$,
+\[
+ \frac{R_s}{L}=\Phi(\theta)+o(1),\qquad
+ \Phi(\theta)=\frac{z^t(1-z)^d}{(t/r)^t(d/r)^d}.
+\]
+\end{thm}
+\begin{proof}
+Use \eqref{core} for the lower bound. On the input of Lemma~\ref{hide} call a $t$-set in $A$ active if the outputs containing it cover at least $1-\delta$ of the $d$-sets of $B$. Here $0<\delta<1$ is fixed, $C=1/\delta$, and $s h_{u+1}<(1-\delta)\C bd$. Let $m$ count the active rows. For $i=|S\cap A|\ge t$ a single output covers at most
+\[
+ \min\big(\C it,m\big)\C{k-i}d\ \le\ \max(M_u,m h_{u+1})
+\]
+incidences with these rows, by splitting at $i=u$. Hence
+$(1-\delta)m\C bd\le s\max(M_u,m h_{u+1})$.
+The maximum must be $M_u$. Assign uniform completions on active rows, and hide every other row on the uncovered completions. An output receives at most $M_u/\C bd$ from this layer. All other contributions, averaged over $T$ and divided by $W$, are $o(L)$. This proves the matching upper bound when $k$ is fixed. The extreme regimes follow from Theorem~\ref{main}.
+
+For growing $k$, pass to any subsequence with $\theta\to\theta_0\in[0,\infty]$. Let $z_0$ be the corresponding limit of $z$. For $0<y<t/r$ take $u=\lfloor yk\rfloor$. Then $s h_{u+1}/\C bd\to\theta_0(1-y)^d$. For $y>z_0$ the upper argument applies, and for $y<z_0$ the cover of Section~\ref{selector} fits within the budget. The normalized shape $M_u/M$ tends to $y^t(1-y)^d/[(t/r)^t(d/r)^d]$. Let $y$ tend to $z_0$, using zero and the unrestricted bound at the two endpoints. This proves uniformity by subsequences.
+\end{proof}
+
+\paragraph{Approaching a step from below.}
+For $t\le u<j$ put $\rho=1-s h_{u+1}/\C nd$. If $\rho/(k/n)^{t/r}\to\infty$, the upper bound refines to
+\[
+ R_s/L\le M_u/M+O_r\!\left(\big((k/n)^t/\rho^r\big)^{1/(r+1)}\right).
+\]
+Indeed set $\xi=(\rho(k/n)^t)^{1/(r+1)}$ and $a=\lceil n\xi\rceil$. Then $\xi=o(\rho)$, $a/k\to\infty$, and $\delta=\rho/2$ works above. The proof of Lemma~\ref{hide} bounds the lower layers, relative to $WL$, by $O_r(\xi/\rho)$. The expected clique term relative to $WL$ is $O_r((k/n)^t/\xi^r)$, of the same order. Replacing $\C bd$ by $\C nd$ costs $O_r(\xi)$ in relative error.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.92\linewidth,height=5.1cm,xmin=.5,xmax=4.1,ymin=0,ymax=1.08,
+axis lines=left,xtick={.5,1,1.5,2,2.5,3,3.5,4},ytick={0,.25,.5,.75,1},
+grid=major,grid style={gray!17},ticklabel style={font=\small},xlabel={Normalized support $\theta$},
+ylabel={Relative guarantee},legend style={font=\footnotesize,draw=none,at={(.98,.08)},anchor=south east},
+legend columns=3]
+\addplot+[const plot,mark=none,blue,thick] coordinates {(0.5,0) (1.20000,0.08929) (1.33333,0.24107) (1.50000,0.42857) (1.71429,0.62500) (2.00000,0.80357) (2.40000,0.93750) (3.00000,1.00000) (4.1,1)};
+\addlegendentry{$k=12$}
+\addplot+[const plot,mark=none,orange!90!black,thick] coordinates {(0.5,0) (1.04348,0.00580) (1.06667,0.01701) (1.09091,0.03327) (1.11628,0.05418) (1.14286,0.07939) (1.17073,0.10849) (1.20000,0.14113) (1.23077,0.17692) (1.26316,0.21547) (1.29730,0.25643) (1.33333,0.29940) (1.37143,0.34400) (1.41176,0.38987) (1.45455,0.43662) (1.50000,0.48387) (1.54839,0.53125) (1.60000,0.57838) (1.65517,0.62487) (1.71429,0.67036) (1.77778,0.71447) (1.84615,0.75680) (1.92000,0.79700) (2.00000,0.83468) (2.08696,0.86946) (2.18182,0.90096) (2.28571,0.92881) (2.40000,0.95262) (2.52632,0.97203) (2.66667,0.98664) (2.82353,0.99609) (3.00000,1.00000) (4.1,1)};
+\addlegendentry{$k=48$}
+\addplot+[domain=.5:4.1,samples=200,mark=none,black,dashed,thick] {6.75*(min(2/3,max(0,1-1/x)))^2*(1-min(2/3,max(0,1-1/x)))};
+\addlegendentry{$\Phi$}
+\end{axis}
+\end{tikzpicture}
+
+\begin{minipage}{.90\linewidth}\small
+\textbf{Figure 1.} Pair marginals and a required triple ($t=2$, $r=3$). The steps are limiting constants for fixed $k$. Vertical segments mark transitions, without specifying the value on a boundary. The dashed curve is the growing-$k$ limit.
+\end{minipage}
+\end{center}
+
+\section{The next scale for singleton information}\label{growth}
+Throughout this section $t=1$ and $k>r$ is fixed. Here $j=\lfloor k/r\rfloor$ is the smallest maximizer, $j'=\lfloor(k+1)/r\rfloor$ the largest.
+
+\begin{thm}[Support cost of the correction]\label{growthth}
+For $t=1$, fixed $k>r$ and a sufficiently large constant $C_{r,k}$, uniformly for $s\ge C_{r,k}n^{r-1}$,
+\[
+ \frac{R_s}{L}-1=\Theta_{r,k}\!\left(\min\left\{\frac{s}{n^r},n^{-\gamma}\right\}\right),
+\qquad
+\gamma=\begin{cases}1/r& k<r^2-1,\\1/(r+1)& k\ge r^2-1.\end{cases}
+\]
+In particular, for a graph and any fixed $k\ge3$, order $n^{5/3}$ possible outputs are necessary and sufficient for an improvement over $L$ of order $L n^{-1/3}$.
+\end{thm}
+\begin{proof}
+We first prove the upper bound for $s\le n^{r-\gamma}$. Give the input of equal degrees and put $y_e=\Pr(e\subseteq S)$. The union of the output shadows contains at most $s\C kr=o(n^r)$ edges. A uniform $k$-set contains $o(1)$ such edges in expectation. Hence some $k$-set $T$ contains none. Put a uniform clique of degree one on $T$ and complete the remaining $m=n-k$ vertices to degree one with minimum cost $\sum_e y_e w_e$. There are no edges between the two parts. The optimum is $k/r$ and the clique costs zero.
+
+The linear program on the $m$ vertices is feasible by uniform weights. Its dual maximizes $z=\sum_i p_i$ over real $p_i$ with $\sum_{i\in e}p_i\le y_e$. Take an optimum, so $z\ge0$. For $x>0$ define $A_x=\{i:p_i>x\}$, $B_x=\{i:p_i<-x/(r-1)\}$. Then
+\[
+ z=\int_0^\infty \left(|A_x|-|B_x|/(r-1)\right)\,dx .
+\]
+Whenever the integrand is positive, $h=|A_x|=o(n)$ uniformly, since all its $r$-sets have positive $y_e$. Also $|B_x|<(r-1)h$. All edges with one point of $A_x$ and $r-1$ outside $A_x\cup B_x$ have positive $y_e$. Counting these gives $h=O_{r,k}(s/n^{r-1})$. Thus $z$ is at most the sum $P$ of the largest $l=O_{r,k}(s/n^{r-1})$ positive coordinates, by integrating $\min(|A_x|,l)$ with a sufficiently large such cutoff (take all positive coordinates if fewer). If $z=0$ the upper bound is immediate.
+
+Let $J$ be these $l$ vertices. Summing the dual constraints over edges meeting $J$ exactly once yields
+\[
+ M\ge P\C{m-l}{r-1}+l(z-P)\C{m-l-1}{r-2}
+ \ge z\C{m-l}{r-1}.
+\]
+The first inequality uses the contribution of at most $M$ such edges per output. The second uses $l=o(n)$ and $P\ge z$. Division by $k/r$ gives $R_s/L\le1+O_{r,k}(s/n^r+1/n)$. For larger support use the unrestricted upper construction. Lemma~\ref{hide} suffices when $j'\ge r$. When $j'<r$, take $a=\lceil C n^{1-1/r}\rceil$ and use the proof of that lemma with density cap one and this new partition size. The lower layers have relative cost $O_{r,k}(a/n)$. For $i<r$ the hidden clique contributes zero. For $i\ge r$ there is a fixed gap $1-M_i/M>0$ and the relative expected clique contribution is $O_{r,k}(C^{-r})$. Take $C$ large to absorb this in the gap.
+
+\paragraph{Lower bound via a projection.}
+Fix a degree vector and take $A$ to be the $m_0$ highest-degree vertices, with $m_0$ specified below. Retain in the payoff only edges meeting $A$, keeping the full $\opt$ for the denominator. This projects each decision to at most $m_0\C{n-1}{r-1}$ edge coordinates. By Carath\'eodory's theorem any action mixture in this projection can be realized using at most $1+m_0\C{n-1}{r-1}$ actions.
+
+For completeness, on the compact fibre of probability vectors with these degrees, take the convex hull of $w/\opt(w)$. Here $\opt(w)\ge\C kr/\C nr$. Minimax between this hull and the simplex of outputs gives the minimum over the hull of the best projected payoff. A hull point $q=\sum_i\alpha_i w_i/\opt(w_i)$ equals $\E g$, where $g=Hw_i$ with probability $\alpha_i/(H\opt(w_i))$ and $H=\sum_i\alpha_i/\opt(w_i)$. Thus $\E\opt(g)=1$ and every realization has the same degrees $d_v$, with the same ordering as before.
+
+Write the optimal projected payoff of $q$ as $z=(1+\eps)L$. Completing any $j'$-set $J$ inside $A$ uniformly gives at least $P_1 d(J)$, where $P_1=\C{k-j'}{r-1}/\C{n-j'}{r-1}$ and $d(J)=\sum_{v\in J}d_v$. Indeed an edge with $h\ge1$ selected vertices has coverage probability $\C{k-j'}{r-h}/\C{n-j'}{r-h}\ge hP_1$ for large $n$. Order $D_i=kd_i/r$ decreasingly. An optimal $k$-set $T$ of $g$ satisfies $\E\sum_{v\in T}D_v\ge k$. Consequently
+\[
+ \sum_{i\le j'}D_i\le j'(1+\eps),\qquad
+ \sum_{i\le k}D_i\ge k,\qquad
+ \max_i D_i\le1+O_{r,k}(\eps).
+\]
+For the last inequality use $D_{j'}\ge1-j'\eps/(k-j')$ and subtract the other $j'-1$ terms. The completion bound for the top $j'$ gives $\eps>0$.
+Hence $\E\sum_{v\in T}(1-D_v)_+=O_{r,k}(\eps)$.
+
+We may restrict to small $\eps$. For a large fixed constant $C$, let $G=\{i:D_i\ge1-C\eps\}$. By the deficit bound, $\E|T\setminus G|$ is less than $1/2$ for large enough $C$. Deleting those vertices costs at most $(r/k)|T\setminus G|$ in internal weight. Therefore $|G|\ge k$ and $U_q(G)\ge1/2$.
+
+If $|G|>m_0$, the total projected mass is at least $d(A)/r\ge m_0/(2k)$. Use the smallest maximizing core size $j$ and the top $j$ degrees. We have $k-j\ge r$ and $d(J)=O_{r,k}(1)$. Edges in the projection disjoint from $J$ have total weight $\Omega_{r,k}(m_0)$ for sufficiently large $m_0$. Their probability of coverage is $\Theta_{r,k}(n^{-r})$ in addition to at least $L$ from the incident edges. This gives $\eps\gtrsim_{r,k}m_0/n$.
+
+If $|G|\le m_0$, all edges meeting $G$ are retained. For $j'\ge r$ sample $j'$ core vertices uniformly from $G$ and complete uniformly from the remaining ground set. For $h=r$ the coverage probability exceeds $rP_1$ by at least $1/2$. Consequently
+\[
+ z\ge(1-C\eps)L+\tfrac14\frac{\C{j'}r}{\C{m_0}r},
+ \qquad \eps\gtrsim_{r,k}n^{r-1}/m_0^r .
+\]
+For $j'<r$, sampling the whole $k$-set inside $G$ gives $z\ge\C kr/(2\C{m_0}r)$. This exceeds $2L$ if $m_0\le c n^{1-1/r}$ with $c$ small enough, ruling out this case for small $\eps$.
+
+Finally take $m_0=\lfloor c\min(s/n^{r-1},n^{1-\gamma})\rfloor$ for sufficiently small $c>0$. This meets the support restriction and, by taking $C_{r,k}$ large, the constant lower size requirements. In every case $\eps\gtrsim_{r,k}m_0/n$. The bound is uniform over fibres, as required.
+\end{proof}
+
+\section{Finite graphs and an exact shortlist game}\label{four}
+\begin{thm}\label{graph}
+For $r=2,t=1$ the support threshold is one when $n<2k$. For $n\ge2k$ it is $\lceil(n-1)/(k-1)\rceil$, except that it is three when $k$ is even and $n=3k-1$.
+\end{thm}
+\begin{proof}
+For $n<2k$ the top $k$ degrees sum to at least $2k/n>1$ and the induced weight is at least their sum minus one. For $n\ge2k$ a largest-degree vertex and a cover of its other endpoints give the upper bound. In the exceptional case take the $3k/2$ highest degrees and split them into three equal parts. Their internal mass is at least $3k/n-1=1/n$. Three pairwise unions cover all these edges.
+
+For the converse use equal degrees. A single output can be avoided by pairing its vertices with distinct outside vertices and extending to a permutation with no fixed point and no arc internal to the output. For example alternate the two groups round a cycle and insert surplus outside vertices consecutively. Giving every directed arc half weight and forgetting orientation realizes degree one.
+
+Let $s\ge2$ be below the ordinary ceiling, so $n\ge s(k-1)+2$. Form a graph $U$ by making the outputs cliques and let $G$ be its loopless complement. A perfect matching between two copies of $[n]$ using $G$ gives the same permutation argument. If none exists, Hall's theorem gives $X$ with $|N_G(X)|<|X|$. Then $A=X\setminus N_G(X)$ is independent in $G$ and $N_G(A)\subseteq N_G(X)\setminus X$, so $|N_G(A)|<a=|A|$. Put $B=[n]\setminus(A\cup N_G(A))$. We have $|B|\ge\max(0,n-2a+1)$. The graph $U$ contains the clique on $A$ and all pairs from $A$ to $B$.
+
+Each vertex of $A$ has degree at least $\max(a-1,n-a)>(s/2)(k-1)$ in $U$, hence uses at least $\ell=\lfloor s/2\rfloor+1$ output slots. If $a<k$, then $n-a>(s-1)(k-1)$, forcing every such vertex into all $s$ outputs. This needs at least $sa+n-2a+1\ge sk+1$ slots. If $a\ge k$, every vertex of $B$ uses at least two slots, so
+\[
+ sk\ge\ell a+2\max(0,n-2a+1).
+\]
+For $s=2,3$ the right side is at least $n+1\ge sk+3-s$. Equality is possible only for $s=3$, $n=3k-1$, $2a=n+1$, requiring even $k$. For $s=4,5$ the lower bound is $3(n+1)/2>sk$, and for $s\ge6$ it is $2(n+1)>sk$. This proves necessity.
+\end{proof}
+
+\begin{thm}[Computer-assisted finite value]\label{finite}
+For $n=14,k=5,r=2,t=1$, $R_1=R_2=R_3=0$ and $R_4=1/5$.
+\end{thm}
+\begin{proof}
+The zero side follows from Theorem~\ref{graph}. Let $d_i$ be the decreasing degrees with sum two and $D_l=\sum_{i\le l}d_i$. Keep the first two vertices in every output and partition the other twelve into four triples. Sample one triple uniformly. The sum of the four induced weights is at least $D_2$, since each edge through exactly one anchor is covered and the anchor pair is covered four times. Also $\opt\le D_5/2$ and $D_2\ge 2D_5/5$. This proves the lower bound.
+
+For the upper bound fix equal degrees. It suffices to check every family of four outputs allowing repetitions. Each vertex is identified by its membership mask in $\{0,1\}^4$. Its multiplicities $c_x$ sum to 14 and satisfy $\sum_{x:x_i=1}c_x=5$ for each $i$. They describe the entire family up to vertex permutations. Enumerate multiplicities of masks of size at least two, each between zero and the remaining capacities of its occupied slots. Singleton and empty multiplicities are then forced. The sum of $14!/\prod_x c_x!$ over the resulting 14,891 vectors is $\C{14}5^4=16\,064\,096\,064\,016$. Quotienting by all 24 permutations of the outputs leaves 986 orbits.
+
+In 974 orbits a permutation on the complement, as in Theorem~\ref{graph}, makes all payoffs zero. For each of the other 12 the accompanying certificate lists a five-set $T$ and 14 unordered edges, allowing repetitions. Each vertex appears twice, every edge stays within one side of $T,T^c$, and each output contains at most one edge. Thus $U(T)=5=\opt$ and no distribution over these outputs can exceed one fifth of optimum. Dividing by 14 produces the same observed probabilities in all cases. These checks are integer operations. The independent program \texttt{verify30.py} enumerates the orbits and validates the witnesses in \texttt{witness30.json} without importing the optimization software used for discovery.
+\end{proof}
+
+\paragraph{A less costly way to randomize.}
+Use consecutive triples in rank order so that the first output is the deterministic top five. Its guaranteed mass is $a=(D_5-1)_+$ by the degree sum. The uniform rule guarantees $b=D_2/4$, and $\tau=D_5/10\le b$. With probability $\alpha$ take the top five, otherwise use the uniform rule, where
+\[
+ \alpha=\begin{cases}
+ 1 & a\ge\tau,\\
+ (b-\tau)/(b-a)&a<\tau .
+ \end{cases}
+\]
+The guaranteed mass is at least $\tau$, so this is another exact minimax rule for four outputs. The expression needs only the two partial sums. If the true degrees are $d'$ and $\Delta=\|d-d'\|_1/2$, every degree sum changes by at most $\Delta$, including the maximum five-sum. Thus the same rule guarantees at least
+$\opt(w')/5-[\alpha+(1-\alpha)/4+1/10]\Delta$
+for any true pair law $w'$ on these 14 items. This bound can be vacuous when the scores are inaccurate.
+
+A numerical alternative optimizes probabilities $p_i$ on the same four outputs $S_i$ by requiring real $z_v$ with $\sum_v z_v d_v\ge\tau$ and
+$z_u+z_v\le\sum_i p_i\ind_{\{u,v\}\subseteq S_i}$ for all pairs. Multiplication by the true edge weights proves sufficiency. Our implementation maximizes $p_1+10^{-3}p_2+10^{-6}p_3+10^{-9}p_4$ and checks a dual lower bound to $10^{-8}$ absolute tolerance. The analytic formula needs no solver.
+
+\section{Checks and practical scope}
+The code \texttt{lemmas30.py} checks 4,576 inclusion identities in rational arithmetic and compares 5,319 marginals across 45 small hidden worlds. Of 120 finite deletion tests, 90 were random and 30 forced a specified edge. A linear feasibility solver and the corrected construction agree on 110 feasible cases. In ten forced tests the constraints themselves are infeasible. These are five choices each at $(n,r,t)=(12,4,2)$ and $(12,5,3)$. A forced edge $E$ has weight one in units of the common marginal, so no other edge can meet it in $t$ or more vertices. Symmetrize inside and outside $E$. Each edge meeting $E$ in $t-1$ points then has weight $1/\C{n-r-1}d$. Such edges alone contribute $(d+2)d/(n-r-1)>1$ to a row with $t-2$ points in $E$. This explains the obstruction. The large-$n$ condition is essential. The graph verifier also checks 90 other combinations of sizes and supports.
+
+\paragraph{A separate test of the staircase.}
+The script \texttt{stair30.py} isolates the mixed layer. Each $t$-set in $A$ can freely put unit mass on a single $d$-set in $B$. The objective sums the worst coverage probabilities over these rows. There is no hidden clique or marginal completion in this auxiliary game. For support at most three, a piecewise linear search suffices. The break lines are equalities of subset sums of probabilities, so up to permutation only weights proportional to $(1,0,0),(1,1,0),(1,1,1),(2,1,1)$ need checking. Among 288 configurations and 864 exact values the incidence bound holds throughout, with equality in 237 of the 422 positive cases. Separately, across $2\le r\le 8$, $1\le t<r$ and $\theta=0.8,0.9,\ldots,16$, the largest differences between the right-continuous step convention and $\Phi$ are $0.4403,0.1188,0.0294,0.0054$ for $k=32,128,512,2048$. These are checks of the limiting constants only.
+
+\paragraph{One-draw stress test.}
+We reused previously scored questions and the frozen model of studies 26--27 \cite{prev}. Normalize its 91 nonnegative pair scores on the 14 shortlisted documents to total one, then provide only its degree vector to the four-choice rules. For each question we integrate success over the law of a single output. We never choose which output to use after seeing the labels. We measure retrieval of both annotated support groups. Real supports may be missing and labels may admit aliases. The theorem concerns a calibrated distribution on a single pair within the shortlist. The empirical comparison does not assume this holds.
+
+On the fixed 721-question QASC matching, whose 1,442 supporting facts are distinct, all four contexts fit the token cap. Both adaptive rules yield 28.29\%, compared to 19.42\% for the uniform rule and 28.85\% for the deterministic top five. For the linear program the paired differences in percentage points are $+8.87$ [$6.85,10.92$] versus uniform and $-0.56$ [$-1.01,-0.19$] versus deterministic. The difference from 90\% of deterministic performance is $+2.33$ [$1.84,2.78$]. These are marginal 95\% percentile intervals over 10,000 paired resamples, conditional on the frozen index and scores. The decision rule and criteria were recorded before this calculation \cite{protocol}. This is a new intervention on familiar data. There is no independent replication on a previously unseen corpus.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Two-group subset & Questions & Top five & Uniform & Adaptive LP\\
+\midrule
+MuSiQue &750&62.53&48.23&62.46\\
+2Wiki &1,243&88.90&81.15&88.90\\
+HotpotQA &1,100&93.27&80.43&93.27\\
+QASC validation &926&41.14&27.35&40.55\\
+MultiHop-RAG news &1,169&39.18&28.79&39.19\\
+FRAMES &311&71.70&56.91&71.70\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table gives descriptive percentages after the 1,024-token cutoff on 5,499 additional questions. Inside each chosen set we keep the original shortlist order. A truncated output can lose the mathematical guarantee. The archive reports both untruncated and truncated results, with a separate slice where every option fits. The analytic rule and LP had equal empirical means to rounding in these six subsets. The 7,533-question QASC archive, which includes the 721-question matching, gave 27.89\%, 19.26\% and 27.30\% respectively. The observed cost of robustness varies across tasks. There is no evidence here of a general improvement over deterministic ranking or of improved answer generation.
+
+\section{What remains open}
+The exact finite value for unrestricted randomization at 14 candidates remains unknown. Our finite result concerns a support cap of four. The values exactly at staircase transitions and the size of the next correction for higher orders of information remain open. The analysis assumes equal item cost. We have not proved the same bounds for token-weighted feasible sets.
+
+\begin{thebibliography}{10}\small
+\setlength{\itemsep}{2pt}
+\bibitem{prev} RicciGuard. \href{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/693d580f69e3feb407f4eeb2a921c49c47d1af1b/benchmark_rag/MarginalCoverage.pdf}{Complete evidence recovery from low-order marginals}. Project research note, 22 December 2026. Studies \href{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/693d580f69e3feb407f4eeb2a921c49c47d1af1b/benchmark_rag/REPORT26.md}{26} and \href{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/693d580f69e3feb407f4eeb2a921c49c47d1af1b/benchmark_rag/REPORT27.md}{27}.
+\bibitem{hs} H. Huang and B. Sudakov. \href{https://arxiv.org/abs/1309.2549}{The minimum number of nonnegative edges in hypergraphs}. Electronic Journal of Combinatorics, 2014.
+\bibitem{rank} C. Grosu, Y. Person and T. Szab\'o. \href{https://arxiv.org/abs/1306.2197}{On the rank of higher inclusion matrices}, 2013.
+\bibitem{cover} V. R\"odl. \href{https://doi.org/10.1016/S0195-6698(85)80023-8}{On a packing and covering problem}, 1985. See also D. Gordon, G. Kuperberg, O. Patashnik and J. Spencer, \href{https://arxiv.org/abs/math/9511224}{Asymptotically optimal covering designs}, 1995.
+\bibitem{design} P. Keevash. \href{https://arxiv.org/abs/1401.3665}{The existence of designs}, 2014.
+\bibitem{bapat} R. B. Bapat. \href{https://doi.org/10.1016/S0024-3795(00)00123-3}{Moore--Penrose inverse of set inclusion matrices}. Linear Algebra and its Applications, 2000.
+\bibitem{ly} R. Lipton and N. E. Young. \href{https://arxiv.org/abs/cs/0205035}{Simple strategies for large zero-sum games with applications to complexity theory}.
+\bibitem{vg} M. Valizadeh and A. Gohari. \href{https://arxiv.org/abs/1702.05719}{Playing games with bounded entropy}. Games and Economic Behavior, 2019.
+\bibitem{protocol} RicciGuard. \href{https://github.com/denisptichnikov-droid/SAPFIR-RicciGuard/blob/28d81922960e877a998bb3b329883266b1b4c453/benchmark_rag/PROTOCOL30.md}{Protocol 30 and one-draw evaluation}, 30 December 2026.
+\end{thebibliography}
+\end{document}

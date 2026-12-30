@@ -33,6 +33,8 @@ jobs:
         run: python benchmark_rag/verify30.py
       - name: Check inverse identities and the penultimate moment constraint
         run: python benchmark_rag/lemmas30.py
+      - name: Solve the mixed-layer games and check the scaling curve
+        run: python benchmark_rag/stair30.py
       - name: Replay archived degree vectors across the corpora
         run: |
           python - <<'PY'
@@ -46,3 +48,15 @@ jobs:
           PY
           python benchmark_rag/choice30.py
           python benchmark_rag/transfer30.py
+      - name: Check manuscript and report links within the repository
+        run: |
+          echo "ceacc760f5c941ceca2ae9babe8fbe65b7929773003b352b46896d429dc077ca  benchmark_rag/Randomization30.pdf" | sha256sum --check
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          report=Path('benchmark_rag/REPORT30.md')
+          for item in re.findall(r'\]\(([^)]+)\)',report.read_text()):
+              if not item.startswith('https://'):
+                  assert (report.parent/item).exists(), item
+          print("Local manuscript links passed")
+          PY
