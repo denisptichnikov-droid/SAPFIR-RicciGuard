@@ -1,0 +1,75 @@
+name: Frozen model transfer to a single mixed held-out index
+on:
+  push:
+    branches: [research/evidence-routing]
+    paths: ['.github/workflows/transfer31.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '4'
+  OMP_NUM_THREADS: '4'
+  PYTHONHASHSEED: '0'
+  TOKENIZERS_PARALLELISM: 'false'
+  LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+  HF_HUB_DISABLE_TELEMETRY: '1'
+  PIP_DISABLE_PIP_VERSION_CHECK: '1'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: mixed31-*
+          merge-multiple: true
+          path: .
+          run-id: 52790858908
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frozen31
+          merge-multiple: true
+          path: .
+          run-id: 52790383202
+          github-token: ${{ github.token }}
+      - name: Evaluate both frozen systems
+        run: |
+          python benchmark_rag/dataF31.py
+          python benchmark_rag/mixed31.py ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: new31-${{ matrix.part }}
+          path: new31_*.npz
+          if-no-files-found: error
+  aggregate:
+    needs: run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pyarrow==19.0.1 "numpy==1.26.4" "scipy==1.15.3" "scikit-learn==1.6.1"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: new31-*
+          merge-multiple: true
+      - name: Check identity and pair outcomes
+        run: python benchmark_rag/mixed31.py merge 6
